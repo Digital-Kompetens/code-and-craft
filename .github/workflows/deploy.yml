@@ -22,6 +22,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+        with:
+          # The whole history, not just the last commit. The build writes
+          # the history of main to git-data.json for the tree.
+          fetch-depth: 0
 
       - uses: actions/setup-node@v6
         with:
