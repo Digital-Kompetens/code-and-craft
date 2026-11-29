@@ -1,0 +1,21 @@
+# Glossary
+
+One word for one thing. The app speaks Swedish, the code speaks English. Use these words in code, issues, commits and guide texts, and avoid the words in the last column.
+
+| Code (English) | App (Swedish) | Meaning | Avoid |
+| --- | --- | --- | --- |
+| module | guide, modul | A guide on one subject, for example Git and GitHub. One folder in `src/modules/`, for example `github-guide`. | course, chapter |
+| world | värld | A setting with its own scene, host and look. The Git and GitHub guide has three: `bar`, `inn` and `cafe`. | place, skin, level |
+| theme | tema | The look of a world: colours, fonts and shapes. Same structure, different look. | mask, skin |
+| scene | scen | The picture of the world where the participant's changes show up. | page, view |
+| host | värd | The character in a world: SERV-7 (`bar`), Mäster Brokk (`inn`), Baristan (`cafe`). | mascot, avatar |
+| lines | repliker | What the host says in the speech bubble. Can be turned off in the settings. | quotes, dialogue |
+| mission | uppdrag | One practical exercise with a checklist. Missions are never locked. | task, exercise, level |
+| missions panel | panelen Uppdrag | The panel that shows one mission at a time. | sidebar, notebook |
+| X-ray | Röntgensyn | Shows what the page is built from and which file to change. | inspect, debug mode |
+| tree | Trädet | A drawing of the participant's real Git history: branches, commits, merges and reverts. | graph, timeline |
+| delivery | leverans | An update from the original, on the branch `delivery`, that the participant pulls into their fork. | release, patch |
+| original | originalet | `Digital-Kompetens/code-and-craft`, the repo everyone forks. | template, upstream (in app text) |
+| my folder | `src/my/` | The participant's own files, one folder per module. The original never changes them. | user data, config |
+| defaults | standardvärden | The values a world uses when the participant's file leaves something out. | fallback, presets |
+| participant | deltagare | The person working through the guide. | student, user |
