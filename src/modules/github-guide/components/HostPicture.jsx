@@ -1,5 +1,4 @@
 // =====================================================================
-// Level: Advanced
 // The host behind the counter, with a name tag on the chest.
 // The picture changes with the host's mood. It is decorative, so screen
 // readers skip it; the name tag and the speech bubble are real text.

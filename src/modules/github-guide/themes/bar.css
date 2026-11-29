@@ -1,15 +1,12 @@
 /* =====================================================================
-   SAFE TO EDIT
-   Theme: The bar at the end of the belt (space)
-   Level: Beginner and up
+   Theme: The bar at the end of the belt (bar)
 
    Colors are written as hex codes, for example #F2B33D.
-   Tip: search for "color picker" in your browser to find new codes.
-   Keep text readable: light text on a dark background, or the other way round.
+   To change the look in your own version, add a CSS file in
+   src/my/github-guide/ instead. Files there are never touched by updates.
    ===================================================================== */
 
-.world-space {
-  /* TODO (Beginner, task 4): Change the accent color, for example to #5FD4C4. */
+.world-bar {
   --color-accent: #F2B33D;
   --color-on-accent: #14181F;
 

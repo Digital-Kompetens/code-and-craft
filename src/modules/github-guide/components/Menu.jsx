@@ -1,9 +1,5 @@
 // =====================================================================
-// Level: Intermediate
-// The menu board on the wall. Shows the menu from the world file.
-//
-// TODO (Advanced): Split the menu into pages with "Föregående" and
-// "Nästa" buttons. Keep track of the current page with useState.
+// The menu board on the wall. Shows the menu from the participant's file.
 // =====================================================================
 
 export default function Menu({ items }) {

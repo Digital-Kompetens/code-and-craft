@@ -1,19 +1,17 @@
 // =====================================================================
-// SAFE TO EDIT
-// World: The bar at the end of the belt (space)
-// Level: Beginner and up
+// World: The bar at the end of the belt
 //
-// Everything the visitor reads in this world lives in this file.
-// Text inside quotes ('like this') is shown on the page. Change it freely.
-// Keep the quotes, the commas at the end of lines and the brackets.
-// If something breaks, the build will tell you which line to look at.
+// The standard values for this world. The participant's own file,
+// src/my/github-guide/my-bar.js, overrides name, specialOfTheDay,
+// openingHours and menu. If a field is missing or broken there, the
+// value from this file is used instead.
 // =====================================================================
 
 export default {
-  // Used by the code to find this world. Do not change.
-  id: 'space',
+  // Used by the code to find this world, in class names, file names
+  // and branch names. Do not change.
+  id: 'bar',
 
-  // TODO (Beginner, task 1): Give the bar a name of your own.
   name: 'Baren vid bältets ände',
 
   tagline: 'Sista stoppet före ingenting. Vi har varmt kaffe och kall syrgas.',
@@ -23,22 +21,13 @@ export default {
     role: 'Servicebot. I tjänst sedan längre än någon minns.',
   },
 
-  // TODO (Beginner, task 3): Write today's special between the quotes.
-  // As long as it is empty, the host will complain about it.
   specialOfTheDay: '',
 
-  // TODO (Beginner, task 2): The opening hours are hidden.
-  // Remove the line that says /* and the line that says */ below
-  // to make them visible. Then save the file.
-  /*
   openingHours: [
     { days: 'Måndag–fredag', time: '18.00–03.00 stationstid' },
     { days: 'Lördag–söndag', time: 'Hela skiftet' },
   ],
-  */
 
-  // TODO (Intermediate): Add at least two items of your own.
-  // Copy one { ... } block, paste it below the last one and change the text.
   menu: [
     {
       name: 'Kometsvans',

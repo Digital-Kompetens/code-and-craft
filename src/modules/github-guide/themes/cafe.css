@@ -1,15 +1,12 @@
 /* =====================================================================
-   SAFE TO EDIT
    Theme: Café Paradox
-   Level: Beginner and up
 
    Colors are written as hex codes, for example #F2C14E.
-   Tip: search for "color picker" in your browser to find new codes.
-   Keep text readable: light text on a dark background, or the other way round.
+   To change the look in your own version, add a CSS file in
+   src/my/github-guide/ instead. Files there are never touched by updates.
    ===================================================================== */
 
-.world-paradox {
-  /* TODO (Beginner, task 4): Change the accent color, for example to #F28AA6. */
+.world-cafe {
   --color-accent: #F2C14E;
   --color-on-accent: #241A3A;
 

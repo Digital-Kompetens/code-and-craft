@@ -1,37 +1,34 @@
 // =====================================================================
-// Checks the world files before the site is built.
+// Checks the content files before the site is built.
 // Runs automatically before every build (see "prebuild" in package.json)
 // and can be run by hand with: npm run check
 //
+// It checks two kinds of files:
+// - the participant's files in src/my/github-guide/ (my-bar.js and so on)
+// - the worlds' standard values in src/modules/github-guide/worlds/
+//
 // The messages are in Swedish because they are meant for the person
-// editing the world files. The code comments are in English.
+// editing the files. The code comments are in English.
 // =====================================================================
 
 import { readdir } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
 
-const worldsDir = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'src', 'worlds');
+const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+const worldsDir = path.join(root, 'src', 'modules', 'github-guide', 'worlds');
+const myDir = path.join(root, 'src', 'my', 'github-guide');
 const problems = [];
 
-function isText(value) {
-  return typeof value === 'string';
-}
+const isText = (value) => typeof value === 'string';
+const relative = (file) => path.relative(root, file).split(path.sep).join('/');
 
-function check(file, world) {
-  const where = `src/worlds/${file}`;
-  const add = (message) => problems.push(`${where}: ${message}`);
-
-  if (!world || typeof world !== 'object') {
-    add('Filen måste börja med "export default {" och sluta med "};".');
-    return;
-  }
-  for (const key of ['id', 'name', 'tagline']) {
-    if (!isText(world[key]) || world[key].trim() === '') add(`"${key}" saknas eller är tom. Skriv en text mellan citattecknen.`);
-  }
-  if (!world.host || !isText(world.host.name) || !isText(world.host.role)) {
-    add('"host" behöver både "name" och "role".');
+// The fields that both kinds of files can have. Used for both checks.
+function checkEditableFields(world, add, { required }) {
+  if (required || world.name !== undefined) {
+    if (!isText(world.name) || world.name.trim() === '') add('"name" saknas eller är tom. Skriv ett namn mellan citattecknen.');
   }
   if (world.specialOfTheDay !== undefined && !isText(world.specialOfTheDay)) {
     add('"specialOfTheDay" ska vara en text inom citattecken, till exempel \'Soppa\'.');
@@ -45,45 +42,89 @@ function check(file, world) {
       });
     }
   }
-  if (!Array.isArray(world.menu) || world.menu.length === 0) {
-    add('"menu" ska vara en lista med minst en rätt.');
-  } else {
-    const names = new Set();
-    world.menu.forEach((item, i) => {
-      if (!item || !isText(item.name) || !isText(item.description) || !isText(item.price)) {
-        add(`Rätt nummer ${i + 1} i menyn behöver "name", "description" och "price".`);
-        return;
-      }
-      if (names.has(item.name)) add(`Två rätter heter "${item.name}". Ge dem olika namn.`);
-      names.add(item.name);
-    });
+  if (required || world.menu !== undefined) {
+    if (!Array.isArray(world.menu) || world.menu.length === 0) {
+      add('"menu" ska vara en lista med minst en rätt.');
+    } else {
+      const names = new Set();
+      world.menu.forEach((item, i) => {
+        if (!item || !isText(item.name) || !isText(item.description) || !isText(item.price)) {
+          add(`Rätt nummer ${i + 1} i menyn behöver "name", "description" och "price".`);
+          return;
+        }
+        if (names.has(item.name)) add(`Två rätter heter "${item.name}". Ge dem olika namn.`);
+        names.add(item.name);
+      });
+    }
+  }
+}
+
+function checkWorld(world, add) {
+  if (!world || typeof world !== 'object') {
+    add('Filen måste börja med "export default {" och sluta med "};".');
+    return;
+  }
+  for (const key of ['id', 'tagline']) {
+    if (!isText(world[key]) || world[key].trim() === '') add(`"${key}" saknas eller är tom.`);
+  }
+  if (!world.host || !isText(world.host.name) || !isText(world.host.role)) {
+    add('"host" behöver både "name" och "role".');
   }
   if (!world.lines || !isText(world.lines.missingHours) || !isText(world.lines.missingSpecial) || !isText(world.lines.allGood)) {
     add('"lines" behöver "missingHours", "missingSpecial" och "allGood".');
   }
+  checkEditableFields(world, add, { required: true });
 }
 
-const files = (await readdir(worldsDir)).filter((f) => f.endsWith('.js') && f !== 'index.js');
-const ids = new Map();
+function checkMine(mine, add) {
+  if (!mine || typeof mine !== 'object') {
+    add('Filen måste börja med "export default {" och sluta med "};".');
+    return;
+  }
+  checkEditableFields(mine, add, { required: false });
+}
 
-for (const file of files) {
+// Imports one file and runs a check on it. A syntax error gets a line number.
+async function checkFile(file, check) {
+  const where = relative(file);
+  const add = (message) => problems.push(`${where}: ${message}`);
   try {
-    const module = await import(pathToFileURL(path.join(worldsDir, file)).href);
-    check(file, module.default);
-    const id = module.default?.id;
-    if (id && ids.has(id)) problems.push(`src/worlds/${file}: id "${id}" används redan i ${ids.get(id)}. Välj ett nytt id.`);
-    if (id) ids.set(id, file);
+    const module = await import(pathToFileURL(file).href);
+    check(module.default, add);
+    return module.default;
   } catch (error) {
     // Node does not include the line number when an import fails,
     // so ask "node --check" where the syntax error is.
-    const result = spawnSync(process.execPath, ['--check', path.join(worldsDir, file)], { encoding: 'utf8' });
+    const result = spawnSync(process.execPath, ['--check', file], { encoding: 'utf8' });
     const line = (result.stderr || '').match(/:(\d+)\s*\n/);
-    const where = line ? ` rad ${line[1]} (eller raden ovanför)` : '';
+    const atLine = line ? ` rad ${line[1]} (eller raden ovanför)` : '';
     problems.push(
-      `src/worlds/${file}${where}: filen går inte att läsa (${error.message}). ` +
+      `${where}${atLine}: filen går inte att läsa (${error.message}). ` +
         'Vanliga orsaker: ett kommatecken saknas i slutet av en rad, ett citattecken saknas, eller en } eller ] har försvunnit.',
     );
+    return undefined;
   }
+}
+
+const worldFiles = (await readdir(worldsDir)).filter((f) => f.endsWith('.js') && f !== 'index.js');
+const ids = new Map();
+for (const file of worldFiles) {
+  const world = await checkFile(path.join(worldsDir, file), checkWorld);
+  const id = world?.id;
+  if (id && ids.has(id)) problems.push(`${relative(path.join(worldsDir, file))}: id "${id}" används redan i ${ids.get(id)}.`);
+  if (id) ids.set(id, file);
+}
+
+// The participant's files are optional: a missing file means standard values.
+const myFiles = existsSync(myDir) ? (await readdir(myDir)).filter((f) => /^my-.+\.js$/.test(f)) : [];
+for (const file of myFiles) {
+  const id = file.slice('my-'.length, -'.js'.length);
+  if (!ids.has(id)) {
+    const known = [...ids.keys()].map((k) => `my-${k}.js`).join(', ');
+    problems.push(`${relative(path.join(myDir, file))}: det finns ingen värld som heter "${id}". Filerna heter ${known}.`);
+    continue;
+  }
+  await checkFile(path.join(myDir, file), checkMine);
 }
 
 if (problems.length > 0) {
@@ -93,4 +134,4 @@ if (problems.length > 0) {
   process.exit(1);
 }
 
-console.log(`Innehållskontrollen: allt ser bra ut (${files.length} världar).`);
+console.log(`Innehållskontrollen: allt ser bra ut (${worldFiles.length} världar, ${myFiles.length} egna filer).`);

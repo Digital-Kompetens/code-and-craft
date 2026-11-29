@@ -1,10 +1,5 @@
 // =====================================================================
-// Level: Intermediate (reading) / Advanced (changing the logic)
 // The host comments on what is missing in the world.
-//
-// TODO (Advanced): Make the host react to more things, for example
-// when the menu has fewer than three items, or when a visitor clicks
-// a menu item. Add new lines to the world files and choose them here.
 // =====================================================================
 
 // Returns which mood the host is in: 'missingHours', 'missingSpecial' or 'allGood'.

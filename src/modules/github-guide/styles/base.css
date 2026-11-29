@@ -1,5 +1,4 @@
 /* =====================================================================
-   Level: Intermediate
    Shared layout for all worlds: the whole page is a bar.
    It only uses the variables from the theme files, so the same layout
    looks different in every world.
@@ -296,9 +295,9 @@ button:focus-visible {
   cursor: help;
 }
 
-.world-space .nametag { --tag-left: 30%; --tag-bottom: 28%; border-style: solid; border-color: #7A818F; }
-.world-fantasy .nametag { --tag-left: 12%; --tag-bottom: 22%; }
-.world-paradox .nametag { --tag-left: 16%; --tag-bottom: 20%; border-radius: 999px; }
+.world-bar .nametag { --tag-left: 30%; --tag-bottom: 28%; border-style: solid; border-color: #7A818F; }
+.world-inn .nametag { --tag-left: 12%; --tag-bottom: 22%; }
+.world-cafe .nametag { --tag-left: 16%; --tag-bottom: 20%; border-radius: 999px; }
 
 /* ---------- Menu board ---------- */
 .menu-board {
@@ -349,12 +348,12 @@ button:focus-visible {
   font-weight: 700;
 }
 
-.world-space .menu-board {
+.world-bar .menu-board {
   border-width: 2px;
   box-shadow: 0 0 1.5rem rgba(95, 212, 196, 0.35), inset 0 0 2rem rgba(95, 212, 196, 0.12);
 }
 
-.world-paradox .menu-board {
+.world-cafe .menu-board {
   border-width: 6px;
   border-radius: 60% 40% 45% 55% / 10% 14% 10% 16%;
   transform: rotate(1.5deg);
@@ -390,18 +389,18 @@ button:focus-visible {
   font-style: italic;
 }
 
-.world-space .special {
+.world-bar .special {
   border-width: 3px;
   box-shadow: 0 0 1.25rem rgba(255, 126, 184, 0.55);
 }
 
-.world-space .special h2 {
+.world-bar .special h2 {
   text-shadow: 0 0 8px rgba(255, 126, 184, 0.9);
 }
 
 /* The legs of the chalkboard stand in the inn */
-.world-fantasy .special::before,
-.world-fantasy .special::after {
+.world-inn .special::before,
+.world-inn .special::after {
   content: '';
   position: absolute;
   bottom: -1.2rem;
@@ -410,12 +409,12 @@ button:focus-visible {
   background: var(--special-edge);
 }
 
-.world-fantasy .special::before { left: 1rem; transform: rotate(10deg); }
-.world-fantasy .special::after { right: 1rem; transform: rotate(-10deg); }
+.world-inn .special::before { left: 1rem; transform: rotate(10deg); }
+.world-inn .special::after { right: 1rem; transform: rotate(-10deg); }
 
-.world-fantasy .special { margin-bottom: 1rem; }
+.world-inn .special { margin-bottom: 1rem; }
 
-.world-paradox .special {
+.world-cafe .special {
   transform: rotate(-4deg);
   border-radius: 14px;
   animation: float 7s ease-in-out infinite;
@@ -497,7 +496,7 @@ button:focus-visible {
 }
 
 .host-picture svg { animation: bob 5s ease-in-out infinite; }
-.world-paradox .host-picture svg { animation: drift 7s ease-in-out infinite; }
+.world-cafe .host-picture svg { animation: drift 7s ease-in-out infinite; }
 .app .fx-blink { transform-box: fill-box; transform-origin: center; animation: blink 5s infinite; }
 .app .fx-pulse { animation: pulse 2.4s ease-in-out infinite; }
 .app .fx-flicker { transform-box: fill-box; transform-origin: bottom; animation: flicker 1.2s ease-in-out infinite; }
