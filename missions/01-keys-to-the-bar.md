@@ -8,7 +8,7 @@ Du har en egen kopia av projektet, sidan är publicerad och baren har ditt namn.
 
 ## Steg
 
-1. **Skapa din kopia.** Gå till mallrepot och klicka **Use this template → Create a new repository**. Välj ditt eget konto som ägare, skriv ett namn, till exempel `first-shift`, välj **Public** och klicka **Create repository**.
+1. **Skapa din kopia.** Gå till mallrepot och klicka **Use this template → Create a new repository**. Välj ditt eget konto som ägare, skriv ett namn, till exempel `code-and-craft`, välj **Public** och klicka **Create repository**.
 2. **Slå på GitHub Pages.** I ditt nya repo: **Settings → Pages**. Under **Source**, välj **GitHub Actions**.
    - Ser du ett rött kryss under fliken **Actions** redan nu? Det är väntat. Den första körningen startade innan Pages var påslaget.
 3. **Välj värld.** Öppna mappen `src/worlds/` och välj en fil: `space.js`, `fantasy.js` eller `paradox.js`.

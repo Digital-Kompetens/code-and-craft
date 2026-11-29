@@ -15,7 +15,7 @@ Alla tre världarna har samma kod. Det enda som skiljer är texterna och färger
 1. Klicka **Use this template → Create a new repository** uppe till höger. Välj ditt eget konto som ägare och ge repot ett namn.
 2. Följ uppdragen i ordning, så långt du vill:
    - [Uppdrag 1: Nycklarna till baren](missions/01-keys-to-the-bar.md) – allt görs på GitHub-webben
-   - [Uppdrag 2: Första skiftet](missions/02-first-shift.md) – hämta repot till VS Code
+   - [Uppdrag 2: Första skiftet](missions/02-code-and-craft.md) – hämta repot till VS Code
    - [Uppdrag 3: Ny inredning](missions/03-new-decor.md) – ett varv till, på egen hand
    - [Uppdrag 4: Hoppsan](missions/04-oops.md) – ångra en ändring, före och efter commit
    - [Uppdrag 5: Gästkocken](missions/05-guest-chef.md) – branch och pull request, i par
