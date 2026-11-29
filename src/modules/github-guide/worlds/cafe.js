@@ -1,19 +1,17 @@
 // =====================================================================
-// SAFE TO EDIT
-// World: Café Paradox (time and gravity are optional)
-// Level: Beginner and up
+// World: Café Paradox
 //
-// Everything the visitor reads in this world lives in this file.
-// Text inside quotes ('like this') is shown on the page. Change it freely.
-// Keep the quotes, the commas at the end of lines and the brackets.
-// If something breaks, the build will tell you which line to look at.
+// The standard values for this world. The participant's own file,
+// src/my/github-guide/my-cafe.js, overrides name, specialOfTheDay,
+// openingHours and menu. If a field is missing or broken there, the
+// value from this file is used instead.
 // =====================================================================
 
 export default {
-  // Used by the code to find this world. Do not change.
-  id: 'paradox',
+  // Used by the code to find this world, in class names, file names
+  // and branch names. Do not change.
+  id: 'cafe',
 
-  // TODO (Beginner, task 1): Give the café a name of your own.
   name: 'Kafé Paradox',
 
   tagline: 'Kaffet är klart innan du beställer. Tyngdkraften är frivillig.',
@@ -23,23 +21,14 @@ export default {
     role: 'Har inte träffat dig än, men minns dig mycket väl.',
   },
 
-  // TODO (Beginner, task 3): Write today's special between the quotes.
-  // As long as it is empty, the host will complain about it.
   specialOfTheDay: '',
 
-  // TODO (Beginner, task 2): The opening hours are hidden.
-  // Remove the line that says /* and the line that says */ below
-  // to make them visible. Then save the file.
-  /*
   openingHours: [
     { days: 'Måndag', time: '25.00–07.00' },
     { days: 'I går', time: 'Hela dagen' },
     { days: 'Söndag', time: 'I morgon' },
   ],
-  */
 
-  // TODO (Intermediate): Add at least two items of your own.
-  // Copy one { ... } block, paste it below the last one and change the text.
   menu: [
     {
       name: 'Gårdagens morgonkaffe',

@@ -11,6 +11,7 @@ One word for one thing. The app speaks Swedish, the code speaks English. Use the
 | host | värd | The character in a world: SERV-7 (`bar`), Mäster Brokk (`inn`), Baristan (`cafe`). | mascot, avatar |
 | lines | repliker | What the host says in the speech bubble. Can be turned off in the settings. | quotes, dialogue |
 | mission | uppdrag | One practical exercise with a checklist. Missions are never locked. | task, exercise, level |
+| handbook | handboken | All the facts of a guide in one document, the source of truth. Missions link to it instead of explaining. Can be read on one page, printed and downloaded. | document, docs, overview, explainer |
 | missions panel | panelen Uppdrag | The panel that shows one mission at a time. | sidebar, notebook |
 | X-ray | Röntgensyn | Shows what the page is built from and which file to change. | inspect, debug mode |
 | tree | Trädet | A drawing of the participant's real Git history: branches, commits, merges and reverts. | graph, timeline |

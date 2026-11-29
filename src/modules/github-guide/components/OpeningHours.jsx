@@ -1,7 +1,6 @@
 // =====================================================================
-// Level: Intermediate
 // The opening hours, shown as a small sign on the wall.
-// The hours themselves are written in the world files.
+// The hours come from the participant's file in src/my/github-guide/.
 // =====================================================================
 
 export default function OpeningHours({ hours }) {

@@ -1,5 +1,4 @@
 // =====================================================================
-// Level: Intermediate
 // Buttons for switching between worlds.
 // The current world is marked with aria-pressed, which screen readers
 // read out as "pressed", and which the CSS uses for the active style.

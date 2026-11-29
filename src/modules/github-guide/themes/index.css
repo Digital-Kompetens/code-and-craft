@@ -1,0 +1,8 @@
+/* =====================================================================
+   Loads one theme per world. Each theme sets the same variables,
+   so the layout in ../styles/base.css works for every world.
+   ===================================================================== */
+
+@import './bar.css';
+@import './inn.css';
+@import './cafe.css';
