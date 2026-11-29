@@ -1,4 +1,4 @@
-# First Shift
+# Code & Craft
 
 Välkommen till ditt första skift. Här öppnar du en påhittad bar i en av tre världar och övar Git och GitHub i din egen takt. Du kan inte förstöra något: allt går att ändra tillbaka.
 
