@@ -1,0 +1,282 @@
+// =====================================================================
+// The missions panel: one mission at a time, with a checklist.
+// Shared by every guide. The guide gives it the missions, says which
+// lines the app can check in Git, and dresses it in its own theme.
+//
+// Checkmarks: the app checks off what it sees in Git (round, blue),
+// the participant checks off the rest (square, green). Shape, colour
+// and icon all differ, so colour is never the only difference.
+// Progress is kept per world (storageKey), in the browser.
+// No mission is ever locked.
+// =====================================================================
+
+import { useEffect, useRef, useState } from 'react';
+import { useStoredState } from '../useStoredState.js';
+import { Blocks, Inline } from './MissionText.jsx';
+import './missions-panel.css';
+// The body font of the panel, bundled with the app (no Google Fonts).
+import '@fontsource/atkinson-hyperlegible-next/400.css';
+import '@fontsource/atkinson-hyperlegible-next/700.css';
+
+function GitIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+      <circle cx="4" cy="3" r="2" fill="currentColor" />
+      <circle cx="4" cy="11" r="2" fill="currentColor" />
+      <circle cx="10" cy="5" r="2" fill="currentColor" />
+      <path d="M4 5v4M10 7c0 2-3 2-6 3" stroke="currentColor" strokeWidth="1.6" fill="none" />
+    </svg>
+  );
+}
+
+function BranchIcon() {
+  return (
+    <svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true">
+      <circle cx="4" cy="3" r="2.2" fill="none" stroke="currentColor" strokeWidth="1.6" />
+      <circle cx="4" cy="13" r="2.2" fill="none" stroke="currentColor" strokeWidth="1.6" />
+      <circle cx="10.5" cy="5.5" r="2.2" fill="none" stroke="currentColor" strokeWidth="1.6" />
+      <path d="M4 5.2v5.6M10.5 7.7c0 2.5-3.5 2.6-6.3 3.6" stroke="currentColor" strokeWidth="1.6" fill="none" />
+    </svg>
+  );
+}
+
+function Legend({ onOk }) {
+  return (
+    <div className="mp-legend" role="note">
+      <span className="mp-box mp-git is-done" aria-hidden="true"><GitIcon /></span>
+      <span><b>Rund blå bock:</b> automatisk. Appen såg det i Git.</span>
+      <span className="mp-box mp-self is-done" aria-hidden="true">✓</span>
+      <span><b>Fyrkantig grön bock:</b> du bockade av själv.</span>
+      <button type="button" className="mp-ok" onClick={onOk}>Jag förstår</button>
+    </div>
+  );
+}
+
+// The state of every line: 'git' (the app saw it), 'self' or null.
+function lineStates(entry, selfChecked, isChecked) {
+  return entry.mission.checklist.map((item, index) => {
+    if (item.git && isChecked(item.git)) return 'git';
+    if (selfChecked.includes(index)) return 'self';
+    return null;
+  });
+}
+
+function countDone(entry, states) {
+  const required = entry.mission.checklist.map((item, i) => ({ item, state: states[i] })).filter(({ item }) => !item.optional);
+  return { done: required.filter(({ state }) => state).length, total: required.length };
+}
+
+export default function MissionsPanel({
+  missions,
+  storageKey,
+  isChecked,
+  canAutoCheck,
+  resolveLink,
+  handbookUrl,
+  legendOn,
+  status,
+  onClose,
+  focusOnOpen,
+}) {
+  const [progress, setProgress] = useStoredState(`missions:${storageKey}`, { current: 0, self: {} });
+  const [legendSeen, setLegendSeen] = useStoredState('missions:legend-seen', false);
+  const [showLegend, setShowLegend] = useState(false);
+  const [view, setView] = useState('mission');
+  const titleRef = useRef(null);
+
+  const currentIndex = Math.min(progress.current ?? 0, missions.length - 1);
+  const entry = missions[currentIndex];
+  const self = progress.self ?? {};
+  const check = (name) => canAutoCheck && isChecked(name);
+  const statesFor = (e) => lineStates(e, self[e.id] ?? [], check);
+  const states = statesFor(entry);
+  const { done, total } = countDone(entry, states);
+  const legendVisible = showLegend || (!legendSeen && legendOn.includes(entry.id));
+
+  // Focus moves to the mission's name when the participant opens the panel
+  // or changes mission. Not when the page loads with the panel already open.
+  const focusKey = `${currentIndex}:${view}`;
+  const lastFocusKey = useRef(focusOnOpen ? null : focusKey);
+  useEffect(() => {
+    if (lastFocusKey.current === focusKey) return;
+    lastFocusKey.current = focusKey;
+    titleRef.current?.focus();
+  }, [focusKey]);
+
+  const goTo = (index) => {
+    setProgress({ ...progress, current: index });
+    setView('mission');
+  };
+
+  const toggleSelf = (index) => {
+    const mine = self[entry.id] ?? [];
+    const next = mine.includes(index) ? mine.filter((i) => i !== index) : [...mine, index];
+    setProgress({ ...progress, self: { ...self, [entry.id]: next } });
+  };
+
+  const missionDone = (e) => {
+    const c = countDone(e, statesFor(e));
+    return c.total > 0 && c.done === c.total;
+  };
+
+  const doneCount = missions.filter(missionDone).length;
+  const percent = total ? Math.round((done / total) * 100) : 0;
+  const barLabel = `${doneCount} av ${missions.length} uppdrag klara. Uppdrag ${currentIndex + 1}: ${done} av ${total} punkter klara.`;
+
+  return (
+    <aside className="missions-panel" aria-label="Uppdrag">
+      <div className="mp-scroll">
+        <div className="mp-head">
+          <div className="mp-progress">
+            <div className="mp-step">
+              <span>Uppdrag {currentIndex + 1} av {missions.length}</span>
+              <span><b>{done} av {total}</b> punkter klara</span>
+            </div>
+            <div className="mp-bar" role="img" aria-label={barLabel} style={{ '--p': `${percent}%` }}>
+              {missions.map((m, i) => (
+                <span key={m.id} className={i === currentIndex ? 'now' : missionDone(m) ? 'done' : ''} />
+              ))}
+            </div>
+          </div>
+          <button type="button" className="mp-close" aria-label="Stäng uppdrag" onClick={onClose}>✕</button>
+        </div>
+
+        {view === 'all' ? (
+          <>
+            <h2 className="mp-title" tabIndex={-1} ref={titleRef}>Alla uppdrag</h2>
+            <ol className="mp-all">
+              {missions.map((m, i) => (
+                <li key={m.id}>
+                  <button type="button" onClick={() => goTo(i)} aria-current={i === currentIndex ? 'step' : undefined}>
+                    <span className="mp-all-n">{i + 1}</span>
+                    <span>{m.mission.title}</span>
+                    {missionDone(m) && <span className="mp-all-done">klart</span>}
+                  </button>
+                </li>
+              ))}
+            </ol>
+            <div className="mp-nav">
+              <button type="button" className="primary" onClick={() => setView('mission')}>Tillbaka till uppdraget</button>
+            </div>
+          </>
+        ) : (
+          <>
+            <h2 className="mp-title" tabIndex={-1} ref={titleRef}>{entry.mission.title}</h2>
+            <div className="mp-want">
+              <Blocks blocks={entry.mission.intro} resolveLink={resolveLink} />
+            </div>
+
+            {entry.mission.sections.needs && (
+              <div className="mp-info">
+                <span className="mp-i" aria-hidden="true">i</span>
+                <div>
+                  <b>Det här behövs</b>
+                  <Blocks blocks={entry.mission.sections.needs} resolveLink={resolveLink} />
+                </div>
+              </div>
+            )}
+
+            <div className="mp-listhead">
+              <h3 id="mp-checklist">Checklista</h3>
+              <button
+                type="button"
+                className="mp-q"
+                aria-label="Vad betyder bockarna?"
+                aria-expanded={legendVisible}
+                onClick={() => setShowLegend(!legendVisible)}
+              >
+                ?
+              </button>
+            </div>
+            {legendVisible && (
+              <Legend
+                onOk={() => {
+                  setLegendSeen(true);
+                  setShowLegend(false);
+                }}
+              />
+            )}
+
+            <ul className="mp-checklist" aria-labelledby="mp-checklist">
+              {entry.mission.checklist.map((item, index) => {
+                const state = states[index];
+                const auto = Boolean(item.git && canAutoCheck);
+                const label =
+                  state === 'git' ? 'Klart, appen såg det i Git' : state === 'self' ? 'Klart, du bockade av' : auto ? 'Inte klart. Appen bockar av när den ser det i Git' : 'Inte klart';
+                return (
+                  <li key={index} className={state ? 'is-done' : ''}>
+                    <button
+                      type="button"
+                      role="checkbox"
+                      aria-checked={Boolean(state)}
+                      aria-disabled={state === 'git'}
+                      aria-label={label}
+                      className={`mp-box ${auto || state === 'git' ? 'mp-git' : 'mp-self'}${state ? ' is-done' : ''}`}
+                      onClick={() => state !== 'git' && toggleSelf(index)}
+                    >
+                      {state === 'git' ? <GitIcon /> : state === 'self' ? '✓' : ''}
+                    </button>
+                    <span className="mp-t">
+                      {item.optional && <span className="sr-only">Frivilligt. </span>}
+                      <Inline text={item.text} resolveLink={resolveLink} />
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+
+            <div className="mp-fold">
+              {[
+                ['vscode', 'Visa hur i VS Code'],
+                ['terminal', 'Visa kommandot i terminalen'],
+                ['trouble', 'Om något blir fel'],
+              ]
+                .filter(([key]) => entry.mission.sections[key]?.length)
+                .map(([key, heading]) => (
+                  <details key={`${entry.id}-${key}`}>
+                    <summary>{heading}</summary>
+                    <div className="mp-fold-body">
+                      <Blocks blocks={entry.mission.sections[key]} resolveLink={resolveLink} />
+                    </div>
+                  </details>
+                ))}
+            </div>
+
+            {entry.mission.handbookLink && (
+              <p className="mp-more">
+                <a href={resolveLink(entry.mission.handbookLink.href)} target="_blank" rel="noreferrer">
+                  {entry.mission.handbookLink.text}
+                  <span className="sr-only"> (öppnas i en ny flik)</span>
+                </a>
+              </p>
+            )}
+
+            <div className="mp-nav">
+              <button type="button" disabled={currentIndex === 0} onClick={() => goTo(currentIndex - 1)}>Föregående</button>
+              <button type="button" onClick={() => setView('all')}>Alla uppdrag</button>
+              <button type="button" className="primary" disabled={currentIndex === missions.length - 1} onClick={() => goTo(currentIndex + 1)}>Nästa</button>
+            </div>
+          </>
+        )}
+
+        <p className="mp-free">
+          Uppdragen kan göras i valfri ordning.
+          <br />
+          <a href={handbookUrl} target="_blank" rel="noreferrer">
+            Hela handboken på GitHub<span className="sr-only"> (öppnas i en ny flik)</span>
+          </a>
+        </p>
+      </div>
+
+      <div className="mp-status" role="status">
+        {status.branch && (
+          <span className="mp-branch"><BranchIcon />{status.branch}</span>
+        )}
+        <span className="mp-dirty">
+          {status.changes > 0 && <span className="mp-dot" aria-hidden="true" />}
+          {status.text}
+        </span>
+      </div>
+    </aside>
+  );
+}

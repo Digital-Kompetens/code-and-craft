@@ -1,0 +1,46 @@
+# Egen branch
+
+> Platshållare: `{world}` är din värld (`bar`, `inn` eller `cafe`) och `{myFile}` är din fil (`my-bar.js`, `my-inn.js` eller `my-cafe.js`). I appen står rätt namn redan ifyllt.
+
+Du provar en ny rätt på en egen branch, så att `main` inte påverkas förrän du är nöjd. På vägen testar du två sätt att ångra: Undo Last Commit, som tar tillbaka en commit, och Discard Changes, som slänger en ändring som inte är i en commit än.
+
+## Det här behövs
+
+Uppdrag 2 klart. VS Code med din fork öppen och sidan igång med `npm run dev`.
+
+## Checklista
+
+- Skapa branchen `feature/{world}-menu` <!-- git: branch -->
+- Lägg till en rätt i menyn i `src/my/github-guide/{myFile}` och spara <!-- show: menu -->
+- Gör en commit med ett meddelande som `Add a dish to the menu`
+- Ångra commiten med Undo Last Commit. Ändringen ligger kvar under Staged Changes
+- Ändra något i rätten, till exempel priset,, och gör en commit igen
+- Ändra öppettiderna och spara. Slå sedan bort ändringen med Discard Changes. Öppettiderna blir som förut <!-- show: hours -->
+
+## Visa hur i VS Code
+
+1. Klicka på `main` nere till vänster → Create new branch → skriv `feature/{world}-menu` och tryck Enter.
+2. I `{myFile}`: kopiera ett helt block `{ ... },` i `menu` och klistra in det under. Byt namn, beskrivning och pris.
+3. Source Control → `+` vid filen → meddelande → Commit.
+4. Source Control → de tre prickarna (More Actions) → Commit → Undo Last Commit.
+5. Ändra priset, spara, och gör en commit igen.
+6. Ändra öppettiderna och spara. Högerklicka på filen under Changes → Discard Changes.
+
+## Visa kommandot i terminalen
+
+```bash
+git switch -c feature/{world}-menu
+git add src/my/github-guide/{myFile}
+git commit -m "Add a dish to the menu"
+git reset --soft HEAD~1          # Undo Last Commit
+git commit -m "Add a dish to the menu"
+git restore src/my/github-guide/{myFile}   # Discard Changes
+```
+
+## Om något blir fel
+
+- **Appen bockar inte av din branch.** Kontrollera att `{world}` står som ett eget ord i branchnamnet. Se [Namn på branches](../../../../handbooks/github-guide.md#namn-på-branches).
+- **Du gjorde en commit på `main` i stället.** Gör Undo Last Commit, byt till din branch och gör en commit där. Se [Undo Last Commit](../../../../handbooks/github-guide.md#undo-last-commit).
+- **Webbläsaren visar en röd ruta efter att du har lagt till en rätt.** Ofta saknas ett kommatecken efter `}`. Skriv `npm run check`.
+
+[Läs mer om branches och att ångra i handboken](../../../../handbooks/github-guide.md#branch)

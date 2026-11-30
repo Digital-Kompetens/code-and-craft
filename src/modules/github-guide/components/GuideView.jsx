@@ -1,39 +1,118 @@
 // =====================================================================
-// The Git and GitHub guide: the top bar and the scene, built like a bar
-// with a sign with the name, the opening hours on the wall, the host
-// behind the counter with a speech bubble, the menu board and today's
-// special standing on the counter.
+// The Git and GitHub guide: the top bar, the scene and the missions panel.
+// The scene is built like a bar with a sign with the name, the opening
+// hours on the wall, the host behind the counter with a speech bubble,
+// the menu board and today's special standing on the counter.
 // The text comes from the worlds in ../worlds/, with the participant's
 // changes from src/my/github-guide/ on top.
 // =====================================================================
 
-import { useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { worlds } from '../worlds/index.js';
 import { art } from '../art/index.js';
-import MotionToggle from '../../../shared/MotionToggle.jsx';
-import WorldSwitcher from './WorldSwitcher.jsx';
+import { useGitData } from '../../../shared/git/useGitData.js';
+import { useStoredState } from '../../../shared/useStoredState.js';
+import MissionsPanel from '../../../shared/missions/MissionsPanel.jsx';
+import { isChecked } from '../git/checks.js';
+import { canAutoCheck } from '../git/auto-check.js';
+import { missionsFor, resolveLink, HANDBOOK_URL, LEGEND_ON } from '../missions/index.js';
+import SettingsMenu from './SettingsMenu.jsx';
 import SpeechBubble, { chooseMood } from './SpeechBubble.jsx';
 import HostPicture from './HostPicture.jsx';
 import SpecialOfTheDay from './SpecialOfTheDay.jsx';
 import OpeningHours from './OpeningHours.jsx';
 import Menu from './Menu.jsx';
 
+// What the status line at the bottom of the panel says.
+function gitStatus(gitState) {
+  if (gitState.phase === 'loading') return { branch: null, changes: 0, text: 'Läser Git …' };
+  const data = gitState.data;
+  if (!data?.available) return { branch: null, changes: 0, text: 'Appen ser ingen Git här. Bocka av själv.' };
+  if (data.source === 'build') return { branch: 'main', changes: 0, text: 'Publicerad sida' };
+  const changes = data.status?.files?.length ?? 0;
+  const text =
+    changes === 0 ? 'Inga ändringar utan commit' : `${changes} ${changes === 1 ? 'ändring' : 'ändringar'} utan commit`;
+  return { branch: data.head?.branch ?? null, changes, text };
+}
+
 // settings comes from the app shell, so that the same settings apply in every guide.
 export default function GuideView({ settings }) {
-  const { motion, setMotion } = settings;
-  const [worldId, setWorldId] = useState(worlds[0].id);
+  const { motion, lines } = settings;
+  const [worldId, setWorldId] = useStoredState('world', worlds[0].id);
   const world = worlds.find((w) => w.id === worldId) ?? worlds[0];
   const mood = chooseMood(world);
   const pictures = art[world.id];
 
+  const gitState = useGitData();
+  const owner = gitState.data?.repo?.owner;
+  const missions = missionsFor(world.id, owner);
+
+  // The panel is open the first time, then the app remembers.
+  const [panelOpen, setPanelOpen] = useStoredState('missions:open', true);
+  const [openedByHand, setOpenedByHand] = useState(false);
+  const missionsButton = useRef(null);
+  const topbar = useRef(null);
+  const appRef = useRef(null);
+
+  const closePanel = () => {
+    setPanelOpen(false);
+    missionsButton.current?.focus();
+  };
+  const togglePanel = () => {
+    if (panelOpen) closePanel();
+    else {
+      setOpenedByHand(true);
+      setPanelOpen(true);
+    }
+  };
+
+  // Esc closes the panel (the settings menu handles its own Esc first).
+  useEffect(() => {
+    if (!panelOpen) return undefined;
+    const onKey = (event) => {
+      if (event.key === 'Escape' && !event.defaultPrevented) closePanel();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  });
+
+  // The panel starts just below the top bar, so the Missions button stays visible.
+  useLayoutEffect(() => {
+    const place = () => {
+      const bottom = topbar.current?.getBoundingClientRect().bottom ?? 0;
+      appRef.current?.style.setProperty('--mp-top', `${Math.max(0, Math.round(bottom))}px`);
+    };
+    place();
+    window.addEventListener('resize', place);
+    window.addEventListener('scroll', place, { passive: true });
+    return () => {
+      window.removeEventListener('resize', place);
+      window.removeEventListener('scroll', place);
+    };
+  }, []);
+
   return (
-    <div className={`app world-${world.id}${motion ? '' : ' motion-off'}`}>
+    <div ref={appRef} className={`app world-${world.id}${motion ? '' : ' motion-off'}${panelOpen ? ' panel-open' : ''}`}>
       <div className="bar">
         {pictures && <div className="bar-scene" dangerouslySetInnerHTML={{ __html: pictures.scene }} />}
 
-        <div className="topbar">
-          <WorldSwitcher worlds={worlds} currentId={world.id} onChange={setWorldId} />
-          <MotionToggle motion={motion} onChange={setMotion} />
+        <div className="topbar" ref={topbar}>
+          <div className="topbar-brand">
+            {world.name}
+            <small>code-and-craft · Git och GitHub</small>
+          </div>
+          <div className="topbar-actions">
+            <button
+              type="button"
+              ref={missionsButton}
+              className="topbar-button"
+              aria-pressed={panelOpen}
+              onClick={togglePanel}
+            >
+              Uppdrag
+            </button>
+            <SettingsMenu worlds={worlds} worldId={world.id} onWorldChange={setWorldId} settings={settings} />
+          </div>
         </div>
 
         <header className="sign name-sign">
@@ -44,7 +123,7 @@ export default function GuideView({ settings }) {
         <main className="bar-main">
           <div className="bar-left">
             <OpeningHours hours={world.openingHours} />
-            <SpeechBubble world={world} mood={mood} />
+            {lines && <SpeechBubble world={world} mood={mood} />}
           </div>
           <HostPicture world={world} mood={mood} />
           <div className="bar-right">
@@ -57,6 +136,21 @@ export default function GuideView({ settings }) {
           <span className="footrail" />
         </div>
       </div>
+
+      {panelOpen && (
+        <MissionsPanel
+          missions={missions}
+          storageKey={world.id}
+          isChecked={(name) => isChecked(name, gitState.data, world.id)}
+          canAutoCheck={canAutoCheck(gitState)}
+          resolveLink={resolveLink}
+          handbookUrl={HANDBOOK_URL}
+          legendOn={LEGEND_ON}
+          status={gitStatus(gitState)}
+          onClose={closePanel}
+          focusOnOpen={openedByHand}
+        />
+      )}
     </div>
   );
 }

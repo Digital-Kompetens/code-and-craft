@@ -3,23 +3,30 @@
 // Runs automatically before every build (see "prebuild" in package.json)
 // and can be run by hand with: npm run check
 //
-// It checks two kinds of files:
+// It checks:
 // - the participant's files in src/my/github-guide/ (my-bar.js and so on)
 // - the worlds' standard values in src/modules/github-guide/worlds/
+// - the missions in src/modules/github-guide/missions/ (the format in
+//   docs/adr/0002-mission-format.md)
+// - the links in the handbooks in handbooks/
 //
 // The messages are in Swedish because they are meant for the person
 // editing the files. The code comments are in English.
 // =====================================================================
 
-import { readdir } from 'node:fs/promises';
+import { readdir, readFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
+import { parseMission, findLinks, anchorsIn } from '../src/shared/missions/parseMission.js';
+import { GIT_CHECKS } from '../src/modules/github-guide/git/checks.js';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const worldsDir = path.join(root, 'src', 'modules', 'github-guide', 'worlds');
 const myDir = path.join(root, 'src', 'my', 'github-guide');
+const missionsDir = path.join(root, 'src', 'modules', 'github-guide', 'missions');
+const handbooksDir = path.join(root, 'handbooks');
 const problems = [];
 
 const isText = (value) => typeof value === 'string';
@@ -127,6 +134,61 @@ for (const file of myFiles) {
   await checkFile(path.join(myDir, file), checkMine);
 }
 
+// ---------- Missions and handbooks ----------
+
+const PLACEHOLDERS = ['world', 'myFile', 'owner'];
+const anchorCache = new Map();
+
+async function anchorsOf(file) {
+  if (!anchorCache.has(file)) anchorCache.set(file, anchorsIn(await readFile(file, 'utf8')));
+  return anchorCache.get(file);
+}
+
+// A link must lead to a file that exists, and an #anchor to a heading in it.
+async function checkLink(fromFile, { text, href }, add) {
+  if (/^(https?:|mailto:)/.test(href)) return;
+  const [target, anchor] = href.split('#');
+  const file = target ? path.resolve(path.dirname(fromFile), decodeURI(target)) : fromFile;
+  if (!existsSync(file)) {
+    add(`länken "${text}" går till ${target}, som inte finns.`);
+    return;
+  }
+  if (anchor && file.endsWith('.md') && !(await anchorsOf(file)).has(decodeURI(anchor))) {
+    add(`länken "${text}" går till #${anchor}, men ${relative(file)} har ingen sådan rubrik.`);
+  }
+}
+
+const missionFiles = existsSync(missionsDir) ? (await readdir(missionsDir)).filter((f) => f.endsWith('.md')).sort() : [];
+for (const file of missionFiles) {
+  const full = path.join(missionsDir, file);
+  const add = (message) => problems.push(`${relative(full)}: ${message}`);
+  const source = await readFile(full, 'utf8');
+  if (!/^\d{2}-[a-z0-9-]+\.md$/.test(file)) add('filnamnet ska börja med två siffror och ett bindestreck, till exempel 03-own-branch.md.');
+
+  const mission = parseMission(source);
+  mission.problems.forEach(add);
+  for (const item of mission.checklist) {
+    if (item.git && !GIT_CHECKS.includes(item.git)) {
+      add(`<!-- git: ${item.git} --> finns inte. Appen kan se: ${GIT_CHECKS.join(', ')}.`);
+    }
+  }
+
+  const used = [...new Set([...source.matchAll(/\{([a-zA-Z]+)\}/g)].map((m) => m[1]))];
+  for (const name of used.filter((n) => !PLACEHOLDERS.includes(n))) add(`{${name}} är ingen platshållare. Det finns ${PLACEHOLDERS.map((p) => `{${p}}`).join(', ')}.`);
+  const missing = used.filter((n) => PLACEHOLDERS.includes(n) && !mission.placeholderNote?.includes(`{${n}}`));
+  if (missing.length) add(`förklara ${missing.map((n) => `{${n}}`).join(' och ')} i stycket "> Platshållare:" direkt efter titeln.`);
+
+  for (const link of findLinks(source)) await checkLink(full, link, add);
+}
+
+const handbookFiles = existsSync(handbooksDir) ? (await readdir(handbooksDir)).filter((f) => f.endsWith('.md')) : [];
+for (const file of handbookFiles) {
+  const full = path.join(handbooksDir, file);
+  const add = (message) => problems.push(`${relative(full)}: ${message}`);
+  const source = (await readFile(full, 'utf8')).replace(/```[\s\S]*?```/g, '').replace(/<!--[\s\S]*?-->/g, '');
+  for (const link of findLinks(source)) await checkLink(full, link, add);
+}
+
 if (problems.length > 0) {
   console.error('\nInnehållskontrollen hittade något att rätta:\n');
   for (const p of problems) console.error(`  - ${p}`);
@@ -134,4 +196,7 @@ if (problems.length > 0) {
   process.exit(1);
 }
 
-console.log(`Innehållskontrollen: allt ser bra ut (${worldFiles.length} världar, ${myFiles.length} egna filer).`);
+console.log(
+  `Innehållskontrollen: allt ser bra ut (${worldFiles.length} världar, ${myFiles.length} egna filer, ` +
+    `${missionFiles.length} uppdrag, ${handbookFiles.length} handbok).`,
+);
