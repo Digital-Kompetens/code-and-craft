@@ -75,6 +75,9 @@ test('serves the data, updates after Git changes and never loops', async () => {
     assert.equal(await server.request('/other.json'), null);
   } finally {
     server.httpServer.emit('close');
+    // On Windows a closed watcher lets go of the folder only when Node
+    // gets to run again, so wait before removing it.
+    await wait(200);
     repo.remove();
   }
 });
