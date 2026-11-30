@@ -23,3 +23,18 @@ Vite never watches `.git` (`**/.git/**` is always ignored), so a commit or a bra
 - The tests (`npm test`, built into Node) create throwaway repositories and check the format, the world rules and that reading Git does not touch `.git/index`.
 - If the participant has no Git, or opens a downloaded zip, the data says `available: false` with a reason, and everything is checked off by hand.
 - Windows is to be tested by hand: `fs.watch` with `recursive` is supported there, but commits from VS Code and branch switches should be tried.
+
+## Addition 2026-11-30: branches on GitHub, and the checks
+
+### Context
+
+The missions need to see `push` (the commit is on GitHub), `merge` (it has come into `main`) and `pull` (a merge from GitHub is in `main` on this computer). The data held only local branches, so nothing on GitHub could be seen.
+
+### Decision
+
+- **`remoteBranches`** lists the branches in `refs/remotes/origin/*`, without `origin/` and without `origin/HEAD`. It sits next to `branches`, which stays local only. Other remotes are left out. `git log` reads these branches too, so a merge made on GitHub is in the history before it has been pulled. In build mode `remoteBranches` is a copy of `main`, since Pages is built from what is on GitHub.
+- **The app only knows what Git on this computer knows about GitHub.** A push updates `origin/…` at once. A merge made on GitHub shows up only after Fetch or Pull. The missions must say so, or it looks like the app is broken.
+- **The checks live in `src/modules/github-guide/git/checks.js`**, with the fixed list `branch`, `commit`, `push`, `merge`, `pull` and `revert`. The content check uses the same list. Walking the history (`src/shared/git/history.js`) knows nothing about worlds.
+- **Only a real merge commit counts as `merge`.** Otherwise a push straight to `main` in mission 2 would check off mission 4 in advance. "Squash and merge" and "Rebase and merge" on GitHub make no merge commit and do not count; the missions use "Create a merge commit", which is the default and the only one that gives a graft in the tree.
+- **The checks look at the state, not at how the participant got there.** A merge made locally and pushed counts as both `merge` and `pull`.
+- **`pull` is never checked on a published page**, which has no computer to pull to.

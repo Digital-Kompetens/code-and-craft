@@ -87,6 +87,26 @@ async function readBranches(cwd, current) {
     });
 }
 
+// The branches on GitHub, as this computer last saw them: refs/remotes/origin/*.
+// They change on push, fetch and pull, never by themselves, so a merge made
+// on GitHub shows up here only after Fetch or Pull.
+// Names come without "origin/". origin/HEAD only points at another branch
+// and is skipped. Other remotes (for example "upstream") are left out.
+async function readRemoteBranches(cwd) {
+  const out = await gitOrNull(cwd, [
+    'for-each-ref',
+    'refs/remotes/origin',
+    '--format=%(refname:lstrip=3)%09%(objectname)%09%(symref)',
+  ]);
+  if (!out) return [];
+  return out
+    .split('\n')
+    .filter(Boolean)
+    .map((line) => line.split('\t'))
+    .filter(([name, , symref]) => name !== 'HEAD' && !symref)
+    .map(([name, hash]) => ({ name, hash }));
+}
+
 // "M" for changed, "A" for added, "D" for deleted. Anything else counts as changed.
 function simpleChange(letter) {
   return letter === 'A' || letter === 'D' ? letter : 'M';
@@ -158,7 +178,8 @@ async function readStatus(cwd) {
   return { files: out ? parseStatus(out) : [] };
 }
 
-// mode "dev": every local branch and the changes not yet committed.
+// mode "dev": every local branch, the branches on GitHub and the changes
+// not yet committed.
 // mode "build": only main, since the published tree shows only main.
 export async function readGitData(cwd, mode = 'dev') {
   const repository = await findRepository(cwd);
@@ -177,18 +198,27 @@ export async function readGitData(cwd, mode = 'dev') {
       repo,
       head: { branch: 'main' },
       branches: main.map((branch) => ({ ...branch, current: true })),
+      // Pages is built from what is on GitHub, so main is on GitHub too.
+      remoteBranches: main.map(({ name, hash }) => ({ name, hash })),
       commits: main.length ? await readCommits(root, ['refs/heads/main']) : [],
       status: { files: [] },
     };
   }
 
-  const [commits, status] = await Promise.all([readCommits(root, ['--branches', 'HEAD']), readStatus(root)]);
+  const [remoteBranches, commits, status] = await Promise.all([
+    readRemoteBranches(root),
+    // The branches on GitHub too, so that a merge made there is in the
+    // history after Fetch, before the participant has pulled it.
+    readCommits(root, ['--branches', '--remotes=origin', 'HEAD']),
+    readStatus(root),
+  ]);
   return {
     source: 'dev',
     available: true,
     repo,
     head: { branch: current },
     branches: allBranches,
+    remoteBranches,
     commits,
     status,
   };

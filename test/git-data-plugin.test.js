@@ -10,6 +10,17 @@ import { makeRepo } from './helpers.js';
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
+// Waits until something is true, at most a few seconds. Git is slower to
+// start on Windows, so a fixed wait can be too short there.
+async function waitFor(condition, ms = 5000) {
+  const start = Date.now();
+  while (Date.now() - start < ms) {
+    if (condition()) return true;
+    await wait(50);
+  }
+  return condition();
+}
+
 // Just enough of a Vite dev server for the plugin.
 function fakeServer() {
   const sent = [];
@@ -44,11 +55,10 @@ test('serves the data, updates after Git changes and never loops', async () => {
   try {
     repo.write('src/my/github-guide/my-bar.js', 'export default {};\n');
     repo.commit('Add bar file');
-    await wait(500);
 
     const updates = () => server.sent.filter((m) => m.event === UPDATE_EVENT);
-    assert.ok(updates().length >= 1, 'no event after the first commit');
-    assert.equal(updates().at(-1).data.commits.length, 1);
+    const latest = () => updates().at(-1)?.data;
+    assert.ok(await waitFor(() => latest()?.commits.length === 1), 'no event after the first commit');
 
     // Quiet for a while: no events when nothing happens.
     const count = updates().length;
@@ -57,15 +67,14 @@ test('serves the data, updates after Git changes and never loops', async () => {
 
     // Switching branch is seen through .git/HEAD.
     repo.git('switch', '--quiet', '-c', 'feature/bar-special');
-    await wait(500);
-    assert.equal(updates().at(-1).data.head.branch, 'feature/bar-special');
+    assert.ok(await waitFor(() => latest().head.branch === 'feature/bar-special'), 'branch switch not seen');
 
     // A saved file is seen through Vite's own watcher.
     repo.write('src/my/github-guide/my-bar.js', "export default { specialOfTheDay: 'Soup' };\n");
     server.watcher.emit('all', 'change', 'src/my/github-guide/my-bar.js');
-    await wait(500);
+    assert.ok(await waitFor(() => latest().status.files.length > 0), 'saved file not seen');
     assert.deepEqual(
-      updates().at(-1).data.status.files.map((f) => f.path),
+      latest().status.files.map((f) => f.path),
       ['src/my/github-guide/my-bar.js'],
     );
 
@@ -75,6 +84,9 @@ test('serves the data, updates after Git changes and never loops', async () => {
     assert.equal(await server.request('/other.json'), null);
   } finally {
     server.httpServer.emit('close');
+    // On Windows a closed watcher lets go of the folder only when Node
+    // gets to run again, so wait before removing it.
+    await wait(200);
     repo.remove();
   }
 });
