@@ -1,0 +1,165 @@
+/* =====================================================================
+   The missions panel in each world (the "mask"). Only background,
+   frame and heading font change. The app's own parts (checkmarks,
+   steps, status line) look the same everywhere, so they can be trusted.
+   The locked concept images are in the project: konceptbild-uppdrag.html
+   and konceptbild-uppdrag-masker.html.
+   ===================================================================== */
+
+/* The bar: a printout from the station's terminal, with holes along the edge */
+.world-bar .missions-panel {
+  --mp-paper: #eef1ec;
+  --mp-line: #c9d0c8;
+  --mp-card: #f6f8f5;
+  --mp-ink: #1b2230;
+  --mp-ink-soft: #3d4757;
+  --mp-heading: 'Chakra Petch', sans-serif;
+}
+
+.world-bar .missions-panel::before {
+  background:
+    radial-gradient(circle at 11px 12px, #14181f 4.5px, transparent 5px) 0 0 / 22px 24px repeat-y,
+    #e3e8e1;
+  border-right: 1px dashed #b7c0b6;
+}
+
+/* The inn: a warm sheet of paper nailed to a wooden batten */
+.world-inn .missions-panel {
+  --mp-paper: #efe4cc;
+  --mp-line: #d6c6a4;
+  --mp-card: #f6eedb;
+  --mp-ink: #2a1a11;
+  --mp-ink-soft: #5a4330;
+  --mp-now-text: #6e2a00;
+  --mp-heading: 'Alegreya', Georgia, serif;
+  --mp-edge: 26px;
+}
+
+.world-inn .missions-panel::before {
+  background:
+    radial-gradient(circle at 13px 60px, #3b3a38 4.5px, #1c1a18 5.5px, transparent 6.5px) 0 0 / 26px 220px repeat-y,
+    linear-gradient(90deg, #6b4527, #8a5c36 45%, #5a3620);
+  box-shadow: 2px 0 4px rgba(0, 0, 0, 0.35);
+}
+
+.world-inn .missions-panel .mp-title {
+  font-weight: 700;
+  font-size: 34px;
+}
+
+/* Café Paradox: a lavender card with a brass frame and a time scale */
+.world-cafe .missions-panel {
+  --mp-paper: #f3ecff;
+  --mp-line: #d9cdee;
+  --mp-card: #faf6ff;
+  --mp-ink: #241a3a;
+  --mp-ink-soft: #4b3f66;
+  --mp-heading: 'Familjen Grotesk', 'Trebuchet MS', sans-serif;
+  --mp-edge: 26px;
+  border-left: 3px solid #b8902f;
+  border-radius: 18px 0 0 18px;
+  overflow: hidden;
+}
+
+.world-cafe .missions-panel::before {
+  background:
+    repeating-linear-gradient(180deg, #b8902f 0 2px, transparent 2px 60px) 2px 0 / 18px 100%,
+    repeating-linear-gradient(180deg, #8a6c2a 0 1.5px, transparent 1.5px 12px) 2px 0 / 9px 100%,
+    #ebe1fa;
+  background-repeat: no-repeat;
+  border-right: 1px solid #d9cdee;
+}
+
+/* On wide screens the scene makes room for the panel, so that what you
+   change (the menu, today's special) is still visible next to it. */
+@media (min-width: 64.01rem) {
+  .app.panel-open {
+    padding-right: min(440px, 100vw);
+  }
+}
+
+/* ---------- Top bar: the Missions button and the Settings menu ---------- */
+.bar > .topbar {
+  z-index: 70;
+}
+
+.topbar-brand {
+  font-family: var(--font-heading, inherit);
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1.2;
+}
+
+.topbar-brand small {
+  display: block;
+  font-weight: 400;
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  position: relative;
+}
+
+.topbar-button {
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  padding: 0.4rem 0.9rem;
+  border-radius: var(--radius);
+  border: 2px solid var(--button-border);
+  background: var(--button-bg);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.topbar-button[aria-pressed='true'],
+.topbar-button[aria-expanded='true'] {
+  background: var(--color-text);
+  border-color: var(--color-text);
+  color: var(--color-bg);
+}
+
+.settings-menu {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  z-index: 60;
+  width: min(22rem, 90vw);
+  display: grid;
+  gap: 1rem;
+  padding: 1rem 1.1rem;
+  border-radius: var(--radius);
+  border: 2px solid var(--button-border);
+  background: var(--color-bg);
+  color: var(--color-text);
+  box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.45);
+}
+
+.settings-menu h2 {
+  font-size: 1rem;
+  margin-bottom: 0.4rem;
+}
+
+.settings-menu .switcher {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.settings-menu .switcher-label {
+  display: none;
+}
+
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.settings-row .topbar-button {
+  min-width: 4.5rem;
+}

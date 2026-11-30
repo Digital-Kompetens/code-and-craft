@@ -1,0 +1,48 @@
+# 0002: The mission format and where the handbook lives
+
+Date: 2026-11-30. Status: accepted.
+
+## Context
+
+The guide has two kinds of text. The handbook holds every explanation. The missions are the exercises, shown one at a time in the missions panel. Both must also read well as plain Markdown on GitHub, and later as a Word file made with pandoc, so a coach can edit them without learning any special syntax.
+
+The panel needs to find the title, the intro, the checklist and the folds in a mission, know which checklist lines the app can check in Git, and fill in names that depend on the world.
+
+## Decision
+
+### The handbook
+
+- **One handbook per guide, in `handbooks/<module id>.md` at the root**, for example `handbooks/github-guide.md`. Everyone can find it without digging through the modules. This is the one exception to "everything for a guide lives in its folder" (see `CLAUDE.md`). Removing a guide means removing its handbook too.
+- **It can be read on its own**, without the app. code-and-craft is the example project. What only applies to the missions stands in visible paragraphs that start with `> **I uppdragen:**` and end with a link to the mission where you practise it.
+- **Headings are the anchors**, with GitHub's rules: lower case, spaces become hyphens, punctuation is removed, letters like å, ä and ö stay. `headingAnchor()` in `src/shared/missions/parseMission.js` does the same.
+
+### A mission file
+
+- **The missions live in the guide's folder**, `src/modules/<module id>/missions/`, one file each. The order comes from the file name (`01-own-place.md`, `02-first-change.md`, ...). No front matter.
+- **Fixed headings.** `#` is the title. Right after it may come a quote that starts with `> Platshållare:` and explains the placeholders for readers on GitHub; the panel leaves it out. The text before the first `##` is the intro. Then come these `##` headings, in this order: `Det här behövs`, `Checklista`, `Visa hur i VS Code`, `Visa kommandot i terminalen`, `Om något blir fel`. Only the title, `Checklista` and the link to the handbook are required. Headings that are there must be spelled right and come in order.
+- **The last line is a link to the handbook**, for example `[Läs mer om fork i handboken](../../../../handbooks/github-guide.md#fork)`. The panel shows it as "read more".
+- **Markers at the end of a checklist line**, as HTML comments, so they are invisible on GitHub and in Word:
+  - `<!-- git: name -->`: the app checks the line off when it sees it in Git (a round, blue checkmark). The names are `GIT_CHECKS` in `src/modules/github-guide/git/checks.js`: `branch`, `commit`, `push`, `merge`, `pull` and `revert`.
+  - `<!-- show: name -->`: the thing on the page that the line is about, for "Visa var" in X-ray. Hidden in version 1.0.
+  - A line without a marker is checked off by the participant (a square, green checkmark).
+  - A line that starts with `Frivilligt` is optional and does not count toward "done".
+- **Checks are per world, not per mission.** They look at the state of Git. `commit` and `push` are therefore already checked after mission 2, so later missions only mark what is new there.
+- **Placeholders**: `{world}` (`bar`, `inn`, `cafe`), `{myFile}` (`my-bar.js` and so on) and `{owner}` (the user name on GitHub, read from Git). The panel fills them in for the world you are in.
+
+### One reader for both
+
+`src/shared/missions/parseMission.js` reads the format. The panel uses it in the browser, and `scripts/check-content.js` uses it in Node, so they can never disagree. It understands only the Markdown the missions use: headings, paragraphs, lists, code blocks, quotes, and inline code, bold and links.
+
+The content check (`npm run check`, run before every build) says when:
+
+- a heading is unknown, misspelled or out of order, or the checklist or the handbook link is missing
+- a `<!-- git: … -->` name is not in `GIT_CHECKS`
+- a placeholder is unknown, or used but not explained in `> Platshållare:`
+- a link in a mission or a handbook goes to a file or heading that does not exist
+
+## Consequences
+
+- Renaming a heading in the handbook breaks links, and the content check says which.
+- The panel (`src/shared/missions/MissionsPanel.jsx`) is shared by every guide. A guide gives it its missions, its checks and its look (the "mask" in its own CSS).
+- In version 1.0 the panel links to the handbook on GitHub. When the handbook becomes a page in the app (1.1), only `resolveLink` in the guide's `missions/index.js` changes.
+- Pandoc reads the handbook as `gfm` and should not add its own table of contents, since the handbook has one.

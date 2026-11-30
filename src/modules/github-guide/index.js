@@ -6,6 +6,11 @@
 
 import './themes/index.css';
 import './styles/base.css';
+import './styles/missions-masks.css';
+// Heading fonts for the missions panel in each world, bundled with the app.
+import '@fontsource/chakra-petch/600.css';
+import '@fontsource/alegreya/700.css';
+import '@fontsource/familjen-grotesk/600.css';
 import GuideView from './components/GuideView.jsx';
 
 export default {

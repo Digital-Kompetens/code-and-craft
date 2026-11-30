@@ -1,0 +1,47 @@
+// =====================================================================
+// The missions in this guide, read from the Markdown files in this folder.
+// The order comes from the file names (01-, 02-, ...).
+//
+// Placeholders in the files are filled in for the world you are in:
+//   {world}   bar, inn or cafe
+//   {myFile}  my-bar.js, my-inn.js or my-cafe.js
+//   {owner}   your user name on GitHub, read from Git
+// =====================================================================
+
+import { parseMission } from '../../../shared/missions/parseMission.js';
+
+const files = import.meta.glob('./*.md', { query: '?raw', import: 'default', eager: true });
+
+export const missionSources = Object.keys(files)
+  .sort()
+  .map((path) => ({ id: path.replace(/^\.\//, '').replace(/\.md$/, ''), source: files[path] }));
+
+// The missions where the explanation of the checkmarks is shown above
+// the checklist: the first one where the app checks something off, and
+// a reminder later.
+export const LEGEND_ON = ['02-first-change', '04-oops'];
+
+// The handbook on GitHub. In version 1.0 the panel links there.
+export const HANDBOOK_URL = 'https://github.com/Digital-Kompetens/code-and-craft/blob/main/handbooks/github-guide.md';
+
+export function fillPlaceholders(source, { worldId, owner }) {
+  return source
+    .replaceAll('{world}', worldId)
+    .replaceAll('{myFile}', `my-${worldId}.js`)
+    .replaceAll('{owner}', owner || 'ANVÄNDARNAMN');
+}
+
+export function missionsFor(worldId, owner) {
+  return missionSources.map(({ id, source }) => ({
+    id,
+    mission: parseMission(fillPlaceholders(source, { worldId, owner })),
+  }));
+}
+
+// Links in the files are written for GitHub, relative to the file.
+// The panel turns links to the handbook into the handbook on GitHub.
+export function resolveLink(href) {
+  const handbook = href.match(/handbooks\/github-guide\.md(#.*)?$/);
+  if (handbook) return HANDBOOK_URL + (handbook[1] ?? '');
+  return href;
+}

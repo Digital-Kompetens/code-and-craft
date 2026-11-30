@@ -1,0 +1,491 @@
+/* =====================================================================
+   The missions panel. The same build in every guide and world.
+   A guide's theme only changes the variables below and the edge
+   (.missions-panel::before): background, frame and heading font.
+   Body text is always Atkinson Hyperlegible Next. Contrast is at least
+   7:1 against the paper in every world.
+   ===================================================================== */
+
+.missions-panel {
+  /* The app's own parts: the same in every world */
+  --mp-self: #22593f; /* checked off by the participant */
+  --mp-git: #2b3f8f; /* checked off by the app */
+  --mp-now: #b34700; /* the mission you are on (the field in the steps) */
+  --mp-now-text: #7a2f00; /* the same colour as text, dark enough for 7:1 */
+  --mp-status: #1e2a4a;
+  --mp-status-text: #e8ecf4;
+  --mp-branch: #ffd08a;
+
+  /* The mask: changed per world */
+  --mp-paper: #eef1ec;
+  --mp-line: #c9d0c8;
+  --mp-card: #f6f8f5;
+  --mp-ink: #1b2230;
+  --mp-ink-soft: #3d4757;
+  --mp-heading: 'Chakra Petch', sans-serif;
+  --mp-edge: 22px;
+
+  position: fixed;
+  top: var(--mp-top, 0px);
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  width: min(440px, 100vw);
+  display: flex;
+  flex-direction: column;
+  background: var(--mp-paper);
+  color: var(--mp-ink);
+  font-family: 'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  box-shadow: -24px 0 48px -20px rgba(0, 0, 0, 0.65);
+}
+
+.missions-panel::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--mp-edge);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.mp-scroll {
+  flex: 1;
+  overflow: auto;
+  padding: 18px 26px 18px calc(var(--mp-edge) + 22px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.missions-panel a {
+  color: var(--mp-ink);
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
+.missions-panel code {
+  font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  font-size: 0.92em;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.missions-panel button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.missions-panel :focus-visible {
+  outline: 3px solid var(--mp-ink);
+  outline-offset: 2px;
+}
+
+/* ---------- Steps ---------- */
+.mp-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.mp-progress {
+  flex: 1;
+}
+
+.mp-step {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 15px;
+  color: var(--mp-ink-soft);
+}
+
+.mp-step b {
+  color: var(--mp-now-text);
+}
+
+.mp-bar {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 6px;
+  margin-top: 6px;
+  align-items: center;
+}
+
+.mp-bar span {
+  height: 10px;
+  border-radius: 2px;
+  border: 1.5px solid var(--mp-ink-soft);
+}
+
+.mp-bar span.done {
+  background: var(--mp-ink);
+  border-color: var(--mp-ink);
+}
+
+.mp-bar span.now {
+  height: 16px;
+  border: 2.5px solid var(--mp-now);
+  background: linear-gradient(90deg, var(--mp-now) var(--p), transparent var(--p));
+}
+
+.mp-close {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--mp-ink-soft);
+  border-radius: 8px;
+  background: transparent;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+/* ---------- Mission text ---------- */
+.mp-title {
+  margin: 4px 0 0;
+  font-family: var(--mp-heading);
+  font-weight: 600;
+  font-size: 32px;
+  line-height: 1.1;
+}
+
+.mp-title:focus {
+  outline: none;
+}
+
+.mp-scroll > *,
+.mp-fold details {
+  min-width: 0;
+}
+
+.mp-want p {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.mp-want p + p {
+  margin-top: 8px;
+}
+
+.mp-info {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  border: 1.5px solid var(--mp-line);
+  border-radius: 8px;
+  background: var(--mp-card);
+  color: var(--mp-ink-soft);
+}
+
+.mp-info b {
+  color: var(--mp-ink);
+}
+
+.mp-info p {
+  margin: 2px 0 0;
+}
+
+.mp-i {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--mp-ink);
+  color: var(--mp-paper);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 15px;
+  font-family: Georgia, serif;
+  font-style: italic;
+}
+
+/* ---------- Checklist ---------- */
+.mp-listhead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.mp-listhead h3 {
+  margin: 0;
+  font-family: var(--mp-heading);
+  font-size: 19px;
+}
+
+.mp-q {
+  width: 28px;
+  height: 28px;
+  border: 1.5px solid var(--mp-ink-soft);
+  border-radius: 50%;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.mp-legend {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px 12px;
+  align-items: center;
+  font-size: 15px;
+  line-height: 1.45;
+  background: var(--mp-card);
+  border: 1.5px solid var(--mp-line);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.mp-ok {
+  grid-column: 1 / -1;
+  justify-self: end;
+  font-weight: 700;
+  border: 1.5px solid var(--mp-ink);
+  border-radius: 6px;
+  padding: 4px 10px;
+  background: transparent;
+}
+
+.mp-checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.mp-checklist li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 8px 4px;
+  border-bottom: 1px solid var(--mp-line);
+}
+
+.mp-checklist li.is-done .mp-t {
+  color: var(--mp-ink-soft);
+}
+
+.mp-box {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border-radius: 6px;
+  border: 2px solid var(--mp-ink-soft);
+  background: transparent;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-weight: 700;
+}
+
+/* An empty round box: the app will check this off when it sees it in Git */
+.mp-box.mp-git {
+  border-radius: 50%;
+}
+
+.mp-box.mp-self.is-done {
+  background: var(--mp-self);
+  border-color: var(--mp-self);
+}
+
+.mp-box.mp-git.is-done {
+  background: var(--mp-git);
+  border-color: var(--mp-git);
+}
+
+.mp-box[aria-disabled='true'] {
+  cursor: default;
+}
+
+.mp-t {
+  padding-top: 3px;
+}
+
+/* ---------- Folds ---------- */
+.mp-fold {
+  display: grid;
+  gap: 6px;
+}
+
+.mp-fold details {
+  border: 1.5px solid var(--mp-line);
+  border-radius: 8px;
+  background: var(--mp-card);
+}
+
+.mp-fold summary {
+  padding: 9px 12px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.mp-fold-body {
+  padding: 0 14px 12px;
+}
+
+.mp-fold-body p,
+.mp-fold-body ul,
+.mp-fold-body ol {
+  margin: 8px 0 0;
+}
+
+.mp-fold-body ul,
+.mp-fold-body ol {
+  padding-left: 1.3em;
+}
+
+.mp-fold-body li + li {
+  margin-top: 4px;
+}
+
+.mp-fold-body pre {
+  margin: 8px 0 0;
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: var(--mp-status);
+  color: var(--mp-status-text);
+  overflow-x: auto;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.mp-fold-body pre code {
+  font-weight: 400;
+  overflow-wrap: normal;
+}
+
+.mp-more {
+  margin: 0;
+}
+
+/* ---------- Navigation ---------- */
+.mp-nav {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mp-nav button {
+  white-space: nowrap;
+  font-size: 15.5px;
+  font-weight: 700;
+  padding: 9px 12px;
+  border: 1.5px solid var(--mp-ink);
+  border-radius: 8px;
+  background: transparent;
+}
+
+.mp-nav button.primary {
+  background: var(--mp-ink);
+  color: var(--mp-paper);
+}
+
+.mp-nav button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.mp-all {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.mp-all button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  padding: 10px 12px;
+  border: 1.5px solid var(--mp-line);
+  border-radius: 8px;
+  background: var(--mp-card);
+  font-size: 17px;
+}
+
+.mp-all button[aria-current='step'] {
+  border: 2.5px solid var(--mp-now);
+}
+
+.mp-all-n {
+  font-weight: 700;
+  width: 1.5em;
+}
+
+.mp-all-done {
+  margin-left: auto;
+  font-size: 14px;
+  font-weight: 700;
+  border: 1.5px solid var(--mp-ink);
+  border-radius: 6px;
+  padding: 2px 8px;
+}
+
+.mp-free {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--mp-ink-soft);
+}
+
+/* ---------- Status line, like the bottom left corner of VS Code ---------- */
+.mp-status {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 38px;
+  padding: 6px 16px 6px 22px;
+  background: var(--mp-status);
+  color: var(--mp-status-text);
+  font-size: 14.5px;
+}
+
+.mp-branch {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--mp-branch);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.mp-dirty {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mp-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--mp-branch);
+}
+
+/* On a phone the panel fills the screen */
+@media (max-width: 40rem) {
+  .missions-panel {
+    top: 0;
+    width: 100vw;
+  }
+}
