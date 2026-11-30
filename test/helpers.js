@@ -5,6 +5,10 @@ import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, dirname } from 'node:path';
 
+// On Windows a folder can stay locked for a moment after a watcher is
+// closed, so removing it is retried instead of failing the test.
+const REMOVE = { recursive: true, force: true, maxRetries: 10, retryDelay: 100 };
+
 export function makeRepo() {
   const dir = mkdtempSync(join(tmpdir(), 'code-and-craft-test-'));
   const git = (...args) => execFileSync('git', args, { cwd: dir, encoding: 'utf8' });
@@ -12,6 +16,8 @@ export function makeRepo() {
   git('config', 'user.name', 'Test');
   git('config', 'user.email', 'test@example.com');
   git('config', 'commit.gpgsign', 'false');
+  // Same line endings on every computer, and no warnings about them.
+  git('config', 'core.autocrlf', 'false');
 
   const write = (path, text) => {
     mkdirSync(dirname(join(dir, path)), { recursive: true });
@@ -22,7 +28,7 @@ export function makeRepo() {
     git('commit', '--quiet', '-m', message);
     return git('rev-parse', 'HEAD').trim();
   };
-  const remove = () => rmSync(dir, { recursive: true, force: true });
+  const remove = () => rmSync(dir, REMOVE);
 
   return { dir, git, write, commit, remove };
 }
@@ -38,7 +44,8 @@ export function makeGitHub() {
   const clone = () => {
     const parent = mkdtempSync(join(tmpdir(), 'code-and-craft-clone-'));
     const cloneDir = join(parent, 'code-and-craft');
-    execFileSync('git', ['clone', '--quiet', dir, cloneDir], { stdio: 'ignore' });
+    // core.autocrlf must be set before the files are checked out.
+    execFileSync('git', ['clone', '--quiet', '-c', 'core.autocrlf=false', dir, cloneDir], { stdio: 'ignore' });
     clones.push(parent);
     const git = (...args) => execFileSync('git', args, { cwd: cloneDir, encoding: 'utf8' });
     git('config', 'user.name', 'Test');
@@ -63,8 +70,8 @@ export function makeGitHub() {
   original.git('push', '--quiet', 'origin', 'main');
 
   const remove = () => {
-    rmSync(dir, { recursive: true, force: true });
-    for (const parent of clones) rmSync(parent, { recursive: true, force: true });
+    rmSync(dir, REMOVE);
+    for (const parent of clones) rmSync(parent, REMOVE);
   };
   return { dir, clone, remove };
 }
