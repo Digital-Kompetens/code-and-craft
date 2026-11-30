@@ -26,3 +26,45 @@ export function makeRepo() {
 
   return { dir, git, write, commit, remove };
 }
+
+// A stand-in for GitHub: a bare repository with main, holding the
+// starter file every fork gets. clone() gives a computer that works
+// against it, with origin pointing there.
+export function makeGitHub() {
+  const dir = mkdtempSync(join(tmpdir(), 'code-and-craft-github-'));
+  execFileSync('git', ['init', '--quiet', '--bare', '--initial-branch=main', dir]);
+  const clones = [];
+
+  const clone = () => {
+    const parent = mkdtempSync(join(tmpdir(), 'code-and-craft-clone-'));
+    const cloneDir = join(parent, 'code-and-craft');
+    execFileSync('git', ['clone', '--quiet', dir, cloneDir], { stdio: 'ignore' });
+    clones.push(parent);
+    const git = (...args) => execFileSync('git', args, { cwd: cloneDir, encoding: 'utf8' });
+    git('config', 'user.name', 'Test');
+    git('config', 'user.email', 'test@example.com');
+    git('config', 'commit.gpgsign', 'false');
+    const write = (path, text) => {
+      mkdirSync(dirname(join(cloneDir, path)), { recursive: true });
+      writeFileSync(join(cloneDir, path), text);
+    };
+    const commit = (message) => {
+      git('add', '--all');
+      git('commit', '--quiet', '-m', message);
+      return git('rev-parse', 'HEAD').trim();
+    };
+    return { dir: cloneDir, git, write, commit };
+  };
+
+  // The original's first commit, which creates the starter file.
+  const original = clone();
+  original.write('src/my/github-guide/my-bar.js', 'export default {};\n');
+  original.commit('Add starter files');
+  original.git('push', '--quiet', 'origin', 'main');
+
+  const remove = () => {
+    rmSync(dir, { recursive: true, force: true });
+    for (const parent of clones) rmSync(parent, { recursive: true, force: true });
+  };
+  return { dir, clone, remove };
+}
