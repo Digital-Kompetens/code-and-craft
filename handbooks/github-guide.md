@@ -28,7 +28,7 @@ Handboken förklarar Git och GitHub: vad det är, hur du gör och vad du kan tes
 
 Exemplen kommer från **code-and-craft**, en träningsapp för Git och GitHub, men förklaringarna gäller i alla projekt. I appen väljer du en av tre **världar**: Baren vid bältets ände, Värdshuset Halva Draken eller Kafé Paradox. Du övar genom att ändra skylten, menyn och dagens special i din egen kopia av appen, och ändringarna syns på sidan. Ett antal uppdrag leder dig från en egen kopia till din första merge conflict, och appen bockar av det den ser i Git.
 
-Du kan se hur appen ser ut på [digital-kompetens.github.io/code-and-craft](https://digital-kompetens.github.io/code-and-craft/). Vill du öva på det du läser här, börja med [uppdrag 1, Nycklarna](../src/modules/github-guide/missions/01-keys.md).
+Du kan se hur appen ser ut på [digital-kompetens.github.io/code-and-craft](https://digital-kompetens.github.io/code-and-craft/). Vill du öva på det du läser här, börja med [uppdrag 1, Eget ställe](../src/modules/github-guide/missions/01-own-place.md).
 
 > **I uppdragen:** stycken som börjar så här gäller bara den som gör uppdragen i appen. Gör du inte uppdragen kan du hoppa över dem.
 
@@ -158,7 +158,7 @@ Med en clone av originalet kan du hämta uppdateringar, men du kan inte skicka u
 
 I många team gör alla clone av samma repo och arbetar i det tillsammans. Då har ägaren bjudit in dem som **collaborators**, personer som får ändra i repot, och de får pusha. Fork används när man inte är inbjuden, till exempel i öppen källkod.
 
-> **I uppdragen:** du gör en fork av code-and-craft. Testa det i [uppdrag 1, Nycklarna](../src/modules/github-guide/missions/01-keys.md).
+> **I uppdragen:** du gör en fork av code-and-craft. Testa det i [uppdrag 1, Eget ställe](../src/modules/github-guide/missions/01-own-place.md).
 
 ## Actions och Pages
 
@@ -183,7 +183,7 @@ En körning tar ett par minuter. Under tiden visar fliken Actions en gul cirkel 
 
 **Varför syns inte min ändring på sidan?** Sidan visar bara det som finns i `main` på GitHub. En ändring syns när den är i en commit, har kommit upp till GitHub och har kommit in i `main`, och när Actions är klar.
 
-> **I uppdragen:** din sida får adressen `https://ANVÄNDARNAMN.github.io/code-and-craft/`. Testa det i [uppdrag 1, Nycklarna](../src/modules/github-guide/missions/01-keys.md).
+> **I uppdragen:** din sida får adressen `https://ANVÄNDARNAMN.github.io/code-and-craft/`. Testa det i [uppdrag 1, Eget ställe](../src/modules/github-guide/missions/01-own-place.md).
 
 ## Clone
 
