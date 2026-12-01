@@ -147,28 +147,25 @@
   margin-bottom: 0.4rem;
 }
 
-/* The world switcher: three buttons that belong together, with a small
-   gap before Missions so the two groups are easy to tell apart. */
-.topbar .switcher {
-  gap: 0.35rem;
-  margin-right: 0.75rem;
+/* Left: where you are (code-and-craft and the world). Right: what you do. */
+.topbar-where {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
 }
 
-.topbar .switcher button {
-  font-weight: 400;
-}
-
-.topbar .switcher button[aria-pressed='true'] {
-  font-weight: 700;
-}
-
-/* On a phone: the world switcher on a line of its own at the top, then
-   the name, Missions and Settings. Otherwise the bar breaks into three
-   ragged lines. The switcher goes first so that the Tab order follows
-   what you see (the name is not a stop for Tab). */
+/* On a phone: the world switcher on a line of its own at the top, as
+   wide as the screen, then code-and-craft, Missions and Settings. The
+   switcher goes first so the Tab order follows what you see. */
 @media (max-width: 40rem) {
   .topbar {
     row-gap: 0.5rem;
+  }
+
+  .topbar-where,
+  .topbar-actions {
+    display: contents;
   }
 
   .topbar-brand {
@@ -177,18 +174,22 @@
     font-size: 0.95rem;
   }
 
-  .topbar-brand small {
-    display: none;
-  }
-
-  .topbar-actions {
-    display: contents;
-  }
-
   .topbar .switcher {
     order: -1;
     flex-basis: 100%;
-    margin-right: 0;
+  }
+
+  .switcher-track {
+    flex: 1;
+  }
+
+  .switcher-option {
+    flex: 1;
+    text-align: center;
+  }
+
+  .switcher-option span {
+    padding-inline: 0.4rem;
   }
 }
 

@@ -96,16 +96,18 @@ export default function GuideView({ settings }) {
   return (
     <div ref={appRef} className={`app world-${world.id}${motion ? '' : ' motion-off'}${panelOpen ? ' panel-open' : ''}`}>
       <div className="topbar" ref={topbar}>
-        <div className="topbar-brand">
-          {world.name}
-          <small>code-and-craft · Git och GitHub</small>
+        <div className="topbar-where">
+          <div className="topbar-brand">
+            code-and-craft
+            <small>Git och GitHub</small>
+          </div>
+          <WorldSwitcher worlds={worlds} currentId={world.id} onChange={setWorldId} />
         </div>
         <div className="topbar-actions">
-          <WorldSwitcher worlds={worlds} currentId={world.id} onChange={setWorldId} />
           <button
             type="button"
             ref={missionsButton}
-            className="topbar-button topbar-missions"
+            className="topbar-button"
             aria-pressed={panelOpen}
             onClick={togglePanel}
           >
