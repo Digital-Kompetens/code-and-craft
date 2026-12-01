@@ -10,8 +10,8 @@
   /* The app's own parts: the same in every world */
   --mp-self: #22593f; /* checked off by the participant */
   --mp-git: #2b3f8f; /* checked off by the app */
-  /* The world's own colour: the mission you are on, Nästa and the book
-     icon. Each theme sets it from a colour that is already in its scene. */
+  /* The world's own colour: the mission you are on and Nästa.
+     Each theme sets it from a colour that is already in its scene. */
   --mp-now: #a3195b; /* fields and frames, at least 3:1 on the paper */
   --mp-now-text: #7d1245; /* the same colour as text and icons, at least 7:1 */
   --mp-status: #1e2a4a;
@@ -211,10 +211,8 @@
   font-style: italic;
 }
 
-/* The book has the world's colour, so it does not look like the "i" */
-.mp-i-book {
-  background: var(--mp-now-text);
-}
+/* The book and the "i" are both ink, the same in every world. Only the
+   symbol tells them apart (decided 2026-12-02, being tested). */
 
 /* ---------- Checklist ---------- */
 .mp-listhead {
