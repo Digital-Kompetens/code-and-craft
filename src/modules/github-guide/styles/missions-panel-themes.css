@@ -9,9 +9,9 @@
 /* The bar: a printout from the station's terminal, with holes along the edge */
 .world-bar .missions-panel {
   --mp-paper: #eef1ec;
-  /* The pink from today's special sign, darkened */
-  --mp-now: #a3195b;
-  --mp-now-text: #7d1245;
+  /* The violet from the nebula in the window, darkened */
+  --mp-now: #6a3aa8;
+  --mp-now-text: #4e2a80;
   --mp-line: #c9d0c8;
   --mp-card: #f6f8f5;
   --mp-ink: #1b2230;
