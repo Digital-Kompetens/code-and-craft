@@ -28,7 +28,7 @@ Handboken förklarar Git och GitHub: vad det är, hur du gör och vad du kan tes
 
 Exemplen kommer från **code-and-craft**, en träningsapp för Git och GitHub, men förklaringarna gäller i alla projekt. I appen väljer du en av tre **världar**: Baren vid bältets ände, Värdshuset Halva Draken eller Kafé Paradox. Du övar genom att ändra skylten, menyn och dagens special i din egen kopia av appen, och ändringarna syns på sidan. Ett antal uppdrag leder dig från en egen kopia till din första merge conflict, och appen bockar av det den ser i Git.
 
-Du kan se hur appen ser ut på [digital-kompetens.github.io/code-and-craft](https://digital-kompetens.github.io/code-and-craft/). Vill du öva på det du läser här, börja med [uppdrag 1, Eget ställe](../src/modules/github-guide/missions/01-own-place.md).
+Du kan se hur appen ser ut på [digital-kompetens.github.io/code-and-craft](https://digital-kompetens.github.io/code-and-craft/). Vill du öva på det du läser här, börja med [uppdrag 1, Eget ställe](../src/modules/github-guide/missions/01-own-place.md). Uppdragen kan göras i valfri ordning, men de bygger på varandra, så första gången är det enklast att ta dem i tur och ordning.
 
 > **I uppdragen:** stycken som börjar så här gäller bara den som gör uppdragen i appen. Gör du inte uppdragen kan du hoppa över dem.
 

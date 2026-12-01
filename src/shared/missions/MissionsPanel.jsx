@@ -250,40 +250,46 @@ export default function MissionsPanel({
           </>
         )}
 
-
-
-        {/* Moving between missions comes last, below a line, so it is
-            always in the same place. */}
+        {/* Moving between missions comes first in the end part, below a
+            line, so it is always in the same place. The arrows are hidden
+            from screen readers, which read just "Nästa". */}
         <div className="mp-footer">
           <div className="mp-nav">
             {view === 'all' ? (
-              <button type="button" className="primary" onClick={() => setView('mission')}>Tillbaka till uppdraget</button>
+              <button type="button" className="primary" onClick={() => setView('mission')}>
+                <span aria-hidden="true">← </span>Tillbaka till uppdraget
+              </button>
             ) : (
               <>
-                <button type="button" disabled={currentIndex === 0} onClick={() => goTo(currentIndex - 1)}>Föregående</button>
+                <button type="button" disabled={currentIndex === 0} onClick={() => goTo(currentIndex - 1)}>
+                  <span aria-hidden="true">← </span>Föregående
+                </button>
                 <button type="button" onClick={() => setView('all')}>Alla uppdrag</button>
-                <button type="button" className="primary" disabled={currentIndex === missions.length - 1} onClick={() => goTo(currentIndex + 1)}>Nästa</button>
+                <button type="button" className="primary" disabled={currentIndex === missions.length - 1} onClick={() => goTo(currentIndex + 1)}>
+                  Nästa<span aria-hidden="true"> →</span>
+                </button>
               </>
             )}
           </div>
         </div>
 
-        {/* Reading on: the handbook section for this mission and the whole
-            handbook, together in one box, like "Det här behövs" above. */}
+        {/* Reading on, last: the handbook section for this mission, or the
+            whole handbook when the list of all missions is shown. */}
         <div className="mp-info mp-read">
-          <span className="mp-i" aria-hidden="true"><BookIcon /></span>
+          <span className="mp-i mp-i-book" aria-hidden="true"><BookIcon /></span>
           <div>
-            {view === 'mission' && entry.mission.handbookLink && (
-
+            {view === 'mission' && entry.mission.handbookLink ? (
               <a href={resolveLink(entry.mission.handbookLink.href)} target="_blank" rel="noreferrer">
                 {entry.mission.handbookLink.text}
                 <span className="sr-only"> (öppnas i en ny flik)</span>
               </a>
+            ) : (
+              <a href={handbookUrl} target="_blank" rel="noreferrer">
+                Hela handboken på GitHub<span className="sr-only"> (öppnas i en ny flik)</span>
+              </a>
             )}
           </div>
         </div>
-
-        
       </div>
 
       <div className="mp-status" role="status">

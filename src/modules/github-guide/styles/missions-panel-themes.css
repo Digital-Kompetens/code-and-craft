@@ -9,6 +9,9 @@
 /* The bar: a printout from the station's terminal, with holes along the edge */
 .world-bar .missions-panel {
   --mp-paper: #eef1ec;
+  /* The pink from today's special sign, darkened */
+  --mp-now: #a3195b;
+  --mp-now-text: #7d1245;
   --mp-line: #c9d0c8;
   --mp-card: #f6f8f5;
   --mp-ink: #1b2230;
@@ -26,11 +29,13 @@
 /* The inn: a warm sheet of paper nailed to a wooden batten */
 .world-inn .missions-panel {
   --mp-paper: #efe4cc;
+  /* The rust red of the inn (its accent colour) */
+  --mp-now: #8c2f1b;
+  --mp-now-text: #6e2412;
   --mp-line: #d6c6a4;
   --mp-card: #f6eedb;
   --mp-ink: #2a1a11;
   --mp-ink-soft: #5a4330;
-  --mp-now-text: #6e2a00;
   --mp-heading: 'Alegreya', Georgia, serif;
   --mp-edge: 26px;
 }
@@ -50,6 +55,9 @@
 /* Café Paradox: a lavender card with a brass frame and a time scale */
 .world-cafe .missions-panel {
   --mp-paper: #f3ecff;
+  /* The rose from today's special card, darkened */
+  --mp-now: #a8386a;
+  --mp-now-text: #7f2650;
   --mp-line: #d9cdee;
   --mp-card: #faf6ff;
   --mp-ink: #241a3a;
