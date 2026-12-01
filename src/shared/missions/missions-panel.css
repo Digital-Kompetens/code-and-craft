@@ -482,10 +482,9 @@
   background: var(--mp-branch);
 }
 
-/* On a phone the panel fills the screen */
+/* On a phone the panel fills the screen below the top bar */
 @media (max-width: 40rem) {
   .missions-panel {
-    top: 0;
     width: 100vw;
   }
 }

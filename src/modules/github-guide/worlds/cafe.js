@@ -12,6 +12,10 @@ export default {
   // and branch names. Do not change.
   id: 'cafe',
 
+  // The short name on the world switcher in the top bar. The participant's
+  // file can rename the sign, but the switcher keeps this name.
+  label: 'Kaféet',
+
   name: 'Kafé Paradox',
 
   tagline: 'Kaffet är klart innan du beställer. Tyngdkraften är frivillig.',

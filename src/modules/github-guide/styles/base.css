@@ -47,9 +47,10 @@ p {
 /* ---------- The bar: one big stage ---------- */
 .bar {
   position: relative;
-  min-height: 100vh;
+  /* The top bar sits above the scene, so the scene fills the rest of the screen */
+  min-height: calc(100vh - var(--mp-top, 0px));
   display: grid;
-  grid-template-rows: auto auto 1fr 9rem;
+  grid-template-rows: auto 1fr 9rem;
   overflow: hidden;
 }
 
@@ -66,8 +67,14 @@ p {
   z-index: 1;
 }
 
-/* ---------- Top bar: world switcher and motion button ---------- */
+/* ---------- Top bar: world switcher, Missions and Settings ----------
+   It stays at the top when the page scrolls, and it is not pushed aside
+   when the missions panel opens. */
 .topbar {
+  position: sticky;
+  top: 0;
+  background: var(--color-bg);
+  border-bottom: 2px solid var(--button-border);
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -514,7 +521,7 @@ button:focus-visible {
 /* ---------- Small screens: the signs are stacked ---------- */
 @media (max-width: 64rem) {
   .bar {
-    grid-template-rows: auto auto auto 3rem;
+    grid-template-rows: auto auto 3rem;
   }
 
   .bar-main {
@@ -556,7 +563,7 @@ button:focus-visible {
 /* Low screens, for example a TV with large scaling */
 @media (max-height: 650px) and (min-width: 64rem) {
   .bar {
-    grid-template-rows: auto auto 1fr 4.5rem;
+    grid-template-rows: auto 1fr 4.5rem;
   }
 
   .name-sign {
@@ -602,7 +609,7 @@ button:focus-visible {
 /* Half screen, for example code on one side and the browser on the other */
 @media (min-width: 40.01rem) and (max-width: 64rem) {
   .bar {
-    grid-template-rows: auto auto 1fr 5rem;
+    grid-template-rows: auto 1fr 5rem;
   }
 
   .topbar {
@@ -683,7 +690,7 @@ button:focus-visible {
 /* Mobile: one column */
 @media (max-width: 40rem) {
   .bar {
-    grid-template-rows: auto auto auto 2.5rem;
+    grid-template-rows: auto auto 2.5rem;
   }
 
   /* Darken the room a little so the signs stand out */

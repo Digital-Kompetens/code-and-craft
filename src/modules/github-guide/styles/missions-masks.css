@@ -71,15 +71,16 @@
 }
 
 /* On wide screens the scene makes room for the panel, so that what you
-   change (the menu, today's special) is still visible next to it. */
+   change (the menu, today's special) is still visible next to it.
+   Only the scene moves: the top bar keeps its full width. */
 @media (min-width: 64.01rem) {
-  .app.panel-open {
-    padding-right: min(440px, 100vw);
+  .app.panel-open .bar {
+    margin-right: min(440px, 100vw);
   }
 }
 
-/* ---------- Top bar: the Missions button and the Settings menu ---------- */
-.bar > .topbar {
+/* ---------- Top bar: the world switcher, Missions and Settings ---------- */
+.topbar {
   z-index: 70;
 }
 
@@ -99,6 +100,8 @@
 
 .topbar-actions {
   display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   align-items: center;
   gap: 0.5rem;
   position: relative;
@@ -144,13 +147,49 @@
   margin-bottom: 0.4rem;
 }
 
-.settings-menu .switcher {
-  display: grid;
-  gap: 0.4rem;
+/* The world switcher: three buttons that belong together, with a small
+   gap before Missions so the two groups are easy to tell apart. */
+.topbar .switcher {
+  gap: 0.35rem;
+  margin-right: 0.75rem;
 }
 
-.settings-menu .switcher-label {
-  display: none;
+.topbar .switcher button {
+  font-weight: 400;
+}
+
+.topbar .switcher button[aria-pressed='true'] {
+  font-weight: 700;
+}
+
+/* On a phone: the world switcher on a line of its own at the top, then
+   the name, Missions and Settings. Otherwise the bar breaks into three
+   ragged lines. The switcher goes first so that the Tab order follows
+   what you see (the name is not a stop for Tab). */
+@media (max-width: 40rem) {
+  .topbar {
+    row-gap: 0.5rem;
+  }
+
+  .topbar-brand {
+    flex: 1;
+    min-width: 0;
+    font-size: 0.95rem;
+  }
+
+  .topbar-brand small {
+    display: none;
+  }
+
+  .topbar-actions {
+    display: contents;
+  }
+
+  .topbar .switcher {
+    order: -1;
+    flex-basis: 100%;
+    margin-right: 0;
+  }
 }
 
 .settings-row {

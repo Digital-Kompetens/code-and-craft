@@ -1,13 +1,17 @@
 // =====================================================================
-// Buttons for switching between worlds.
-// The current world is marked with aria-pressed, which screen readers
-// read out as "pressed", and which the CSS uses for the active style.
+// Buttons for switching between worlds, in the top bar next to Missions.
+// The buttons use the short label of each world, so all three fit on one
+// line. The current world is marked with aria-pressed, which screen
+// readers read out as "pressed", and the CSS shows it with a filled
+// button and bold text, not only with colour.
 // =====================================================================
 
 export default function WorldSwitcher({ worlds, currentId, onChange }) {
   return (
-    <nav className="switcher" aria-label="Välj värld">
-      <span className="switcher-label">Värld:</span>
+    <div className="switcher" role="group" aria-labelledby="switcher-label">
+      <span className="switcher-label" id="switcher-label">
+        Värld
+      </span>
       {worlds.map((world) => (
         <button
           key={world.id}
@@ -15,9 +19,9 @@ export default function WorldSwitcher({ worlds, currentId, onChange }) {
           aria-pressed={world.id === currentId}
           onClick={() => onChange(world.id)}
         >
-          {world.name}
+          {world.label ?? world.name}
         </button>
       ))}
-    </nav>
+    </div>
   );
 }

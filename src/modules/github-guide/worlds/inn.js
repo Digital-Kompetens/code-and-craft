@@ -12,6 +12,10 @@ export default {
   // and branch names. Do not change.
   id: 'inn',
 
+  // The short name on the world switcher in the top bar. The participant's
+  // file can rename the sign, but the switcher keeps this name.
+  label: 'Värdshuset',
+
   name: 'Värdshuset Halva Draken',
 
   tagline: 'Varm mat, kalla drycker och en drake som bara är halv. Fråga inte om andra halvan.',
