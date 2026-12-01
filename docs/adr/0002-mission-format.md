@@ -43,6 +43,6 @@ The content check (`npm run check`, run before every build) says when:
 ## Consequences
 
 - Renaming a heading in the handbook breaks links, and the content check says which.
-- The panel (`src/shared/missions/MissionsPanel.jsx`) is shared by every guide. A guide gives it its missions, its checks and its look (the "mask" in its own CSS).
+- The panel (`src/shared/missions/MissionsPanel.jsx`) is shared by every guide. A guide gives it its missions, its checks and its look (the theme of the panel, in its own CSS).
 - In version 1.0 the panel links to the handbook on GitHub. When the handbook becomes a page in the app (1.1), only `resolveLink` in the guide's `missions/index.js` changes.
 - Pandoc reads the handbook as `gfm` and should not add its own table of contents, since the handbook has one.

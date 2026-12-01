@@ -16,7 +16,7 @@
   --mp-status-text: #e8ecf4;
   --mp-branch: #ffd08a;
 
-  /* The mask: changed per world */
+  /* The theme: changed per world */
   --mp-paper: #eef1ec;
   --mp-line: #c9d0c8;
   --mp-card: #f6f8f5;
@@ -288,7 +288,6 @@
   background: transparent;
   display: grid;
   place-items: center;
-  color: #fff;
   font-weight: 700;
 }
 
@@ -305,6 +304,13 @@
 .mp-box.mp-git.is-done {
   background: var(--mp-git);
   border-color: var(--mp-git);
+}
+
+/* A filled box has a white mark. The rule needs two classes to win over
+   ".missions-panel button { color: inherit }", which gives every other
+   button in the panel the colour of the text. */
+.mp-box.is-done {
+  color: #fff;
 }
 
 .mp-box[aria-disabled='true'] {
