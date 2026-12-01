@@ -250,29 +250,7 @@ export default function MissionsPanel({
           </>
         )}
 
-        {/* Reading on: the handbook section for this mission and the whole
-            handbook, together in one box, like "Det här behövs" above. */}
-        <div className="mp-info mp-read">
-          <span className="mp-i" aria-hidden="true"><BookIcon /></span>
-          <div>
-            <h3 className="mp-read-head">I handboken</h3>
-            <ul>
-              {view === 'mission' && entry.mission.handbookLink && (
-                <li>
-                  <a href={resolveLink(entry.mission.handbookLink.href)} target="_blank" rel="noreferrer">
-                    {entry.mission.handbookLink.text}
-                    <span className="sr-only"> (öppnas i en ny flik)</span>
-                  </a>
-                </li>
-              )}
-              <li>
-                <a href={handbookUrl} target="_blank" rel="noreferrer">
-                  Hela handboken på GitHub<span className="sr-only"> (öppnas i en ny flik)</span>
-                </a>
-              </li>
-            </ul>
-          </div>
-        </div>
+
 
         {/* Moving between missions comes last, below a line, so it is
             always in the same place. */}
@@ -288,8 +266,24 @@ export default function MissionsPanel({
               </>
             )}
           </div>
-          <p className="mp-free">Uppdragen kan göras i valfri ordning.</p>
         </div>
+
+        {/* Reading on: the handbook section for this mission and the whole
+            handbook, together in one box, like "Det här behövs" above. */}
+        <div className="mp-info mp-read">
+          <span className="mp-i" aria-hidden="true"><BookIcon /></span>
+          <div>
+            {view === 'mission' && entry.mission.handbookLink && (
+
+              <a href={resolveLink(entry.mission.handbookLink.href)} target="_blank" rel="noreferrer">
+                {entry.mission.handbookLink.text}
+                <span className="sr-only"> (öppnas i en ny flik)</span>
+              </a>
+            )}
+          </div>
+        </div>
+
+        
       </div>
 
       <div className="mp-status" role="status">
