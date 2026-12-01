@@ -36,7 +36,7 @@
   background: var(--mp-paper);
   color: var(--mp-ink);
   font-family: 'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', system-ui, sans-serif;
-  font-size: 16px;
+  font-size: 14px;
   line-height: 1.45;
   box-shadow: -24px 0 48px -20px rgba(0, 0, 0, 0.65);
 }
@@ -152,7 +152,7 @@
   margin: 4px 0 0;
   font-family: var(--mp-heading);
   font-weight: 600;
-  font-size: 32px;
+  font-size: 26px;
   line-height: 1.1;
 }
 
@@ -167,7 +167,7 @@
 
 .mp-want p {
   margin: 0;
-  font-size: 18px;
+  font-size: 16px;
   line-height: 1.5;
 }
 
@@ -220,7 +220,7 @@
 .mp-listhead h3 {
   margin: 0;
   font-family: var(--mp-heading);
-  font-size: 19px;
+  font-size: 18px;
 }
 
 .mp-q {
@@ -457,7 +457,7 @@
   padding: 6px 16px 6px 22px;
   background: var(--mp-status);
   color: var(--mp-status-text);
-  font-size: 14.5px;
+  font-size: 12px;
 }
 
 .mp-branch {
