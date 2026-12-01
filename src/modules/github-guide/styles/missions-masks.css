@@ -74,7 +74,7 @@
    change (the menu, today's special) is still visible next to it.
    Only the scene moves: the top bar keeps its full width. */
 @media (min-width: 64.01rem) {
-  .app.panel-open .bar {
+  .app.panel-open .stage {
     margin-right: min(440px, 100vw);
   }
 }

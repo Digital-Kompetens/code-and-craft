@@ -115,6 +115,7 @@ export default function GuideView({ settings }) {
         </div>
       </div>
 
+      <div className="stage">
       <div className="bar">
         {pictures && <div className="bar-scene" dangerouslySetInnerHTML={{ __html: pictures.scene }} />}
 
@@ -138,6 +139,7 @@ export default function GuideView({ settings }) {
         <div className="bar-counter" aria-hidden="true">
           <span className="footrail" />
         </div>
+      </div>
       </div>
 
       {panelOpen && (

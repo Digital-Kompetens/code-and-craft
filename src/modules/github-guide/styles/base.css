@@ -44,6 +44,18 @@ p {
   line-height: 1.5;
 }
 
+/* ---------- The stage: the box around the scene ----------
+   The scene's layout follows the stage's own width, not the window's.
+   When the missions panel takes room on a wide screen, the scene gets
+   the layout for its real width, so the signs never overlap.
+   The limits in @container are in px on purpose: there, rem follows the
+   page's own font size (which grows with the window), while in @media it
+   is always 16px. 1024px and 640px are the same as 64rem and 40rem in
+   the @media rules for the top bar. */
+.stage {
+  container: scene / inline-size;
+}
+
 /* ---------- The bar: one big stage ---------- */
 .bar {
   position: relative;
@@ -144,11 +156,11 @@ button:focus-visible {
   justify-self: center;
   margin-top: 1.75rem;
   padding: 0.9rem 2.25rem 1rem;
-  max-width: min(38rem, 60vw);
+  max-width: min(38rem, 60cqi);
 }
 
 .name-sign h1 {
-  font-size: clamp(1.6rem, 2.4vw, 2.3rem);
+  font-size: clamp(1.6rem, 2.4cqi, 2.3rem);
 }
 
 .name-sign .tagline {
@@ -519,7 +531,7 @@ button:focus-visible {
 }
 
 /* ---------- Small screens: the signs are stacked ---------- */
-@media (max-width: 64rem) {
+@container scene (max-width: 1024px) {
   .bar {
     grid-template-rows: auto auto 3rem;
   }
@@ -561,7 +573,8 @@ button:focus-visible {
 }
 
 /* Low screens, for example a TV with large scaling */
-@media (max-height: 650px) and (min-width: 64rem) {
+@media (max-height: 650px) {
+@container scene (min-width: 1024px) {
   .bar {
     grid-template-rows: auto 1fr 4.5rem;
   }
@@ -600,6 +613,7 @@ button:focus-visible {
     bottom: 1rem;
   }
 }
+}
 
 /* =====================================================================
    Half screen and mobile
@@ -608,17 +622,19 @@ button:focus-visible {
 
 /* Half screen, for example code on one side and the browser on the other */
 @media (min-width: 40.01rem) and (max-width: 64rem) {
+  .topbar {
+    padding: 0.75rem 1.25rem;
+  }
+}
+
+@container scene (min-width: 640.01px) and (max-width: 1024px) {
   .bar {
     grid-template-rows: auto 1fr 5rem;
   }
 
-  .topbar {
-    padding: 0.75rem 1.25rem;
-  }
-
   .name-sign {
     margin-top: 1.5rem;
-    max-width: 90vw;
+    max-width: 90cqi;
   }
 
   /* Let the signs inside the left and right groups be placed one by one */
@@ -689,6 +705,12 @@ button:focus-visible {
 
 /* Mobile: one column */
 @media (max-width: 40rem) {
+  .topbar {
+    padding: 0.75rem 1rem;
+  }
+}
+
+@container scene (max-width: 640px) {
   .bar {
     grid-template-rows: auto auto 2.5rem;
   }
@@ -701,13 +723,9 @@ button:focus-visible {
     background: rgba(0, 0, 0, 0.35);
   }
 
-  .topbar {
-    padding: 0.75rem 1rem;
-  }
-
   .name-sign {
     margin-top: 1.5rem;
-    max-width: 92vw;
+    max-width: 92cqi;
     padding: 0.75rem 1.25rem;
   }
 
