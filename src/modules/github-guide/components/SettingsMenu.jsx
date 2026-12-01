@@ -6,6 +6,18 @@
 
 import { useEffect, useRef, useState } from 'react';
 
+// A gear: the sign most apps use for settings. It stands next to the
+// word, not instead of it, so nobody has to know what the icon means.
+function GearIcon() {
+  return (
+    <svg className="topbar-icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+      {/* The teeth are a thick dashed ring: eight dashes around the wheel */}
+      <circle cx="9" cy="9" r="6.2" fill="none" stroke="currentColor" strokeWidth="3.4" strokeDasharray="2.5 2.37" />
+      <circle cx="9" cy="9" r="4.6" fill="none" stroke="currentColor" strokeWidth="2.2" />
+    </svg>
+  );
+}
+
 export default function SettingsMenu({ settings }) {
   const { motion, setMotion, lines, setLines } = settings;
   const [open, setOpen] = useState(false);
@@ -42,6 +54,7 @@ export default function SettingsMenu({ settings }) {
         aria-controls="settings-menu"
         onClick={() => setOpen(!open)}
       >
+        <GearIcon />
         Inställningar
       </button>
       {open && (

@@ -44,6 +44,17 @@
   cursor: pointer;
 }
 
+/* An icon in a top bar button sits before the word, never instead of it */
+.topbar-button:has(.topbar-icon) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.topbar-icon {
+  flex: none;
+}
+
 .topbar-button[aria-pressed='true'],
 .topbar-button[aria-expanded='true'] {
   background: var(--color-text);

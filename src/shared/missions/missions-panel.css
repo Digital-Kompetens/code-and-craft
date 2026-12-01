@@ -374,8 +374,33 @@
   overflow-wrap: normal;
 }
 
-.mp-more {
+/* ---------- In the handbook: the links for reading on ---------- */
+.mp-read-head {
   margin: 0;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 700;
+  color: var(--mp-ink);
+}
+
+.mp-read ul {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 4px;
+}
+
+.mp-read a {
+  color: var(--mp-ink);
+}
+
+/* ---------- Footer: moving between missions, always last ---------- */
+.mp-footer {
+  display: grid;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1.5px solid var(--mp-line);
 }
 
 /* ---------- Navigation ---------- */
