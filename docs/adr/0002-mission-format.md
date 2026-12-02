@@ -22,7 +22,7 @@ The panel needs to find the title, the intro, the checklist and the folds in a m
 - **Fixed headings.** `#` is the title. Right after it may come a quote that starts with `> Platshållare:` and explains the placeholders for readers on GitHub; the panel leaves it out. The text before the first `##` is the intro. Then come these `##` headings, in this order: `Det här behövs`, `Checklista`, `Visa hur i VS Code`, `Visa kommandot i terminalen`, `Om något blir fel`. Only the title, `Checklista` and the link to the handbook are required. Headings that are there must be spelled right and come in order.
 - **The last line is a link to the handbook**, for example `[Läs mer om fork i handboken](../../../../handbooks/github-guide.md#fork)`. The panel shows it as "read more".
 - **Markers at the end of a checklist line**, as HTML comments, so they are invisible on GitHub and in Word:
-  - `<!-- git: name -->`: the app checks the line off when it sees it in Git (a round, blue checkmark). The names are `GIT_CHECKS` in `src/modules/github-guide/git/checks.js`: `branch`, `commit`, `push`, `merge`, `pull` and `revert`.
+  - `<!-- git: name -->`: the app checks the line off when it sees it in Git (a round, blue checkmark). The names are `GIT_CHECKS` in `src/modules/github-guide/git/checks.js`: `fork`, `pages`, `branch`, `commit`, `push`, `merge`, `pull` and `revert`. `branch` and `merge` may carry one word from the branch name, `<!-- git: merge soup -->`, for a mission with more than one branch (see the addition below).
   - `<!-- show: name -->`: the thing on the page that the line is about, for "Visa var" in X-ray. Hidden in version 1.0.
   - A line without a marker is checked off by the participant (a square, green checkmark).
   - A line that starts with `Frivilligt` is optional and does not count toward "done".
@@ -46,3 +46,13 @@ The content check (`npm run check`, run before every build) says when:
 - The panel (`src/shared/missions/MissionsPanel.jsx`) is shared by every guide. A guide gives it its missions, its checks and its look (the theme of the panel, in its own CSS).
 - In version 1.0 the panel links to the handbook on GitHub. When the handbook becomes a page in the app (1.1), only `resolveLink` in the guide's `missions/index.js` changes.
 - Pandoc reads the handbook as `gfm` and should not add its own table of contents, since the handbook has one.
+
+## Addition 2026-12-02: fork, pages and a word from the branch name
+
+After the test fork, missions 1 and 5 get round checkmarks too.
+
+- **`fork`:** the repo is not the original (the owner from `origin` locally, from `GITHUB_REPOSITORY` on Pages, compared with `package.json`, see ADR 0003). Not per world: forking is done once for the whole repo.
+- **`pages`:** the page is built on GitHub from a fork, that is the participant's own published page. Locally the participant checks the line off by hand.
+- **Mission 1 shows the explanation of the checkmarks** (`LEGEND_ON`), since that is where the first round checkmarks are. On the original's page, before forking, the participant checks everything off by hand, as before.
+- **A word from the branch name:** `<!-- git: branch soup -->` is a branch for the world with `soup` as a word in its name. `<!-- git: merge soup -->` is that branch merged into `main`: the branch has moved from where it started and its newest commit is in `main`. The first merge in mission 5 is a fast-forward and makes no merge commit, so the start is read from the branch's reflog (ADR 0001). If the branch has been deleted, a merge commit in `main` whose message names it counts ("Merge branch 'feature/bar-pie'"). Only `branch` and `merge` take a word; the content check says so.
+- **Not for "Byt till main":** a check on the current branch would disappear as soon as the participant switches again.

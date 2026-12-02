@@ -16,7 +16,7 @@ One word for one thing. The app speaks Swedish, the code speaks English. Use the
 | X-ray | Röntgensyn | Shows what the page is built from and which file to change. | inspect, debug mode |
 | tree | Trädet | A drawing of the participant's real Git history: branches, commits, merges and reverts. | graph, timeline |
 | delivery | leverans | An update from the original, on the branch `delivery`, that the participant pulls into their fork. | release, patch |
-| original | originalet | `Digital-Kompetens/code-and-craft`, the repo everyone forks. | template, upstream (in app text) |
+| original | originalet | `Digital-Kompetens/code-and-craft`, the repo everyone forks. Its owner and name are in `repository` in `package.json` (ADR 0003). | template, upstream (in app text) |
 | my folder | `src/my/` | The participant's own files, one folder per module. The original never changes them. | user data, config |
 | defaults | standardvärden | The values a world uses when the participant's file leaves something out. | fallback, presets |
 | participant | deltagare | The person working through the guide. | student, user |

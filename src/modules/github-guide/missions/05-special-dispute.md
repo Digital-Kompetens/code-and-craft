@@ -10,14 +10,15 @@ Uppdrag 2 klart. VS Code med din fork öppen, på `main`, och sidan igång med `
 
 ## Checklista
 
-- Skapa branchen `feature/{world}-soup`: klicka på `main` nere till vänster → Create new branch
+- Skapa branchen `feature/{world}-soup`: klicka på `main` nere till vänster → Create new branch <!-- git: branch soup -->
 - Byt specialen i `{myFile}` till en soppa, spara och gör en commit
 - Byt tillbaka till `main`: klicka på branchnamnet nere till vänster och välj `main`. Specialen blir som förut
-- Skapa branchen `feature/{world}-pie` på samma sätt. Byt specialen till en paj, spara och gör en commit
+- Skapa branchen `feature/{world}-pie` på samma sätt <!-- git: branch pie -->
+- Byt specialen till en paj, spara och gör en commit
 - Byt tillbaka till `main` igen
-- Merga in soppan: Source Control → de tre prickarna (More Actions) → Branch → Merge… → välj `feature/{world}-soup`. Det går utan konflikt, och specialen blir soppan
+- Merga in soppan: Source Control → de tre prickarna (More Actions) → Branch → Merge… → välj `feature/{world}-soup`. Det går utan konflikt, och specialen blir soppan <!-- git: merge soup -->
 - Merga in pajen på samma sätt, med `feature/{world}-pie`. Nu blir det en konflikt i `{myFile}`
-- Välj vilken special som ska gälla, spara, klicka `+` vid filen under Merge Changes och gör en commit <!-- show: special -->
+- Välj vilken special som ska gälla, spara, klicka `+` vid filen under Merge Changes och gör en commit <!-- git: merge pie --> <!-- show: special -->
 - Skicka upp `main` med Sync Changes och se specialen på din sida
 
 ## Visa hur i VS Code

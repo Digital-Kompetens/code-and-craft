@@ -9,7 +9,7 @@
 const MY_FOLDER = 'src/my/github-guide/';
 
 // The words in a name: "feature/Bar-special" -> ["feature", "bar", "special"].
-function words(name) {
+export function words(name) {
   return name.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
 }
 

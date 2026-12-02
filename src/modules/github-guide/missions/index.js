@@ -10,6 +10,7 @@
 // =====================================================================
 
 import { parseMission } from '../../../shared/missions/parseMission.js';
+import { ORIGINAL } from '../../../shared/original-repo.js';
 
 const files = import.meta.glob('./*.md', { query: '?raw', import: 'default', eager: true });
 
@@ -18,19 +19,20 @@ export const missionSources = Object.keys(files)
   .map((path) => ({ id: path.replace(/^\.\//, '').replace(/\.md$/, ''), source: files[path] }));
 
 // The missions where the explanation of the checkmarks is shown above
-// the checklist: the first one where the app checks something off, and
-// a reminder later.
-export const LEGEND_ON = ['02-first-change', '04-oops'];
+// the checklist: the first one (fork and pages are checked off on your
+// own page), the first one on your own computer, and a reminder later.
+export const LEGEND_ON = ['01-own-place', '02-first-change', '04-oops'];
 
 // The handbook on GitHub. In version 1.0 the panel links there.
-export const HANDBOOK_URL = 'https://github.com/Digital-Kompetens/code-and-craft/blob/main/handbooks/github-guide.md';
+// The original's owner and name come from package.json.
+export const HANDBOOK_URL = `${ORIGINAL.url}/blob/main/handbooks/github-guide.md`;
 
 export function fillPlaceholders(source, { worldId, owner, repo }) {
   return source
     .replaceAll('{world}', worldId)
     .replaceAll('{myFile}', `my-${worldId}.js`)
     .replaceAll('{owner}', owner || 'ANVÄNDARNAMN')
-    .replaceAll('{repo}', repo || 'code-and-craft');
+    .replaceAll('{repo}', repo || ORIGINAL.name);
 }
 
 export function missionsFor(worldId, owner, repo) {

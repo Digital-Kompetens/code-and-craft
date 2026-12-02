@@ -75,16 +75,29 @@ async function readCurrentBranch(cwd) {
   return out ? out.trim() : null;
 }
 
+// Where a branch started: the oldest entry in its reflog, which Git
+// writes when the branch is created ("branch: Created from main").
+// Mission 5 needs it: merging a branch into a main that has not moved
+// makes no merge commit (fast-forward), so only the start tells whether
+// the branch had commits of its own. The reflog is local and expires
+// after 90 days, so this is null when it is missing.
+async function readBranchStart(cwd, name) {
+  const out = await gitOrNull(cwd, ['reflog', 'show', '--format=%H', `refs/heads/${name}`, '--']);
+  const hashes = (out ?? '').split('\n').filter(Boolean);
+  return hashes.length ? hashes[hashes.length - 1] : null;
+}
+
 async function readBranches(cwd, current) {
   const out = await gitOrNull(cwd, ['for-each-ref', 'refs/heads', '--format=%(refname:short)%09%(objectname)']);
   if (!out) return [];
-  return out
+  const branches = out
     .split('\n')
     .filter(Boolean)
     .map((line) => {
       const [name, hash] = line.split('\t');
       return { name, hash, current: name === current };
     });
+  return Promise.all(branches.map(async (branch) => ({ ...branch, start: await readBranchStart(cwd, branch.name) })));
 }
 
 // The branches on GitHub, as this computer last saw them: refs/remotes/origin/*.

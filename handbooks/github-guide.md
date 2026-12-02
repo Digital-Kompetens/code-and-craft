@@ -185,7 +185,7 @@ En fork har kvar originalets länk under About, till höger på repots förstasi
 
 **Varför syns inte min ändring på sidan?** Sidan visar bara det som finns i `main` på GitHub. En ändring syns när den är i en commit, har kommit upp till GitHub och har kommit in i `main`, och när Actions är klar.
 
-> **I uppdragen:** din fork ligger på `https://github.com/ANVÄNDARNAMN/code-and-craft`, och din sida får adressen `https://ANVÄNDARNAMN.github.io/code-and-craft/`. Det är repot på ditt eget konto du arbetar i, inte originalet hos Digital-Kompetens. Testa det i [uppdrag 1, Eget ställe](../src/modules/github-guide/missions/01-own-place.md).
+> **I uppdragen:** din fork ligger på `https://github.com/ANVÄNDARNAMN/code-and-craft`, och din sida får adressen `https://ANVÄNDARNAMN.github.io/code-and-craft/`. Det är repot på ditt eget konto du arbetar i, inte originalet, `Digital-Kompetens/code-and-craft`. Testa det i [uppdrag 1, Eget ställe](../src/modules/github-guide/missions/01-own-place.md).
 
 ## Clone
 

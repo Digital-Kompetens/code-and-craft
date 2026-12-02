@@ -2,6 +2,7 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { ORIGINAL } from '../src/shared/original-repo.js';
 import {
   branchBelongsTo,
   fileBelongsTo,
@@ -57,9 +58,9 @@ test('changes not yet committed, per world', () => {
 
 test('no automatic checks on the original site, or without data', () => {
   const ready = (data) => ({ phase: 'ready', data: { available: true, ...data } });
-  assert.equal(canAutoCheck(ready({ source: 'dev', repo: { owner: 'Digital-Kompetens' } })), true);
+  assert.equal(canAutoCheck(ready({ source: 'dev', repo: { owner: ORIGINAL.owner } })), true);
   assert.equal(canAutoCheck(ready({ source: 'build', repo: { owner: 'anna' } })), true);
-  assert.equal(canAutoCheck(ready({ source: 'build', repo: { owner: 'Digital-Kompetens' } })), false);
+  assert.equal(canAutoCheck(ready({ source: 'build', repo: { owner: ORIGINAL.owner } })), false);
   assert.equal(canAutoCheck({ phase: 'missing', data: null }), false);
   assert.equal(canAutoCheck({ phase: 'ready', data: { available: false } }), false);
 });
