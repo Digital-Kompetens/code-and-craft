@@ -56,3 +56,11 @@ After the test fork, missions 1 and 5 get round checkmarks too.
 - **Mission 1 shows the explanation of the checkmarks** (`LEGEND_ON`), since that is where the first round checkmarks are. On the original's page, before forking, the participant checks everything off by hand, as before.
 - **A word from the branch name:** `<!-- git: branch soup -->` is a branch for the world with `soup` as a word in its name. `<!-- git: merge soup -->` is that branch merged into `main`: the branch has moved from where it started and its newest commit is in `main`. The first merge in mission 5 is a fast-forward and makes no merge commit, so the start is read from the branch's reflog (ADR 0001). If the branch has been deleted, a merge commit in `main` whose message names it counts ("Merge branch 'feature/bar-pie'"). Only `branch` and `merge` take a word; the content check says so.
 - **Not for "Byt till main":** a check on the current branch would disappear as soon as the participant switches again.
+
+## Addition 2026-12-02: the section I par
+
+`## I par` is a fixed, optional heading after Checklista. It says how to do the mission together with someone else. The panel shows it as a visible box under the checklist, like Det här behövs, so that it is not hidden under Om något blir fel. Mission 5 uses it.
+
+## Addition 2026-12-02: pictures in the handbook
+
+Screenshots live only in the handbook (the panel shows no pictures), in `handbooks/images/<module id>/`, with English file names such as `fork-copy-main-only.png`. They are cropped, marked with numbered frames (not colour alone) and saved as small PNGs by `scripts/handbook-images/annotate.py` (Python and Pillow), so that they all look the same. `images.json` next to it records the source screenshot, crop and marks of every picture, so a picture can be retaken by changing one entry and running the script again. Each has alt text that says what it shows and what each number marks. `npm run check` stops on a picture without alt text, on a path that does not exist, and on a picture that no handbook uses, since every picture has to be retaken when GitHub or VS Code changes.

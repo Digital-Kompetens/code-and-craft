@@ -519,3 +519,14 @@
     width: 100vw;
   }
 }
+
+/* The box about doing a mission in pairs: like Det här behövs, with a
+   black two-person icon, so it is visible without opening anything. */
+.mp-pair {
+  margin-top: 16px;
+}
+
+.mp-pair-icon {
+  flex: none;
+  color: var(--mp-ink);
+}

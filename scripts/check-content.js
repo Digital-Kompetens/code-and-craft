@@ -231,8 +231,28 @@ for (const file of handbookFiles) {
   const add = (message) => problems.push(`${relative(full)}: ${message}`);
   const raw = await readFile(full, 'utf8');
   checkOwnerMentions(raw, add);
+  // Every picture needs a text for screen readers: ![what it shows](path).
+  if (/!\[\s*\]\(/.test(raw)) add('en bild saknar alt-text. Skriv vad bilden visar mellan [ och ].');
   const source = raw.replace(/```[\s\S]*?```/g, '').replace(/<!--[\s\S]*?-->/g, '');
   for (const link of findLinks(source)) await checkLink(full, link, add);
+}
+
+// Pictures in handbooks/images/<module>/ that no handbook uses are left
+// over, and would still have to be retaken when GitHub changes.
+const imagesRoot = path.join(handbooksDir, 'images');
+if (existsSync(imagesRoot)) {
+  const used = new Set();
+  for (const file of handbookFiles) {
+    const text = await readFile(path.join(handbooksDir, file), 'utf8');
+    for (const [, href] of text.matchAll(/!\[[^\]]*\]\(([^)\s]+)\)/g)) used.add(path.join(handbooksDir, href));
+  }
+  for (const folder of await readdir(imagesRoot)) {
+    const dir = path.join(imagesRoot, folder);
+    for (const image of await readdir(dir)) {
+      const full = path.join(dir, image);
+      if (!used.has(full)) problems.push(`${relative(full)}: bilden används inte i någon handbok. Ta bort den eller lägg in den.`);
+    }
+  }
 }
 
 if (problems.length > 0) {

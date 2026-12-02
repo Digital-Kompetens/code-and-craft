@@ -1,0 +1,19 @@
+{
+  "about": "One entry per picture in handbooks/images/<module>/. See annotate.py. Boxes are [left, top, right, bottom] in a preview that is `view` px wide. Marks are numbered in the order they are listed.",
+  "images": [
+    { "module": "github-guide", "out": "fork-copy-main-only.png", "source": "page_create_new_fork.JPG", "view": 1100, "crop": [280, 85, 820, 500], "marks": [[288, 370, 640, 405], [733, 463, 810, 492]] },
+    { "module": "github-guide", "out": "actions-run-workflow.png", "source": "actions_deploy, run_workflow.JPG", "view": 1100, "crop": [0, 0, 1100, 330], "marks": [[5, 140, 218, 160], [970, 84, 1058, 108], [958, 198, 1048, 224]] },
+    { "module": "github-guide", "out": "pr-base-repository.png", "source": "github_pr_request_details_1.JPG", "view": 1100, "crop": [0, 0, 1100, 240], "marks": [[58, 83, 325, 110]] },
+    { "module": "github-guide", "out": "pr-merge-button.png", "source": "github_pr_request_merge_pr.JPG", "view": 1100, "crop": [100, 0, 1030, 490], "marks": [[162, 441, 298, 468]] },
+    { "module": "github-guide", "out": "vscode-sign-in-allow.png", "source": "vscode_github_wants_to_sign_in.JPG", "view": 1100, "crop": [150, 180, 900, 352], "marks": [[560, 288, 606, 306]] },
+    { "module": "github-guide", "out": "vscode-clone-pick-repo.png", "source": "vscode_finds_repo_after_auth.JPG", "view": 1100, "crop": [140, 0, 900, 200], "marks": [[340, 28, 765, 62]] },
+    { "module": "github-guide", "out": "vscode-trust-authors.png", "source": "vscode_do_you_trust_authors.JPG", "view": 693, "marks": [[140, 435, 397, 470]] },
+    { "module": "github-guide", "out": "vscode-source-control-commit.png", "source": "vscode_source_control_first_commit.JPG", "view": 1099, "crop": [668, 40, 1099, 260], "marks": [[1053, 168, 1093, 207], [982, 226, 1002, 246], [693, 113, 1027, 143], [693, 157, 996, 189]] },
+    { "module": "github-guide", "out": "github-revert-button.png", "source": "github_revert_pr.JPG", "view": 1100, "crop": [100, 80, 1010, 400], "marks": [[705, 375, 749, 395]] },
+    { "module": "github-guide", "out": "vscode-connect-to-github.png", "source": "vscode_connect_to_github.JPG", "width": 700 },
+    { "module": "github-guide", "out": "github-authorize-vscode.png", "source": "auth_github_vscode.JPG", "width": 700 },
+    { "module": "github-guide", "out": "github-authorize-git-credential-manager.png", "source": "git_auth_github.JPG", "width": 700 },
+    { "module": "github-guide", "out": "vscode-error-cant-push.png", "source": "vscode_error_first_commit.JPG", "width": 700 },
+    { "module": "github-guide", "out": "vscode-status-bar-sync.png", "source": "vscode_main_sync.JPG", "scale": 2 }
+  ]
+}

@@ -143,6 +143,8 @@ Du gör en fork med knappen Fork uppe till höger på repots sida. På sidan Cre
 - Repository name: behåll namnet, om du inte har ett skäl att byta.
 - Copy the `main` branch only: låt rutan vara ikryssad. Då får du bara huvudspåret, `main`, och det räcker. Vad en branch är står under [Branch](#branch).
 
+![Sidan Create a new fork. Markering 1: rutan Copy the main branch only, ikryssad. Markering 2: knappen Create fork.](images/github-guide/fork-copy-main-only.png)
+
 Det finns fler sätt att ta del av någon annans kod. Tabellen använder några ord som förklaras längre fram: en **clone** är en kopia av repot på din dator, att **pusha** är att skicka upp dina ändringar till GitHub, och en **pull request** är ett förslag om att ta in ändringar.
 
 | Sätt | Eget repo på GitHub | Kan hämta uppdateringar från originalet | Kan föreslå ändringar till originalet |
@@ -179,6 +181,8 @@ I en fork är Actions avstängt från början, så att ingen workflow startar in
 2. Gå till Settings → Pages. Under Build and deployment väljer du Source: GitHub Actions.
 3. Gå tillbaka till fliken Actions, välj workflowen som publicerar sidan och klicka Run workflow. I code-and-craft heter den "Deploy to GitHub Pages".
 
+![Fliken Actions i en fork. Markering 1: Deploy to GitHub Pages i listan till vänster. Markering 2: knappen Run workflow. Markering 3: den gröna knappen Run workflow i rutan som öppnas.](images/github-guide/actions-run-workflow.png)
+
 En körning tar ett par minuter. Under tiden visar fliken Actions en gul cirkel som snurrar. En grön bock betyder att sidan är publicerad, ett rött kryss att något gick fel. Klicka på körningen för att se vad.
 
 En fork har kvar originalets länk under About, till höger på repots förstasida. Byt den till din egen sida, annars är det lätt att klicka sig till originalets sida och undra varför din ändring inte syns: klicka på kugghjulet vid About, kryssa i Use your GitHub Pages website och spara.
@@ -202,6 +206,18 @@ Första gången kommer det några rutor där du loggar in. De kommer i den här 
 5. Välj var på datorn projektet ska ligga. Git skapar en mapp med repots namn där.
 6. Välj Open när VS Code frågar.
 7. VS Code frågar "Do you trust the authors of the files in this folder?". Välj Yes, I trust the authors. VS Code frågar så för varje ny mapp, eftersom ett projekt kan innehålla kod som körs. Här är det din egen fork av ett repo du vet vad det är.
+
+Så här ser rutorna ut, i samma ordning:
+
+![Steg 2: VS Code frågar om tillägget GitHub får logga in. Markering 1: knappen Allow.](images/github-guide/vscode-sign-in-allow.png)
+
+![Steg 3: sidan Authorize Visual Studio Code i webbläsaren, med vad VS Code får komma åt och knappen för att godkänna.](images/github-guide/github-authorize-vscode.png)
+
+![Steg 3: rutan Connect to GitHub, med knapparna Sign in with your browser och Sign in with a code.](images/github-guide/vscode-connect-to-github.png)
+
+![Steg 4: VS Code listar dina repon. Markering 1: forken guiding-ligth/code-and-craft-my.](images/github-guide/vscode-clone-pick-repo.png)
+
+![Steg 7: VS Code frågar Do you trust the authors of the files in this folder. Markering 1: knappen Yes, I trust the authors.](images/github-guide/vscode-trust-authors.png)
 
 Kommer det en notis om att logga in för GitHub Actions kan du stänga den. Den kommer från ett tillägg i VS Code som du inte behöver.
 
@@ -310,6 +326,8 @@ En ändring går igenom fyra steg innan den finns på GitHub:
 
 Source Control är ikonen med grenar i listen i kanten av VS Code. Filerna du har sparat ligger under Changes. När du klickar på `+` vid en fil flyttas den till Staged Changes. Klicka på en fil för att se vad som har ändrats.
 
+![Source Control i VS Code. Markering 1: ikonen Source Control. Markering 2: plustecknet vid filen under Changes. Markering 3: rutan för meddelandet. Markering 4: knappen Commit.](images/github-guide/vscode-source-control-commit.png)
+
 Commit tar med det som ligger under Staged Changes. Har du valt en fil följer bara den med, och resten ligger kvar under Changes.
 
 Har du inte valt något beror det på inställningarna i VS Code. Antingen frågar VS Code "There are no staged changes to commit. Would you like to stage all your changes and commit them directly?", och svarar du Yes följer alla ändrade filer med. Eller så följer allt med direkt, utan att VS Code frågar. Det gör det om du någon gång har svarat Always. `+` behövs alltså inte när allt ska med. Vill du ta med allt fast du har valt en fil: klicka på de tre prickarna (More Actions) → Commit → Commit All.
@@ -333,7 +351,9 @@ Du kan också välja enskilda rader: öppna filen från Changes, markera raderna
 
 Klicka på Sync Changes i Source Control. Finns branchen du står på inte på GitHub än står det Publish Branch i stället.
 
-Första gången öppnas webbläsaren, och du loggar in på GitHub en gång till. På Windows heter sidan Authorize Git Credential Manager. Det är Git som ska få skicka upp, och Git har en egen inloggning, skild från den i VS Code. Klicka Authorize. Sedan kommer datorn ihåg det.
+Första gången öppnas webbläsaren, och du loggar in på GitHub en gång till. På Windows heter sidan Authorize Git Credential Manager. Det är Git som ska få skicka upp, och Git har en egen inloggning, skild från den i VS Code. Klicka Authorize git-ecosystem. Sedan kommer datorn ihåg det.
+
+![Sidan Authorize Git Credential Manager i webbläsaren, med kontot guiding-ligth och knappen Authorize git-ecosystem.](images/github-guide/github-authorize-git-credential-manager.png)
 
 <details>
 <summary>Samma sak i terminalen</summary>
@@ -350,6 +370,8 @@ git push                                     # skicka upp
 ### Push stoppas med permission denied
 
 Ibland säger VS Code "Can't push refs to remote. Try running "Pull" first to integrate your changes.", fast Pull inte hjälper. Öppna loggen: View → Output och välj Git i listan till höger. Står det `permission denied` där har Git loggat in med ett annat konto på GitHub, till exempel ett konto från skolan eller jobbet, och det kontot får inte ändra i din fork. Inloggningen i VS Code spelar ingen roll här, eftersom det är Git som skickar upp.
+
+![VS Code visar felet Can't push refs to remote. Try running Pull first to integrate your changes, med knapparna Open Git Log, Show Command Output och Cancel.](images/github-guide/vscode-error-cant-push.png)
 
 Tala om för Git vilket konto repot ska använda. Skriv i terminalen, med ditt användarnamn och ditt repos namn:
 
@@ -458,6 +480,8 @@ Revert är det säkra sättet att ångra något som redan finns på GitHub. Andr
 VS Code har ingen knapp för revert. Det finns två sätt:
 
 - **På GitHub:** öppna en pull request som är mergad (se [Pull request och merge](#pull-request-och-merge)). Knappen Revert står på raden där det står att den mergades, till exempel "merged commit … into main". Den skapar en ny pull request med reverten, och den mergar du som vanligt. Knappen finns bara för pull requests som har mergats på GitHub. Du hittar en mergad pull request under fliken Pull requests, filtret Closed.
+
+  ![En mergad pull request på GitHub. Markering 1: knappen Revert på raden merged commit into main.](images/github-guide/github-revert-button.png)
 - **I terminalen:** se rutan nedan. Där kan du ångra vilken commit som helst.
 
 <details>
@@ -499,6 +523,8 @@ En **pull request** (PR) är ett förslag: "ta in ändringarna från den här br
 
 **Se upp i en fork:** GitHub föreslår att PR:en ska till originalet. Står originalet vid base repository och du vill ändra i din egen fork, byt till ditt eget repo.
 
+![Sidan Open a pull request i en fork. Markering 1: base repository står på originalet, Digital-Kompetens/code-and-craft. Under står en gul ruta om att originalet bara tar emot pull requests från collaborators.](images/github-guide/pr-base-repository.png)
+
 Efter merge kan GitHub visa knappen Delete branch. Det är ofarligt att ta bort branchen: allt finns kvar i `main`, och knappen Restore branch tar tillbaka den.
 
 > **I uppdragen:** du gör PR:er i din egen fork, från din branch till din egen `main`. Både base och compare ska vara ditt repo, och uppdraget har en färdig länk till PR-sidan. Står det `Digital-Kompetens/code-and-craft` vid base repository, byt till ditt eget repo. Originalet tar ändå bara emot PR:er från dem som arbetar med det. Testa det i [uppdrag 4, Hoppsan](../src/modules/github-guide/missions/04-oops.md).
@@ -514,6 +540,8 @@ Pilen bredvid den gröna knappen visar tre val:
 | Rebase and merge | Commitsen läggs efter varandra på `main`, utan merge-commit |
 
 Create a merge commit är förvalt, men GitHub kommer ihåg vilket sätt du valde senast. Kontrollera vad knappen säger innan du klickar.
+
+![En öppen pull request. Markering 1: knappen Merge pull request och pilen bredvid, som visar de tre sätten att merga.](images/github-guide/pr-merge-button.png)
 
 > **I uppdragen:** välj Create a merge commit, så att knappen säger Merge pull request. Appen känner bara igen en riktig merge-commit.
 
@@ -541,6 +569,8 @@ VS Code har tre knappar för att hämta från GitHub. De är lätta att blanda i
 | Sync Changes | Gör Pull och sedan Push, för branchen du står på | Ja |
 
 Fetch och Pull finns under de tre prickarna (More Actions) i Source Control. Sync Changes är knappen i Source Control och ikonen med två pilar nere till vänster. Siffrorna där, till exempel ↓1 ↑2, betyder en commit att hämta och två att skicka. De visar läget från senaste gången VS Code hämtade, så gör Fetch om du vill vara säker.
+
+![Statusraden nere till vänster i VS Code: branchen main, ikonen med två pilar för Sync Changes, och inga fel eller varningar.](images/github-guide/vscode-status-bar-sync.png)
 
 **origin** är namnet Git ger repot du gjorde clone av, i uppdragen din fork. `origin/main` är alltså `main` på GitHub, så som Git på din dator senast såg den.
 
