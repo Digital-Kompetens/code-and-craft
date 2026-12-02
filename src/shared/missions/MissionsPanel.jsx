@@ -51,6 +51,17 @@ function BookIcon() {
 // Reading on: the handbook section for this mission, or the whole handbook
 // in the list of all missions. Near the top, so it is easy to find when
 // you get stuck on a step.
+// Two people, for the box about doing a mission in pairs.
+function PairIcon() {
+  return (
+    <svg className="mp-pair-icon" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <circle cx="8" cy="8" r="3.2" fill="none" stroke="currentColor" strokeWidth="1.8" />
+      <circle cx="16.5" cy="9" r="2.8" fill="none" stroke="currentColor" strokeWidth="1.8" />
+      <path d="M2.5 19c.6-3.3 2.8-5 5.5-5s4.9 1.7 5.5 5M13.5 15.2c.9-.8 1.9-1.2 3-1.2 2.4 0 4.3 1.6 4.8 4.6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 function HandbookBox({ link, resolveLink, handbookUrl }) {
   return (
     <div className="mp-info mp-read">
@@ -263,6 +274,18 @@ export default function MissionsPanel({
                 );
               })}
             </ul>
+
+            {/* Doing the mission with someone else: visible, not folded,
+                so that nobody has to look for it under Om något blir fel. */}
+            {entry.mission.sections.pair && (
+              <div className="mp-info mp-pair">
+                <PairIcon />
+                <div>
+                  <b>I par</b>
+                  <Blocks blocks={entry.mission.sections.pair} resolveLink={resolveLink} />
+                </div>
+              </div>
+            )}
 
             <div className="mp-fold">
               {[

@@ -13,6 +13,7 @@
 export const SECTIONS = [
   { heading: 'Det här behövs', key: 'needs' },
   { heading: 'Checklista', key: 'checklist' },
+  { heading: 'I par', key: 'pair' },
   { heading: 'Visa hur i VS Code', key: 'vscode' },
   { heading: 'Visa kommandot i terminalen', key: 'terminal' },
   { heading: 'Om något blir fel', key: 'trouble' },
