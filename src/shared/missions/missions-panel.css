@@ -125,9 +125,12 @@
   border: 1.5px solid var(--mp-ink-soft);
 }
 
+/* Done missions are filled with the world's colour, like the part of the
+   current one that is done. The current one is taller with a thicker
+   frame, so colour is not the only difference. */
 .mp-bar span.done {
-  background: var(--mp-ink);
-  border-color: var(--mp-ink);
+  background: var(--mp-now);
+  border-color: var(--mp-now);
 }
 
 .mp-bar span.now {
@@ -253,6 +256,11 @@
   padding: 10px 12px;
 }
 
+.mp-legend-note {
+  grid-column: 1 / -1;
+  color: var(--mp-ink-soft);
+}
+
 .mp-ok {
   grid-column: 1 / -1;
   justify-self: end;
@@ -281,6 +289,10 @@
 
 .mp-checklist li.is-done .mp-t {
   color: var(--mp-ink-soft);
+  /* A line through says "done" at a glance. The text keeps its contrast,
+     so it can still be read. */
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
 }
 
 .mp-box {
@@ -410,6 +422,13 @@
   background: var(--mp-card);
   border: 3px solid var(--mp-now);
   /* color: var(--mp-now-text); */
+}
+
+/* Every required line is done: Nästa is filled, ready to go on */
+.mp-nav button.primary.is-ready {
+  background: var(--mp-now-text);
+  border-color: var(--mp-now-text);
+  color: var(--mp-paper);
 }
 
 .mp-nav button:disabled {

@@ -48,7 +48,8 @@ export default function GuideView({ settings }) {
 
   const gitState = useGitData();
   const owner = gitState.data?.repo?.owner;
-  const missions = missionsFor(world.id, owner);
+  const repoName = gitState.data?.repo?.name;
+  const missions = missionsFor(world.id, owner, repoName);
 
   // The panel is open the first time, then the app remembers.
   const [panelOpen, setPanelOpen] = useStoredState('missions:open', true);

@@ -48,6 +48,29 @@ function BookIcon() {
   );
 }
 
+// Reading on: the handbook section for this mission, or the whole handbook
+// in the list of all missions. Near the top, so it is easy to find when
+// you get stuck on a step.
+function HandbookBox({ link, resolveLink, handbookUrl }) {
+  return (
+    <div className="mp-info mp-read">
+      <span className="mp-i" aria-hidden="true"><BookIcon /></span>
+      <div>
+        {link ? (
+          <a href={resolveLink(link.href)} target="_blank" rel="noreferrer">
+            {link.text}
+            <span className="sr-only"> (öppnas i en ny flik)</span>
+          </a>
+        ) : (
+          <a href={handbookUrl} target="_blank" rel="noreferrer">
+            Hela handboken på GitHub<span className="sr-only"> (öppnas i en ny flik)</span>
+          </a>
+        )}
+      </div>
+    </div>
+  );
+}
+
 function Legend({ onOk }) {
   return (
     <div className="mp-legend" role="note">
@@ -55,6 +78,10 @@ function Legend({ onOk }) {
       <span><b>Rund blå bock:</b> automatisk. Appen såg det i Git.</span>
       <span className="mp-box mp-self is-done" aria-hidden="true">✓</span>
       <span><b>Fyrkantig grön bock:</b> du bockade av själv.</span>
+      <span className="mp-legend-note">
+        Dina egna bockar sparas i den här webbläsaren, för just den här adressen. På din publicerade sida
+        och på din dator har du alltså olika gröna bockar. De blå räknar appen ut varje gång.
+      </span>
       <button type="button" className="mp-ok" onClick={onOk}>Jag förstår</button>
     </div>
   );
@@ -152,6 +179,7 @@ export default function MissionsPanel({
         {view === 'all' ? (
           <>
             <h2 className="mp-title" tabIndex={-1} ref={titleRef}>Alla uppdrag</h2>
+            <HandbookBox resolveLink={resolveLink} handbookUrl={handbookUrl} />
             <ol className="mp-all">
               {missions.map((m, i) => (
                 <li key={m.id}>
@@ -171,6 +199,8 @@ export default function MissionsPanel({
               <Blocks blocks={entry.mission.intro} resolveLink={resolveLink} />
             </div>
 
+            <HandbookBox link={entry.mission.handbookLink} resolveLink={resolveLink} handbookUrl={handbookUrl} />
+            
             {entry.mission.sections.needs && (
               <div className="mp-info">
                 <span className="mp-i" aria-hidden="true">i</span>
@@ -180,6 +210,7 @@ export default function MissionsPanel({
                 </div>
               </div>
             )}
+
 
             <div className="mp-listhead">
               <h3 id="mp-checklist">Checklista</h3>
@@ -250,9 +281,9 @@ export default function MissionsPanel({
           </>
         )}
 
-        {/* Moving between missions comes first in the end part, below a
-            line, so it is always in the same place. The arrows are hidden
-            from screen readers, which read just "Nästa". */}
+        {/* Moving between missions, last and below a line, so it is always
+            in the same place. Nästa fills with the world's colour when every
+            required line is done: you are ready for the next one. */}
         <div className="mp-footer">
           <div className="mp-nav">
             {view === 'all' ? (
@@ -265,7 +296,12 @@ export default function MissionsPanel({
                   Föregående
                 </button>
                 <button type="button" onClick={() => setView('all')}>Alla uppdrag</button>
-                <button type="button" className="primary" disabled={currentIndex === missions.length - 1} onClick={() => goTo(currentIndex + 1)}>
+                <button
+                  type="button"
+                  className={`primary${missionDone(entry) ? ' is-ready' : ''}`}
+                  disabled={currentIndex === missions.length - 1}
+                  onClick={() => goTo(currentIndex + 1)}
+                >
                   Nästa
                 </button>
               </>
@@ -273,23 +309,6 @@ export default function MissionsPanel({
           </div>
         </div>
 
-        {/* Reading on, last: the handbook section for this mission, or the
-            whole handbook when the list of all missions is shown. */}
-        <div className="mp-info mp-read">
-          <span className="mp-i mp-i-book" aria-hidden="true"><BookIcon /></span>
-          <div>
-            {view === 'mission' && entry.mission.handbookLink ? (
-              <a href={resolveLink(entry.mission.handbookLink.href)} target="_blank" rel="noreferrer">
-                {entry.mission.handbookLink.text}
-                <span className="sr-only"> (öppnas i en ny flik)</span>
-              </a>
-            ) : (
-              <a href={handbookUrl} target="_blank" rel="noreferrer">
-                Hela handboken på GitHub<span className="sr-only"> (öppnas i en ny flik)</span>
-              </a>
-            )}
-          </div>
-        </div>
       </div>
 
       <div className="mp-status" role="status">
