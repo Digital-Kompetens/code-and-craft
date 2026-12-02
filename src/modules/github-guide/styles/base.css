@@ -364,7 +364,7 @@ button:focus-visible {
 
 .world-bar .nametag { --tag-left: 30%; --tag-bottom: 28%; border-style: solid; border-color: #7A818F; }
 .world-inn .nametag { --tag-left: 57%; --tag-bottom: 13%; }
-.world-cafe .nametag { --tag-left: 54%; --tag-bottom: 9%; border-radius: 999px; }
+.world-cafe .nametag { --tag-left: 36%; --tag-bottom: 9%; border-radius: 999px; }
 
 /* ---------- Menu board ---------- */
 .menu-board {

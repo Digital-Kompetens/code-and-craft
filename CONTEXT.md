@@ -8,7 +8,7 @@ One word for one thing. The app speaks Swedish, the code speaks English. Use the
 | world | värld | A setting with its own scene, host and look. The Git and GitHub guide has three: `bar`, `inn` and `cafe`. | place, skin, level |
 | theme | tema | The look of a world: colours, fonts and shapes. Same structure, different look. | mask, skin |
 | scene | scen | The picture of the world where the participant's changes show up. | page, view |
-| host | värd | The character in a world: SERV-7 (`bar`), Mäster Brokk (`inn`), Baristan (`cafe`). | mascot, avatar |
+| host | värd | The character in a world: SERV-7 (`bar`), Mäster Brokk (`inn`), Madame Paradox (`cafe`). Each host chose their own name. | mascot, avatar |
 | lines | repliker | What the host says in the speech bubble. Can be turned off in the settings. | quotes, dialogue |
 | mission | uppdrag | One practical exercise with a checklist, a Markdown file in the guide's `missions/` folder. Missions are never locked. | task, exercise, level |
 | handbook | handboken | All the facts of a guide in one document, the source of truth, in `handbooks/<module id>.md`. Missions link to it instead of explaining. Can be read on its own, on one page, printed and downloaded. | document, docs, overview, explainer |

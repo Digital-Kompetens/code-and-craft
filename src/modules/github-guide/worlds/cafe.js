@@ -21,7 +21,7 @@ export default {
   tagline: 'Kaffet är klart innan du beställer. Tyngdkraften är frivillig.',
 
   host: {
-    name: 'Baristan',
+    name: 'Madame Paradox',
     role: 'Har inte träffat dig än, men minns dig mycket väl.',
   },
 
