@@ -2,6 +2,8 @@
 
 Du gör en egen kopia av code-and-craft på GitHub och slår på en egen sida som visar den. Allt görs i webbläsaren. När du är klar har du en adress till din sida som du kan öppna var som helst.
 
+Uppdragen kan göras i valfri ordning. De bygger på varandra, så första gången är det enklast att börja här och ta dem i tur och ordning.
+
 ## Det här behövs
 
 Ett konto på GitHub, inloggat i webbläsaren. Har du inget, se [Skapa ett konto på GitHub](../../../../handbooks/github-guide.md#skapa-ett-konto-på-github).

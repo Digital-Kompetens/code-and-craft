@@ -1,5 +1,7 @@
 // =====================================================================
 // The Git and GitHub guide: the top bar, the scene and the missions panel.
+// The top bar stays in place. When the panel is open on a wide screen,
+// only the scene makes room for it.
 // The scene is built like a bar with a sign with the name, the opening
 // hours on the wall, the host behind the counter with a speech bubble,
 // the menu board and today's special standing on the counter.
@@ -17,6 +19,7 @@ import { isChecked } from '../git/checks.js';
 import { canAutoCheck } from '../git/auto-check.js';
 import { missionsFor, resolveLink, HANDBOOK_URL, LEGEND_ON } from '../missions/index.js';
 import SettingsMenu from './SettingsMenu.jsx';
+import WorldSwitcher from './WorldSwitcher.jsx';
 import SpeechBubble, { chooseMood } from './SpeechBubble.jsx';
 import HostPicture from './HostPicture.jsx';
 import SpecialOfTheDay from './SpecialOfTheDay.jsx';
@@ -76,44 +79,47 @@ export default function GuideView({ settings }) {
     return () => window.removeEventListener('keydown', onKey);
   });
 
-  // The panel starts just below the top bar, so the Missions button stays visible.
+  // The top bar stays at the top. The panel starts just below it, so the
+  // Missions button is always visible. The bar can wrap onto more lines on
+  // narrow screens, so its height is measured whenever it changes.
   useLayoutEffect(() => {
     const place = () => {
-      const bottom = topbar.current?.getBoundingClientRect().bottom ?? 0;
-      appRef.current?.style.setProperty('--mp-top', `${Math.max(0, Math.round(bottom))}px`);
+      const height = topbar.current?.getBoundingClientRect().height ?? 0;
+      appRef.current?.style.setProperty('--mp-top', `${Math.round(height)}px`);
     };
     place();
-    window.addEventListener('resize', place);
-    window.addEventListener('scroll', place, { passive: true });
-    return () => {
-      window.removeEventListener('resize', place);
-      window.removeEventListener('scroll', place);
-    };
+    const observer = new ResizeObserver(place);
+    if (topbar.current) observer.observe(topbar.current);
+    return () => observer.disconnect();
   }, []);
 
   return (
     <div ref={appRef} className={`app world-${world.id}${motion ? '' : ' motion-off'}${panelOpen ? ' panel-open' : ''}`}>
+      <div className="topbar" ref={topbar}>
+        <div className="topbar-where">
+          <div className="topbar-brand">
+            code-and-craft
+            <small>Git och GitHub</small>
+          </div>
+          <WorldSwitcher worlds={worlds} currentId={world.id} onChange={setWorldId} />
+        </div>
+        <div className="topbar-actions">
+          <button
+            type="button"
+            ref={missionsButton}
+            className="topbar-button"
+            aria-pressed={panelOpen}
+            onClick={togglePanel}
+          >
+            Uppdrag
+          </button>
+          <SettingsMenu settings={settings} />
+        </div>
+      </div>
+
+      <div className="stage">
       <div className="bar">
         {pictures && <div className="bar-scene" dangerouslySetInnerHTML={{ __html: pictures.scene }} />}
-
-        <div className="topbar" ref={topbar}>
-          <div className="topbar-brand">
-            {world.name}
-            <small>code-and-craft · Git och GitHub</small>
-          </div>
-          <div className="topbar-actions">
-            <button
-              type="button"
-              ref={missionsButton}
-              className="topbar-button"
-              aria-pressed={panelOpen}
-              onClick={togglePanel}
-            >
-              Uppdrag
-            </button>
-            <SettingsMenu worlds={worlds} worldId={world.id} onWorldChange={setWorldId} settings={settings} />
-          </div>
-        </div>
 
         <header className="sign name-sign">
           <h1>{world.name}</h1>
@@ -135,6 +141,7 @@ export default function GuideView({ settings }) {
         <div className="bar-counter" aria-hidden="true">
           <span className="footrail" />
         </div>
+      </div>
       </div>
 
       {panelOpen && (

@@ -1,12 +1,24 @@
 // =====================================================================
-// The Settings menu in the top bar: which world, the host's lines and
-// movement. The button opens and closes it, and so does Esc.
+// The Settings menu in the top bar: the host's lines and movement.
+// (The world switcher sits in the top bar itself, next to Missions.)
+// The button opens and closes it, and so does Esc.
 // =====================================================================
 
 import { useEffect, useRef, useState } from 'react';
-import WorldSwitcher from './WorldSwitcher.jsx';
 
-export default function SettingsMenu({ worlds, worldId, onWorldChange, settings }) {
+// A gear: the sign most apps use for settings. It stands next to the
+// word, not instead of it, so nobody has to know what the icon means.
+function GearIcon() {
+  return (
+    <svg className="topbar-icon" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+      {/* The teeth are a thick dashed ring: eight dashes around the wheel */}
+      <circle cx="9" cy="9" r="6.2" fill="none" stroke="currentColor" strokeWidth="3.4" strokeDasharray="2.5 2.37" />
+      <circle cx="9" cy="9" r="4.6" fill="none" stroke="currentColor" strokeWidth="2.2" />
+    </svg>
+  );
+}
+
+export default function SettingsMenu({ settings }) {
   const { motion, setMotion, lines, setLines } = settings;
   const [open, setOpen] = useState(false);
   const button = useRef(null);
@@ -42,14 +54,11 @@ export default function SettingsMenu({ worlds, worldId, onWorldChange, settings 
         aria-controls="settings-menu"
         onClick={() => setOpen(!open)}
       >
+        <GearIcon />
         Inställningar
       </button>
       {open && (
         <div className="settings-menu" id="settings-menu" ref={menu} role="group" aria-label="Inställningar">
-          <div>
-            <h2>Värld</h2>
-            <WorldSwitcher worlds={worlds} currentId={worldId} onChange={onWorldChange} />
-          </div>
           <div className="settings-row">
             <span id="setting-lines">Visa värdens repliker</span>
             <button type="button" className="topbar-button" aria-pressed={lines} aria-labelledby="setting-lines" onClick={() => setLines(!lines)}>

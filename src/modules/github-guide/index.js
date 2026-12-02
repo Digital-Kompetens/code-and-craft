@@ -6,7 +6,8 @@
 
 import './themes/index.css';
 import './styles/base.css';
-import './styles/missions-masks.css';
+import './styles/missions-panel-themes.css';
+import './styles/topbar.css';
 // Heading fonts for the missions panel in each world, bundled with the app.
 import '@fontsource/chakra-petch/600.css';
 import '@fontsource/alegreya/700.css';

@@ -1,0 +1,141 @@
+/* =====================================================================
+   The top bar: where you are on the left (code-and-craft and the world
+   switcher), what you do on the right (Missions and Settings). It stays
+   at the top and is never pushed aside by the missions panel.
+   ===================================================================== */
+
+/* ---------- Top bar: the world switcher, Missions and Settings ---------- */
+.topbar {
+  z-index: 70;
+}
+
+.topbar-brand {
+  font-family: var(--font-heading, inherit);
+  font-weight: 700;
+  font-size: 1.00rem;
+  line-height: 1.2;
+}
+
+.topbar-brand small {
+  display: block;
+  font-weight: 400;
+  font-size: 0.80rem;
+  color: var(--color-muted);
+}
+
+.topbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.5rem;
+  position: relative;
+}
+
+.topbar-button {
+  font: inherit;
+  font-size: 0.90rem;
+  font-weight: 700;
+  padding: 0.4rem 0.9rem;
+  border-radius: var(--radius);
+  border: 2px solid var(--button-border);
+  background: var(--button-bg);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+/* An icon in a top bar button sits before the word, never instead of it */
+.topbar-button:has(.topbar-icon) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.topbar-icon {
+  flex: none;
+}
+
+.topbar-button[aria-pressed='true'],
+.topbar-button[aria-expanded='true'] {
+  background: var(--color-text);
+  border-color: var(--color-text);
+  color: var(--color-bg);
+}
+
+.settings-menu {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  z-index: 60;
+  width: min(22rem, 90vw);
+  display: grid;
+  gap: 1rem;
+  padding: 1rem 1.1rem;
+  border-radius: var(--radius);
+  border: 2px solid var(--button-border);
+  background: var(--color-bg);
+  color: var(--color-text);
+  box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.45);
+}
+
+.settings-menu h2 {
+  font-size: 1rem;
+  margin-bottom: 0.4rem;
+}
+
+/* Left: where you are (code-and-craft and the world). Right: what you do. */
+.topbar-where {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+}
+
+/* On a phone: the world switcher on a line of its own at the top, as
+   wide as the screen, then code-and-craft, Missions and Settings. The
+   switcher goes first so the Tab order follows what you see. */
+@media (max-width: 40rem) {
+  .topbar {
+    row-gap: 0.5rem;
+  }
+
+  .topbar-where,
+  .topbar-actions {
+    display: contents;
+  }
+
+  .topbar-brand {
+    flex: 1;
+    min-width: 0;
+    font-size: 0.95rem;
+  }
+
+  .topbar .switcher {
+    order: -1;
+    flex-basis: 100%;
+  }
+
+  .switcher-track {
+    flex: 1;
+  }
+
+  .switcher-option {
+    flex: 1;
+    text-align: center;
+  }
+
+  .switcher-option span {
+    padding-inline: 0.4rem;
+  }
+}
+
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.settings-row .topbar-button {
+  min-width: 4.5rem;
+}

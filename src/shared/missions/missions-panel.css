@@ -10,13 +10,15 @@
   /* The app's own parts: the same in every world */
   --mp-self: #22593f; /* checked off by the participant */
   --mp-git: #2b3f8f; /* checked off by the app */
-  --mp-now: #b34700; /* the mission you are on (the field in the steps) */
-  --mp-now-text: #7a2f00; /* the same colour as text, dark enough for 7:1 */
+  /* The world's own colour: the mission you are on and Nästa.
+     Each theme sets it from a colour that is already in its scene. */
+  --mp-now: #a3195b; /* fields and frames, at least 3:1 on the paper */
+  --mp-now-text: #7d1245; /* the same colour as text and icons, at least 7:1 */
   --mp-status: #1e2a4a;
   --mp-status-text: #e8ecf4;
   --mp-branch: #ffd08a;
 
-  /* The mask: changed per world */
+  /* The theme: changed per world */
   --mp-paper: #eef1ec;
   --mp-line: #c9d0c8;
   --mp-card: #f6f8f5;
@@ -36,7 +38,7 @@
   background: var(--mp-paper);
   color: var(--mp-ink);
   font-family: 'Atkinson Hyperlegible Next', 'Atkinson Hyperlegible', system-ui, sans-serif;
-  font-size: 16px;
+  font-size: 14px;
   line-height: 1.45;
   box-shadow: -24px 0 48px -20px rgba(0, 0, 0, 0.65);
 }
@@ -152,7 +154,7 @@
   margin: 4px 0 0;
   font-family: var(--mp-heading);
   font-weight: 600;
-  font-size: 32px;
+  font-size: 26px;
   line-height: 1.1;
 }
 
@@ -167,7 +169,7 @@
 
 .mp-want p {
   margin: 0;
-  font-size: 18px;
+  font-size: 16px;
   line-height: 1.5;
 }
 
@@ -209,6 +211,9 @@
   font-style: italic;
 }
 
+/* The book and the "i" are both ink, the same in every world. Only the
+   symbol tells them apart (decided 2026-12-02, being tested). */
+
 /* ---------- Checklist ---------- */
 .mp-listhead {
   display: flex;
@@ -220,7 +225,7 @@
 .mp-listhead h3 {
   margin: 0;
   font-family: var(--mp-heading);
-  font-size: 19px;
+  font-size: 18px;
 }
 
 .mp-q {
@@ -288,7 +293,6 @@
   background: transparent;
   display: grid;
   place-items: center;
-  color: #fff;
   font-weight: 700;
 }
 
@@ -305,6 +309,13 @@
 .mp-box.mp-git.is-done {
   background: var(--mp-git);
   border-color: var(--mp-git);
+}
+
+/* A filled box has a white mark. The rule needs two classes to win over
+   ".missions-panel button { color: inherit }", which gives every other
+   button in the panel the colour of the text. */
+.mp-box.is-done {
+  color: #fff;
 }
 
 .mp-box[aria-disabled='true'] {
@@ -368,8 +379,12 @@
   overflow-wrap: normal;
 }
 
-.mp-more {
-  margin: 0;
+/* ---------- Footer: moving between missions, always last ---------- */
+.mp-footer {
+  display: grid;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1.5px solid var(--mp-line);
 }
 
 /* ---------- Navigation ---------- */
@@ -384,19 +399,23 @@
   font-size: 15.5px;
   font-weight: 700;
   padding: 9px 12px;
-  border: 1.5px solid var(--mp-ink);
+  border: 2px solid var(--mp-ink);
   border-radius: 8px;
   background: transparent;
 }
 
+/* Nästa stands out by its frame and colour, not by a dark fill: a dark
+   button among light ones looks pressed in, as if something hung. */
 .mp-nav button.primary {
-  background: var(--mp-ink);
-  color: var(--mp-paper);
+  background: var(--mp-card);
+  border: 3px solid var(--mp-now);
+  /* color: var(--mp-now-text); */
 }
 
 .mp-nav button:disabled {
   opacity: 0.45;
   cursor: default;
+  border: 2px solid;
 }
 
 .mp-all {
@@ -438,13 +457,6 @@
   padding: 2px 8px;
 }
 
-.mp-free {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.5;
-  color: var(--mp-ink-soft);
-}
-
 /* ---------- Status line, like the bottom left corner of VS Code ---------- */
 .mp-status {
   position: relative;
@@ -457,7 +469,7 @@
   padding: 6px 16px 6px 22px;
   background: var(--mp-status);
   color: var(--mp-status-text);
-  font-size: 14.5px;
+  font-size: 12px;
 }
 
 .mp-branch {
@@ -482,10 +494,9 @@
   background: var(--mp-branch);
 }
 
-/* On a phone the panel fills the screen */
+/* On a phone the panel fills the screen below the top bar */
 @media (max-width: 40rem) {
   .missions-panel {
-    top: 0;
     width: 100vw;
   }
 }

@@ -12,6 +12,10 @@ export default {
   // and branch names. Do not change.
   id: 'bar',
 
+  // The short name on the world switcher in the top bar. The participant's
+  // file can rename the sign, but the switcher keeps this name.
+  label: 'Baren',
+
   name: 'Baren vid bältets ände',
 
   tagline: 'Sista stoppet före ingenting. Vi har varmt kaffe och kall syrgas.',

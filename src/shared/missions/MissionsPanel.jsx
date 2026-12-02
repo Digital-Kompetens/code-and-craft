@@ -40,6 +40,14 @@ function BranchIcon() {
   );
 }
 
+function BookIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+      <path d="M7 3.2C5.6 2.2 3.6 1.9 1.5 2.2v8.6c2.1-.3 4.1 0 5.5 1 1.4-1 3.4-1.3 5.5-1V2.2c-2.1-.3-4.1 0-5.5 1Zm0 0v8.6" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
 function Legend({ onOk }) {
   return (
     <div className="mp-legend" role="note">
@@ -155,9 +163,6 @@ export default function MissionsPanel({
                 </li>
               ))}
             </ol>
-            <div className="mp-nav">
-              <button type="button" className="primary" onClick={() => setView('mission')}>Tillbaka till uppdraget</button>
-            </div>
           </>
         ) : (
           <>
@@ -242,30 +247,49 @@ export default function MissionsPanel({
                 ))}
             </div>
 
-            {entry.mission.handbookLink && (
-              <p className="mp-more">
-                <a href={resolveLink(entry.mission.handbookLink.href)} target="_blank" rel="noreferrer">
-                  {entry.mission.handbookLink.text}
-                  <span className="sr-only"> (öppnas i en ny flik)</span>
-                </a>
-              </p>
-            )}
-
-            <div className="mp-nav">
-              <button type="button" disabled={currentIndex === 0} onClick={() => goTo(currentIndex - 1)}>Föregående</button>
-              <button type="button" onClick={() => setView('all')}>Alla uppdrag</button>
-              <button type="button" className="primary" disabled={currentIndex === missions.length - 1} onClick={() => goTo(currentIndex + 1)}>Nästa</button>
-            </div>
           </>
         )}
 
-        <p className="mp-free">
-          Uppdragen kan göras i valfri ordning.
-          <br />
-          <a href={handbookUrl} target="_blank" rel="noreferrer">
-            Hela handboken på GitHub<span className="sr-only"> (öppnas i en ny flik)</span>
-          </a>
-        </p>
+        {/* Moving between missions comes first in the end part, below a
+            line, so it is always in the same place. The arrows are hidden
+            from screen readers, which read just "Nästa". */}
+        <div className="mp-footer">
+          <div className="mp-nav">
+            {view === 'all' ? (
+              <button type="button" className="primary" onClick={() => setView('mission')}>
+                <span aria-hidden="true">← </span>Tillbaka till uppdraget
+              </button>
+            ) : (
+              <>
+                <button type="button" disabled={currentIndex === 0} onClick={() => goTo(currentIndex - 1)}>
+                  Föregående
+                </button>
+                <button type="button" onClick={() => setView('all')}>Alla uppdrag</button>
+                <button type="button" className="primary" disabled={currentIndex === missions.length - 1} onClick={() => goTo(currentIndex + 1)}>
+                  Nästa
+                </button>
+              </>
+            )}
+          </div>
+        </div>
+
+        {/* Reading on, last: the handbook section for this mission, or the
+            whole handbook when the list of all missions is shown. */}
+        <div className="mp-info mp-read">
+          <span className="mp-i mp-i-book" aria-hidden="true"><BookIcon /></span>
+          <div>
+            {view === 'mission' && entry.mission.handbookLink ? (
+              <a href={resolveLink(entry.mission.handbookLink.href)} target="_blank" rel="noreferrer">
+                {entry.mission.handbookLink.text}
+                <span className="sr-only"> (öppnas i en ny flik)</span>
+              </a>
+            ) : (
+              <a href={handbookUrl} target="_blank" rel="noreferrer">
+                Hela handboken på GitHub<span className="sr-only"> (öppnas i en ny flik)</span>
+              </a>
+            )}
+          </div>
+        </div>
       </div>
 
       <div className="mp-status" role="status">
