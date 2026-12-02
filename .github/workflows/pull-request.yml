@@ -1,0 +1,81 @@
+# Checks every pull request to main in the original.
+#
+# 1. Protect src/my: stops a pull request that changes, deletes or renames
+#    a file in src/my/. Participants keep their own work there, and a
+#    change from the original would give them a merge conflict at the next
+#    delivery. New files are allowed (for example src/my/<new-module>/).
+# 2. Test: npm test and npm run build on Linux and Windows. Some test
+#    failures have only shown up on Windows.
+#
+# Only runs in the original. Forks inherit this file, but a participant's
+# own pull requests (mission 4) change src/my/ on purpose, so in a fork the
+# jobs are skipped. "fork" comes from GitHub, so no owner is written here.
+
+name: Pull request checks
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  protect-my-folder:
+    name: Protect src/my
+    if: ${{ !github.event.repository.fork }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Look for changed files in src/my
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          # D = deleted, M = modified, T = type changed. With --no-renames a
+          # rename shows up as deleted plus added, so it is caught too.
+          changed=$(git diff --name-only --no-renames --diff-filter=DMT "$BASE_SHA" HEAD -- src/my/)
+          if [ -z "$changed" ]; then
+            echo "Inga befintliga filer i src/my/ har ändrats."
+            exit 0
+          fi
+          while IFS= read -r file; do
+            echo "::error file=$file::Originalet ändrar aldrig filer i src/my/. Deltagarna har sitt eget arbete där och skulle få en merge conflict vid nästa leverans. Lägg ändringen i världens standardvärden i stället."
+          done <<< "$changed"
+          echo "Filerna som har ändrats:"
+          echo "$changed"
+          exit 1
+
+  test:
+    name: Test (${{ matrix.os }})
+    if: ${{ !github.event.repository.fork }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          # The build reads the history of main for the tree.
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run the tests
+        run: npm test
+
+      - name: Check content and build
+        run: npm run build

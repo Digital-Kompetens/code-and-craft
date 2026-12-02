@@ -6,7 +6,7 @@ En träningsapp för Git och GitHub. Du gör en egen kopia av ett påhittat stä
 | --- | --- | --- |
 | Baren vid bältets ände | SERV-7, en servicebot som har sett allt | Rymd, torr humor |
 | Värdshuset Halva Draken | Mäster Brokk, dramatisk värdshusvärd | Fantasy, storslaget |
-| Kafé Paradox | Baristan, som minns dig fast ni inte har träffats | Tid och tyngdkraft är frivilliga |
+| Kafé Paradox | Madame Paradox, baristan som minns dig fast ni inte har träffats | Tid och tyngdkraft är frivilliga |
 
 Alla tre världarna har samma kod. Det enda som skiljer är texterna och utseendet.
 
