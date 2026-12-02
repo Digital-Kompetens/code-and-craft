@@ -27,7 +27,7 @@ The panel needs to find the title, the intro, the checklist and the folds in a m
   - A line without a marker is checked off by the participant (a square, green checkmark).
   - A line that starts with `Frivilligt` is optional and does not count toward "done".
 - **Checks are per world, not per mission.** They look at the state of Git. `commit` and `push` are therefore already checked after mission 2, so later missions only mark what is new there.
-- **Placeholders**: `{world}` (`bar`, `inn`, `cafe`), `{myFile}` (`my-bar.js` and so on) and `{owner}` (the user name on GitHub, read from Git). The panel fills them in for the world you are in.
+- **Placeholders**: `{world}` (`bar`, `inn`, `cafe`), `{myFile}` (`my-bar.js` and so on) `{owner}` (the user name on GitHub, read from Git) and `{repo}` (the repo's name on GitHub, read from Git, since a fork can be renamed). The panel fills them in for the world you are in.
 
 ### One reader for both
 

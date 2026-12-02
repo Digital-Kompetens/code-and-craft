@@ -6,6 +6,7 @@
 //   {world}   bar, inn or cafe
 //   {myFile}  my-bar.js, my-inn.js or my-cafe.js
 //   {owner}   your user name on GitHub, read from Git
+//   {repo}    the name of your repo on GitHub, read from Git (a fork can be renamed)
 // =====================================================================
 
 import { parseMission } from '../../../shared/missions/parseMission.js';
@@ -24,17 +25,18 @@ export const LEGEND_ON = ['02-first-change', '04-oops'];
 // The handbook on GitHub. In version 1.0 the panel links there.
 export const HANDBOOK_URL = 'https://github.com/Digital-Kompetens/code-and-craft/blob/main/handbooks/github-guide.md';
 
-export function fillPlaceholders(source, { worldId, owner }) {
+export function fillPlaceholders(source, { worldId, owner, repo }) {
   return source
     .replaceAll('{world}', worldId)
     .replaceAll('{myFile}', `my-${worldId}.js`)
-    .replaceAll('{owner}', owner || 'ANVÄNDARNAMN');
+    .replaceAll('{owner}', owner || 'ANVÄNDARNAMN')
+    .replaceAll('{repo}', repo || 'code-and-craft');
 }
 
-export function missionsFor(worldId, owner) {
+export function missionsFor(worldId, owner, repo) {
   return missionSources.map(({ id, source }) => ({
     id,
-    mission: parseMission(fillPlaceholders(source, { worldId, owner })),
+    mission: parseMission(fillPlaceholders(source, { worldId, owner, repo })),
   }));
 }
 

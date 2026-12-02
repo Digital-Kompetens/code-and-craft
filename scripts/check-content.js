@@ -136,7 +136,7 @@ for (const file of myFiles) {
 
 // ---------- Missions and handbooks ----------
 
-const PLACEHOLDERS = ['world', 'myFile', 'owner'];
+const PLACEHOLDERS = ['world', 'myFile', 'owner', 'repo'];
 const anchorCache = new Map();
 
 async function anchorsOf(file) {
