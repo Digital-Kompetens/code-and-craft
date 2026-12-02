@@ -7,7 +7,8 @@ export default defineConfig({
   // gitData gives the app the Git history, see vite-plugins/git-data.js.
   plugins: [react(), gitData()],
   // GitHub Pages serves the site from /<repository-name>/.
-  // The deploy workflow sets BASE_PATH automatically, so every copy of this
-  // template works without changes. Locally the site runs from "/".
+  // The deploy workflow sets BASE_PATH from the repository name, so the
+  // original and every fork work without changes. Locally the site runs
+  // from "/".
   base: process.env.BASE_PATH || '/',
 });
