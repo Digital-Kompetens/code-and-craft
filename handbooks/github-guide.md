@@ -28,7 +28,7 @@ Handboken förklarar Git och GitHub: vad det är, hur du gör och vad du kan tes
 
 Exemplen kommer från **code-and-craft**, en träningsapp för Git och GitHub, men förklaringarna gäller i alla projekt. I appen väljer du en av tre **världar**: Baren vid bältets ände, Värdshuset Halva Draken eller Kafé Paradox. Det gör att du kan välja den miljö du gillar mest samt gör det möjligt att öva flera gånger i samma projekt. Du övar genom att ändra skylten, menyn och dagens special i din egen kopia av appen, och ändringarna syns på sidan. Ett antal uppdrag leder dig från en egen kopia till din första merge conflict, och appen bockar av det den ser i Git medan du får bocka av det den inte ser i Git.
 
-Du kan se hur appen ser ut på [digital-kompetens.github.io/code-and-craft](https://digital-kompetens.github.io/code-and-craft/). Vill du öva på det du läser här, börja med [uppdrag 1, Eget ställe](../src/modules/github-guide/missions/01-own-place.md). Uppdragen kan göras i valfri ordning, men de bygger på varandra, så första gången är det enklast att ta dem i tur och ordning.
+Du kan se hur appen ser ut på [digital-kompetens.github.io/code-and-craft](https://digital-kompetens.github.io/code-and-craft/). Vill du öva på det du läser här, börja med [uppdrag 1, Eget ställe](../src/modules/github-guide/missions/01-own-place.md). Uppdragen bygger på varandra, så ta dem i tur och ordning första gången. Inget uppdrag är låst: du kan gå tillbaka, göra om ett uppdrag eller öva på det du vill. Bockarna i appen gäller för den värld du har valt, så du kan göra uppdragen en gång i varje värld.
 
 > **I uppdragen:** stycken som börjar så här gäller bara den som gör uppdragen i appen. Gör du inte uppdragen kan du hoppa över dem.
 
@@ -131,7 +131,7 @@ GitHub kräver 2FA av konton som bidrar med kod. Du får ett mejl när det gäll
 
 De första 28 dagarna efter att du har slagit på 2FA kontrollerar GitHub att det fungerar. Har du inte loggat in med 2FA under den tiden ber GitHub om det på dag 28.
 
-Git tar inte emot ditt lösenord till GitHub. Första gången du skickar något till GitHub från VS Code frågar VS Code om det får logga in med GitHub. Välj Allow, så öppnas webbläsaren och du loggar in där. Sedan kommer datorn ihåg det.
+Git tar inte emot ditt lösenord till GitHub. I stället loggar du in i webbläsaren, och sedan kommer datorn ihåg det. Det händer oftast två gånger: när VS Code hämtar listan över dina repon (se [Clone](#clone)), och första gången du skickar upp något (se [Skicka upp till GitHub](#skicka-upp-till-github)).
 
 ## Fork
 
@@ -148,15 +148,15 @@ Det finns fler sätt att ta del av någon annans kod. Tabellen använder några 
 | Sätt | Eget repo på GitHub | Kan hämta uppdateringar från originalet | Kan föreslå ändringar till originalet |
 | --- | --- | --- | --- |
 | Fork | Ja | Ja | Ja |
-| Clone av originalet | Nej. Du kan pusha bara om ägaren bjuder in dig som collaborator | Ja | Nej |
+| Clone av originalet | Nej, du arbetar i originalet | Ja | Ja, om du är collaborator (se nedan) |
 | Mall (Use this template) | Ja | Nej | Nej |
 | Zip (Code → Download ZIP) | Nej, bara filerna, utan Git | Nej | Nej |
 
-**Fork är det enda sättet som ger både ett eget repo och uppdateringar från originalet.** I ditt eget repo kan du pusha, få en egen sida med Pages och göra pull requests. Och kopplingen till originalet finns kvar, så du kan hämta uppdateringar när de kommer.
+**Fork är det enda sättet som ger både ett eget repo och uppdateringar från originalet.** I ditt eget repo kan du pusha, göra pull requests och publicera en egen webbsida med Pages, GitHubs tjänst för webbsidor (se [Actions och Pages](#actions-och-pages)). Och kopplingen till originalet finns kvar, så du kan hämta uppdateringar när de kommer.
 
-Med en clone av originalet kan du hämta uppdateringar, men du kan inte skicka upp något, eftersom repot inte är ditt. Med en mall får du ett eget repo, men ingen koppling till originalet. Där kommer inga uppdateringar.
+Med en clone av originalet arbetar du direkt i någon annans repo. Hämta uppdateringar kan du alltid. Pusha och föreslå ändringar kan du bara om ägaren har bjudit in dig som **collaborator**, en person som får ändra i repot. Så arbetar många team: alla gör clone av samma repo. Fork används när man inte är inbjuden, till exempel i öppen källkod.
 
-I många team gör alla clone av samma repo och arbetar i det tillsammans. Då har ägaren bjudit in dem som **collaborators**, personer som får ändra i repot, och de får pusha. Fork används när man inte är inbjuden, till exempel i öppen källkod.
+Med en mall får du ett eget repo, men ingen koppling till originalet, så där kommer inga uppdateringar.
 
 > **I uppdragen:** du gör en fork av code-and-craft. Testa det i [uppdrag 1, Eget ställe](../src/modules/github-guide/missions/01-own-place.md).
 
@@ -181,18 +181,31 @@ I en fork är Actions avstängt från början, så att ingen workflow startar in
 
 En körning tar ett par minuter. Under tiden visar fliken Actions en gul cirkel som snurrar. En grön bock betyder att sidan är publicerad, ett rött kryss att något gick fel. Klicka på körningen för att se vad.
 
+En fork har kvar originalets länk under About, till höger på repots förstasida. Byt den till din egen sida, annars är det lätt att klicka sig till originalets sida och undra varför din ändring inte syns: klicka på kugghjulet vid About, kryssa i Use your GitHub Pages website och spara.
+
 **Varför syns inte min ändring på sidan?** Sidan visar bara det som finns i `main` på GitHub. En ändring syns när den är i en commit, har kommit upp till GitHub och har kommit in i `main`, och när Actions är klar.
 
-> **I uppdragen:** din sida får adressen `https://ANVÄNDARNAMN.github.io/code-and-craft/`. Testa det i [uppdrag 1, Eget ställe](../src/modules/github-guide/missions/01-own-place.md).
+> **I uppdragen:** din fork ligger på `https://github.com/ANVÄNDARNAMN/code-and-craft`, och din sida får adressen `https://ANVÄNDARNAMN.github.io/code-and-craft/`. Det är repot på ditt eget konto du arbetar i, inte originalet hos Digital-Kompetens. Testa det i [uppdrag 1, Eget ställe](../src/modules/github-guide/missions/01-own-place.md).
 
 ## Clone
 
 En **clone** är en kopia av ett repo från GitHub på din dator, med hela historiken. Har du en fork gör du clone av **din egen fork**, inte av originalet. Då är kopian på din dator kopplad till din fork, och det du skickar upp hamnar där.
 
-1. På din forks sida: klicka på den gröna knappen Code och kopiera adressen under HTTPS.
-2. I VS Code: öppna Command Palette (Ctrl+Shift+P, på Mac Cmd+Shift+P), skriv Git: Clone och klistra in adressen.
-3. Välj var på datorn projektet ska ligga. Git skapar en mapp med repots namn där, till exempel `code-and-craft`.
-4. Välj Open när VS Code frågar.
+Forken och clonen är alltså två olika kopior. Forken är ditt repo på GitHub. Clonen är kopian på din dator, och den syns aldrig på GitHub. På ditt konto på GitHub finns bara forken, och det du gör i clonen kommer dit när du skickar upp det.
+
+Första gången kommer det några rutor där du loggar in. De kommer i den här ordningen:
+
+1. I VS Code: öppna Command Palette (Ctrl+Shift+P, på Mac Cmd+Shift+P), skriv Git: Clone och välj Clone from GitHub.
+2. VS Code säger "The extension 'GitHub' wants to sign in using GitHub". Välj Allow.
+3. Webbläsaren öppnas. Logga in på GitHub om du inte redan är inloggad, och klicka Authorize Visual Studio Code. Det kan också komma en ruta som heter Connect to GitHub. Välj då Sign in with your browser.
+4. Tillbaka i VS Code visas dina repon. Välj din fork, till exempel `ANVÄNDARNAMN/code-and-craft`.
+5. Välj var på datorn projektet ska ligga. Git skapar en mapp med repots namn där.
+6. Välj Open när VS Code frågar.
+7. VS Code frågar "Do you trust the authors of the files in this folder?". Välj Yes, I trust the authors. VS Code frågar så för varje ny mapp, eftersom ett projekt kan innehålla kod som körs. Här är det din egen fork av ett repo du vet vad det är.
+
+Kommer det en notis om att logga in för GitHub Actions kan du stänga den. Den kommer från ett tillägg i VS Code som du inte behöver.
+
+Har du redan kopierat adressen från den gröna knappen Code på forkens sida kan du klistra in den i steg 1 i stället för att välja Clone from GitHub. Då kommer inloggningen först när du skickar upp något.
 
 VS Code arbetar alltid i en mapp, och den mappen är projektet. Filerna syns till vänster, och terminalen i VS Code startar i samma mapp. Stänger du VS Code öppnar du projektet igen med File → Open Folder och mappen.
 
@@ -295,9 +308,11 @@ En ändring går igenom fyra steg innan den finns på GitHub:
 | Commit | I Git på din dator, som ett läge med en beskrivning | Skriv ett meddelande → Commit |
 | Push | På GitHub | Sync Changes |
 
-Source Control är ikonen med grenar i listen till vänster i VS Code. Filerna du har sparat men inte valt ligger under Changes. När du klickar på `+` flyttas de till Staged Changes. Bara det som ligger under Staged Changes följer med i commiten. Klicka på en fil för att se vad som har ändrats.
+Source Control är ikonen med grenar i listen i kanten av VS Code. Filerna du har sparat ligger under Changes. När du klickar på `+` vid en fil flyttas den till Staged Changes. Klicka på en fil för att se vad som har ändrats.
 
-Har du inte valt något frågar VS Code "There are no staged changes to commit. Would you like to stage all your changes and commit them directly?". Svarar du Yes följer alla ändrade filer med.
+Commit tar med det som ligger under Staged Changes. Har du valt en fil följer bara den med, och resten ligger kvar under Changes.
+
+Har du inte valt något beror det på inställningarna i VS Code. Antingen frågar VS Code "There are no staged changes to commit. Would you like to stage all your changes and commit them directly?", och svarar du Yes följer alla ändrade filer med. Eller så följer allt med direkt, utan att VS Code frågar. Det gör det om du någon gång har svarat Always. `+` behövs alltså inte när allt ska med. Vill du ta med allt fast du har valt en fil: klicka på de tre prickarna (More Actions) → Commit → Commit All.
 
 <details>
 <summary>Mer om stage</summary>
@@ -316,7 +331,9 @@ Du kan också välja enskilda rader: öppna filen från Changes, markera raderna
 
 ### Skicka upp till GitHub
 
-Klicka på Sync Changes i Source Control. Första gången loggar du in på GitHub, se [Konto och 2FA](#konto-och-2fa). Finns branchen du står på inte på GitHub än står det Publish Branch i stället.
+Klicka på Sync Changes i Source Control. Finns branchen du står på inte på GitHub än står det Publish Branch i stället.
+
+Första gången öppnas webbläsaren, och du loggar in på GitHub en gång till. På Windows heter sidan Authorize Git Credential Manager. Det är Git som ska få skicka upp, och Git har en egen inloggning, skild från den i VS Code. Klicka Authorize. Sedan kommer datorn ihåg det.
 
 <details>
 <summary>Samma sak i terminalen</summary>
@@ -327,6 +344,26 @@ git add src/my/github-guide/my-bar.js        # stage: välj filen
 git commit -m "Add cardamom bun to menu"     # gör en commit
 git push                                     # skicka upp
 ```
+
+</details>
+
+### Push stoppas med permission denied
+
+Ibland säger VS Code "Can't push refs to remote. Try running "Pull" first to integrate your changes.", fast Pull inte hjälper. Öppna loggen: View → Output och välj Git i listan till höger. Står det `permission denied` där har Git loggat in med ett annat konto på GitHub, till exempel ett konto från skolan eller jobbet, och det kontot får inte ändra i din fork. Inloggningen i VS Code spelar ingen roll här, eftersom det är Git som skickar upp.
+
+Tala om för Git vilket konto repot ska använda. Skriv i terminalen, med ditt användarnamn och ditt repos namn:
+
+```bash
+git remote set-url origin https://ANVÄNDARNAMN@github.com/ANVÄNDARNAMN/code-and-craft.git
+git push
+```
+
+Webbläsaren öppnas, och du loggar in med rätt konto. Är webbläsaren redan inloggad med fel konto: använd ett privat fönster, eller välj Sign in with a code. Ändringen gäller bara det här repot.
+
+<details>
+<summary>Mer om var inloggningen sparas</summary>
+
+På Windows sparar Git inloggningen i Windows Autentiseringshanteraren (Credential Manager), under Windows-autentiseringsuppgifter. Tar du bort posten `git:https://github.com` där frågar Git efter inloggning igen vid nästa push. Det gäller då alla repon på datorn.
 
 </details>
 
@@ -389,6 +426,8 @@ git restore src/my/github-guide/my-bar.js
 
 Tar bort den senaste commiten men behåller ändringarna, så att du kan rätta och göra en ny commit. I Source Control: klicka på de tre prickarna (More Actions) → Commit → Undo Last Commit. Ändringarna ligger kvar under Staged Changes.
 
+Rättar du något efter Undo hamnar den nya ändringen under Changes, medan den gamla ligger kvar under Staged Changes. Samma fil kan då stå på båda ställena. Commit tar bara med det som är staged, så klicka `+` vid filen under Changes innan du gör en commit, eller välj Commit All.
+
 Använd det bara på en commit som inte har skickats till GitHub. Har den redan skickats, använd Revert.
 
 <details>
@@ -418,7 +457,7 @@ Revert är det säkra sättet att ångra något som redan finns på GitHub. Andr
 
 VS Code har ingen knapp för revert. Det finns två sätt:
 
-- **På GitHub:** öppna en pull request som är mergad (se [Pull request och merge](#pull-request-och-merge)). Längst ner finns knappen Revert. Den skapar en ny pull request med reverten, och den mergar du som vanligt. Knappen finns bara för pull requests som har mergats på GitHub.
+- **På GitHub:** öppna en pull request som är mergad (se [Pull request och merge](#pull-request-och-merge)). Knappen Revert står på raden där det står att den mergades, till exempel "merged commit … into main". Den skapar en ny pull request med reverten, och den mergar du som vanligt. Knappen finns bara för pull requests som har mergats på GitHub. Du hittar en mergad pull request under fliken Pull requests, filtret Closed.
 - **I terminalen:** se rutan nedan. Där kan du ångra vilken commit som helst.
 
 <details>
@@ -665,9 +704,11 @@ Använd små bokstäver och bindestreck. I uppdragen ska världens namn stå som
 | Git säger att LF kommer att ersättas med CRLF | Ingenting, det är ofarligt | [LF och CRLF](#lf-och-crlf) |
 | VS Code säger att du måste ställa in `user.name` och `user.email` | Ställ in dem i terminalen | [Berätta för Git vem du är](#berätta-för-git-vem-du-är) |
 | Dina commits på GitHub visar inte din bild | Använd en adress som finns på ditt konto, eller noreply-adressen | [Berätta för Git vem du är](#berätta-för-git-vem-du-är) |
-| Git frågar efter lösenord, eller säger att lösenord inte stöds | Logga in via webbläsaren när VS Code frågar | [Konto och 2FA](#konto-och-2fa) |
-| VS Code frågar om staged changes när du gör en commit | Välj filerna med `+`, eller svara Yes | [Commit och push](#commit-och-push) |
+| Git frågar efter lösenord, eller säger att lösenord inte stöds | Logga in via webbläsaren när den öppnas | [Konto och 2FA](#konto-och-2fa) |
+| VS Code frågar om staged changes när du gör en commit | Välj filerna med `+`, eller svara Yes | [Från sparad fil till GitHub](#från-sparad-fil-till-github) |
+| En ändring kom inte med i commiten | Den låg under Changes. Klicka `+` vid filen och gör en commit till | [Från sparad fil till GitHub](#från-sparad-fil-till-github) |
 | Push stoppas för att GitHub har något du inte har | Gör Pull först, sedan Push, eller använd Sync Changes | [Fetch, Pull och Sync](#fetch-pull-och-sync) |
+| Push stoppas med "Can't push refs to remote", och Pull hjälper inte | Läs loggen under View → Output → Git. Står det `permission denied`, ange ditt konto i adressen | [Push stoppas med permission denied](#push-stoppas-med-permission-denied) |
 | `git push` säger att branchen saknar upstream | Skriv `git push -u origin <namn>` första gången | [Branch](#branch) |
 | En branch som finns på GitHub syns inte i VS Code | Gör Fetch | [Fetch, Pull och Sync](#fetch-pull-och-sync) |
 | Appen har inte bockat av en merge du har gjort på GitHub | Gör Fetch eller Pull | [Fetch, Pull och Sync](#fetch-pull-och-sync) |

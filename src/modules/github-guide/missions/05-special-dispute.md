@@ -10,20 +10,27 @@ Uppdrag 2 klart. VS Code med din fork öppen, på `main`, och sidan igång med `
 
 ## Checklista
 
-- Skapa branchen `feature/{world}-soup` från `main`. Byt specialen till en soppa och gör en commit
-- Byt till `main`. Skapa branchen `feature/{world}-pie`. Byt specialen till en paj och gör en commit
-- Byt till `main` och merga in `feature/{world}-soup`. Det går utan konflikt
-- Merga in `feature/{world}-pie`. Nu blir det en konflikt i `{myFile}`
-- Välj vilken special som ska gälla, spara, klicka `+` vid filen och gör en commit <!-- show: special -->
+- Skapa branchen `feature/{world}-soup`: klicka på `main` nere till vänster → Create new branch
+- Byt specialen i `{myFile}` till en soppa, spara och gör en commit
+- Byt tillbaka till `main`: klicka på branchnamnet nere till vänster och välj `main`. Specialen blir som förut
+- Skapa branchen `feature/{world}-pie` på samma sätt. Byt specialen till en paj, spara och gör en commit
+- Byt tillbaka till `main` igen
+- Merga in soppan: Source Control → de tre prickarna (More Actions) → Branch → Merge… → välj `feature/{world}-soup`. Det går utan konflikt, och specialen blir soppan
+- Merga in pajen på samma sätt, med `feature/{world}-pie`. Nu blir det en konflikt i `{myFile}`
+- Välj vilken special som ska gälla, spara, klicka `+` vid filen under Merge Changes och gör en commit <!-- show: special -->
 - Skicka upp `main` med Sync Changes och se specialen på din sida
 
 ## Visa hur i VS Code
 
-1. Kontrollera att du står på `main`. Skapa en branch med branchnamnet nere till vänster → Create new branch.
-2. Byt specialen, spara, `+`, Commit. Gör samma sak för den andra branchen, och utgå från `main` båda gångerna.
-3. Byt till `main`. Source Control → de tre prickarna (More Actions) → Branch → Merge… → välj branchen.
-4. Vid konflikten: välj Accept Current Change, Accept Incoming Change eller Accept Both Changes ovanför raderna. Spara.
-5. Klicka `+` vid filen under Merge Changes och sedan Commit.
+Båda brancherna ska utgå från `main`. Kontrollera därför att det står `main` nere till vänster innan du skapar en branch.
+
+Vid konflikten visar VS Code knappar ovanför raderna:
+
+- Accept Current Change: behåll det som finns i `main`, soppan.
+- Accept Incoming Change: ta det som kommer in, pajen.
+- Accept Both Changes: behåll båda raderna och rätta själv, så att bara en `specialOfTheDay` blir kvar.
+
+Spara filen. Klicka `+` vid filen under Merge Changes och sedan Commit. Meddelandet är redan ifyllt.
 
 ## Visa kommandot i terminalen
 

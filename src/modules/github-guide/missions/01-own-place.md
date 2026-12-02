@@ -2,7 +2,7 @@
 
 Du gör en egen kopia av code-and-craft på GitHub och slår på en egen sida som visar den. Allt görs i webbläsaren. När du är klar har du en adress till din sida som du kan öppna var som helst.
 
-Uppdragen kan göras i valfri ordning. De bygger på varandra, så första gången är det enklast att börja här och ta dem i tur och ordning.
+Uppdragen bygger på varandra, så ta dem i tur och ordning första gången. Inget är låst: du kan gå tillbaka, göra om ett uppdrag eller öva på det du vill. Bockarna gäller för den värld du har valt, så du kan göra uppdragen en gång i varje värld.
 
 ## Det här behövs
 
@@ -11,10 +11,12 @@ Ett konto på GitHub, inloggat i webbläsaren. Har du inget, se [Skapa ett konto
 ## Checklista
 
 - Gör en fork av [code-and-craft](https://github.com/Digital-Kompetens/code-and-craft) med knappen Fork. Låt rutan Copy the `main` branch only vara ikryssad
+- Kontrollera att du är i din fork: uppe till vänster står ditt användarnamn, inte Digital-Kompetens. Det är där du arbetar från och med nu
 - Slå på Actions: fliken Actions i din fork → I understand my workflows, go ahead and enable them
 - Välj källa för Pages: Settings → Pages → Source: GitHub Actions
 - Publicera sidan: fliken Actions → Deploy to GitHub Pages → Run workflow
 - Öppna din sida när körningen har fått en grön bock. Adressen står under Settings → Pages
+- Byt länken under About till din egen sida: kugghjulet vid About på forkens förstasida → kryssa i Use your GitHub Pages website → Save changes
 
 ## Om något blir fel
 
@@ -22,5 +24,6 @@ Ett konto på GitHub, inloggat i webbläsaren. Har du inget, se [Skapa ett konto
 - **Run workflow syns inte.** Välj Deploy to GitHub Pages i listan till vänster först.
 - **Körningen fick ett rött kryss.** Kontrollera att Source är GitHub Actions under Settings → Pages. Öppna sedan körningen och klicka Re-run all jobs. Se [Actions och Pages](../../../../handbooks/github-guide.md#actions-och-pages).
 - **Sidan visar 404.** Den första publiceringen kan ta en stund. Vänta en minut och ladda om.
+- **Länken under About går till `digital-kompetens.github.io`.** Det är originalets sida. Byt länken, se sista punkten i checklistan.
 
 [Läs mer om fork i handboken](../../../../handbooks/github-guide.md#fork)
