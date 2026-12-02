@@ -205,7 +205,7 @@ Första gången kommer det några rutor där du loggar in. De kommer i den här 
 
 Kommer det en notis om att logga in för GitHub Actions kan du stänga den. Den kommer från ett tillägg i VS Code som du inte behöver.
 
-Har du redan kopierat adressen från den gröna knappen Code på forkens sida kan du klistra in den i steg 1 i stället för att välja Clone from GitHub. Då kommer inloggningen först när du skickar upp något.
+Har du redan kopierat adressen från den gröna knappen Code på forkens sida kan du klistra in den i stället för att välja Clone from GitHub. Efter Git: Clone visas ett textfält överst och valen under det. Klistra in adressen i textfältet och tryck Enter. Då kommer inloggningen först när du skickar upp något.
 
 VS Code arbetar alltid i en mapp, och den mappen är projektet. Filerna syns till vänster, och terminalen i VS Code startar i samma mapp. Stänger du VS Code öppnar du projektet igen med File → Open Folder och mappen.
 

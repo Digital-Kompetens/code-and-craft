@@ -180,7 +180,6 @@ export default function MissionsPanel({
         {view === 'all' ? (
           <>
             <h2 className="mp-title" tabIndex={-1} ref={titleRef}>Alla uppdrag</h2>
-            <HandbookBox resolveLink={resolveLink} handbookUrl={handbookUrl} />
             <ol className="mp-all">
               {missions.map((m, i) => (
                 <li key={m.id}>
@@ -192,6 +191,9 @@ export default function MissionsPanel({
                 </li>
               ))}
             </ol>
+            {/* Under the list and above Tillbaka till uppdraget, so the
+                missions come first and the handbook is the next step. */}
+            <HandbookBox resolveLink={resolveLink} handbookUrl={handbookUrl} />
           </>
         ) : (
           <>
