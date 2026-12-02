@@ -314,19 +314,32 @@ button:focus-visible {
   align-self: end;
   width: 130%;
   max-width: 36rem;
-  margin: 0 0 -4rem -15%;
+  margin: 0 0 0 -15%;
 }
 
-/* .host-picture svg {
+/* The picture and the name tag together, exactly as wide as the picture.
+   The tag's place is a share of the picture, so it stays on the chest
+   whatever the screen size. --host-sink is how much of the picture stands
+   behind the counter, also as a share of the picture. */
+.host-figure {
+  position: relative;
+  /* As wide as the space allows, but never taller than --host-max-height.
+     --host-ratio is the picture's width / height (from its viewBox). */
+  width: min(100%, calc(var(--host-max-height, 55vh) * var(--host-ratio, 1)));
+  margin: 0 auto;
+  translate: 0 var(--host-sink, 10%);
+}
+
+.host-picture svg {
   display: block;
   width: 100%;
   height: auto;
-} */
-.host-picture svg {
-  max-height: 55vh;
-  width: auto;
-  margin: 0 auto;
 }
+
+.world-bar .bar-host { --host-ratio: calc(300 / 360); --host-sink: 10%; }
+.world-inn .bar-host { --host-ratio: calc(340 / 330); --host-sink: 2%; }
+.world-cafe .bar-host { --host-ratio: calc(380 / 390); --host-sink: 2%; }
+
 .host-picture {
   animation: host-arrive 0.4s ease-out both;
 }
@@ -350,8 +363,8 @@ button:focus-visible {
 }
 
 .world-bar .nametag { --tag-left: 30%; --tag-bottom: 28%; border-style: solid; border-color: #7A818F; }
-.world-inn .nametag { --tag-left: 12%; --tag-bottom: 22%; }
-.world-cafe .nametag { --tag-left: 16%; --tag-bottom: 20%; border-radius: 999px; }
+.world-inn .nametag { --tag-left: 57%; --tag-bottom: 13%; }
+.world-cafe .nametag { --tag-left: 54%; --tag-bottom: 9%; border-radius: 999px; }
 
 /* ---------- Menu board ---------- */
 .menu-board {
@@ -549,8 +562,9 @@ button:focus-visible {
   50% { transform: rotate(1.5deg); }
 }
 
-.host-picture svg { animation: bob 5s ease-in-out infinite; }
-.world-cafe .host-picture svg { animation: drift 7s ease-in-out infinite; }
+/* The whole figure moves, so the name tag follows the host */
+.host-figure { animation: bob 5s ease-in-out infinite; }
+.world-cafe .host-figure { animation: drift 7s ease-in-out infinite; }
 .app .fx-blink { transform-box: fill-box; transform-origin: center; animation: blink 5s infinite; }
 .app .fx-pulse { animation: pulse 2.4s ease-in-out infinite; }
 .app .fx-flicker { transform-box: fill-box; transform-origin: bottom; animation: flicker 1.2s ease-in-out infinite; }
@@ -640,8 +654,8 @@ button:focus-visible {
     display: none;
   }
 
-  .host-picture svg {
-    max-height: 48vh;
+  .bar-host {
+    --host-max-height: 48vh;
   }
 
   .footrail {
@@ -702,13 +716,12 @@ button:focus-visible {
     justify-self: center;
     width: 100%;
     max-width: 24rem;
-    margin: 0 0 -3rem;
+    margin: 0;
     padding: 0;
   }
 
-  .host-picture svg {
-    display: block;
-    max-height: 45vh;
+  .bar-host {
+    --host-max-height: 45vh;
   }
 
   /* The bubble's tail points down at the host */
@@ -789,11 +802,11 @@ button:focus-visible {
     /* A small piece of counter under the host */
     border-bottom: 0.8rem solid var(--counter-top);
     border-radius: 0 0 4px 4px;
+    --host-sink: 0%;
   }
 
-  .host-picture svg {
-    display: block;
-    max-height: 40vh;
+  .bar-host {
+    --host-max-height: 40vh;
   }
 
   /* The bubble's tail points up at the host */

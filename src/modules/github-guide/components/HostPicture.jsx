@@ -9,18 +9,22 @@ import { art } from '../art/index.js';
 export default function HostPicture({ world, mood }) {
   const pictures = art[world.id];
 
+  // The picture and the name tag sit in one figure as wide as the picture,
+  // so the tag's position is a share of the picture on every screen.
   return (
     <div className="bar-host">
-      {pictures && (
-        <div
-          key={`${world.id}-${mood}`}
-          className="host-picture"
-          dangerouslySetInnerHTML={{ __html: pictures.host[mood] }}
-        />
-      )}
-      <p className="nametag" title={world.host.role}>
-        {world.host.name}
-      </p>
+      <div className="host-figure">
+        {pictures && (
+          <div
+            key={`${world.id}-${mood}`}
+            className="host-picture"
+            dangerouslySetInnerHTML={{ __html: pictures.host[mood] }}
+          />
+        )}
+        <p className="nametag" title={world.host.role}>
+          {world.host.name}
+        </p>
+      </div>
     </div>
   );
 }
