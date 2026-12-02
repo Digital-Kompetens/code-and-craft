@@ -60,3 +60,7 @@ After the test fork, missions 1 and 5 get round checkmarks too.
 ## Addition 2026-12-02: the section I par
 
 `## I par` is a fixed, optional heading after Checklista. It says how to do the mission together with someone else. The panel shows it as a visible box under the checklist, like Det här behövs, so that it is not hidden under Om något blir fel. Mission 5 uses it.
+
+## Addition 2026-12-02: pictures in the handbook
+
+Screenshots live only in the handbook (the panel shows no pictures), in `handbooks/images/<module id>/`, with English file names such as `fork-copy-main-only.png`. They are cropped, marked with numbered frames (not colour alone) and saved as small PNGs. Each has alt text that says what it shows and what each number marks. `npm run check` stops on a picture without alt text, on a path that does not exist, and on a picture that no handbook uses, since every picture has to be retaken when GitHub or VS Code changes.
