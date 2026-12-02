@@ -63,3 +63,16 @@ test('anchors follow GitHub: lower case, hyphens, no punctuation, å ä ö stay'
   const anchors = anchorsIn('# A\n## Revert\n```\n## Not a heading\n```\n## Revert\n');
   assert.deepEqual([...anchors], ['a', 'revert', 'revert-1']);
 });
+
+test('a git marker can carry one word from the branch name', () => {
+  const mission = parseMission(
+    '# T\n\n## Checklista\n- Merga in soppan <!-- git: merge soup -->\n- Lös konflikten <!-- git:  merge   pie --> <!-- show: special -->\n\n[Läs mer](../../../../handbooks/github-guide.md#x)\n',
+  );
+  assert.deepEqual(
+    mission.checklist.map(({ git, show, text }) => ({ git, show, text })),
+    [
+      { git: 'merge soup', show: null, text: 'Merga in soppan' },
+      { git: 'merge pie', show: 'special', text: 'Lös konflikten' },
+    ],
+  );
+});

@@ -2,6 +2,10 @@
   "name": "code-and-craft",
   "private": true,
   "version": "0.1.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Digital-Kompetens/code-and-craft.git"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite",

@@ -23,7 +23,8 @@ export const SECTIONS = [
 const PLACEHOLDER_NOTE = /^Platshållare:/;
 
 // A checklist line can end with <!-- git: name --> and <!-- show: name -->.
-const MARKER = /<!--\s*(git|show):\s*([\w-]+)\s*-->/g;
+// A git marker may carry one word after the name: <!-- git: branch soup -->.
+const MARKER = /<!--\s*(git|show):\s*([\w-]+(?:[ \t]+[\w-]+)?)\s*-->/g;
 
 // A line that starts an optional step. It does not count toward "done".
 const OPTIONAL = /^Frivilligt\b/;
@@ -74,7 +75,7 @@ export function parseBlocks(lines) {
 // One checklist line: the text without the markers, and what the markers say.
 function parseChecklistItem(raw) {
   const item = { text: raw, git: null, show: null, optional: false };
-  for (const [, kind, name] of raw.matchAll(MARKER)) item[kind] = name;
+  for (const [, kind, name] of raw.matchAll(MARKER)) item[kind] = name.split(/\s+/).join(' ');
   item.text = raw.replace(MARKER, '').trim();
   item.optional = OPTIONAL.test(item.text);
   return item;

@@ -4,7 +4,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readGitData } from '../vite-plugins/read-git.js';
-import { GIT_CHECKS, isChecked } from '../src/modules/github-guide/git/checks.js';
+import { GIT_CHECKS, isChecked, parseCheck } from '../src/modules/github-guide/git/checks.js';
+import { ORIGINAL } from '../src/shared/original-repo.js';
 import { makeGitHub } from './helpers.js';
 
 const BAR_FILE = 'src/my/github-guide/my-bar.js';
@@ -16,7 +17,7 @@ async function done(computer, worldId = 'bar', mode = 'dev') {
 }
 
 test('the list of names is fixed', () => {
-  assert.deepEqual(GIT_CHECKS, ['branch', 'commit', 'push', 'merge', 'pull', 'revert']);
+  assert.deepEqual(GIT_CHECKS, ['fork', 'pages', 'branch', 'commit', 'push', 'merge', 'pull', 'revert']);
 });
 
 test('unknown names and missing data are never checked', () => {
@@ -144,6 +145,78 @@ test('a published page: main counts as pushed, but pull can never be seen', asyn
     assert.deepEqual(data.remoteBranches, data.branches.map(({ name, hash }) => ({ name, hash })));
     // No branch for the world: the published data has only main.
     assert.deepEqual(await done(computer, 'bar', 'build'), ['commit', 'push', 'merge']);
+  } finally {
+    github.remove();
+  }
+});
+
+// ---------------------------------------------------------------------
+// fork and pages (mission 1), and a word from the branch name (mission 5)
+// ---------------------------------------------------------------------
+
+test('fork: the repo is not the original', () => {
+  const data = (owner, source = 'dev') => ({ available: true, source, repo: owner ? { owner } : null, commits: [] });
+  assert.equal(isChecked('fork', data('anna'), 'bar'), true);
+  assert.equal(isChecked('fork', data(ORIGINAL.owner), 'bar'), false);
+  assert.equal(isChecked('fork', data(ORIGINAL.owner.toUpperCase()), 'bar'), false);
+  assert.equal(isChecked('fork', data(null), 'bar'), false);
+});
+
+test('pages: only on a page built from a fork', () => {
+  const data = (owner, source) => ({ available: true, source, repo: { owner }, commits: [] });
+  assert.equal(isChecked('pages', data('anna', 'build'), 'bar'), true);
+  assert.equal(isChecked('pages', data('anna', 'dev'), 'bar'), false);
+  assert.equal(isChecked('pages', data(ORIGINAL.owner, 'build'), 'bar'), false);
+});
+
+test('a word is only allowed on branch and merge', () => {
+  assert.deepEqual(parseCheck('merge  Soup'), { name: 'merge', word: 'soup', extra: false });
+  assert.equal(isChecked('commit soup', { available: true, commits: [] }, 'bar'), false);
+});
+
+test('mission 5: branches and merges by word, also a fast-forward', async () => {
+  const github = makeGitHub();
+  try {
+    const computer = github.clone();
+    const check = async (spec) => isChecked(spec, await readGitData(computer.dir, 'dev'), 'bar');
+
+    computer.git('switch', '--quiet', '-c', 'feature/bar-soup');
+    assert.equal(await check('branch soup'), true);
+    assert.equal(await check('branch pie'), false);
+    // A new branch with no commits of its own is not merged yet.
+    assert.equal(await check('merge soup'), false);
+
+    computer.write(BAR_FILE, 'export default { specialOfTheDay: "Soup" };\n');
+    computer.commit('Make soup today\'s special');
+    computer.git('switch', '--quiet', 'main');
+    computer.git('switch', '--quiet', '-c', 'feature/bar-pie');
+    computer.write(BAR_FILE, 'export default { specialOfTheDay: "Pie" };\n');
+    computer.commit('Make pie today\'s special');
+    computer.git('switch', '--quiet', 'main');
+    assert.equal(await check('merge soup'), false);
+
+    // main has not moved, so this is a fast-forward without a merge commit.
+    computer.git('merge', '--quiet', 'feature/bar-soup');
+    assert.equal(await check('merge soup'), true);
+    assert.equal(await check('merge pie'), false);
+
+    // The conflict, solved by taking the pie.
+    try {
+      computer.git('merge', '--quiet', 'feature/bar-pie');
+    } catch {
+      // git exits with an error when there is a conflict
+    }
+    computer.write(BAR_FILE, 'export default { specialOfTheDay: "Pie" };\n');
+    computer.git('add', BAR_FILE);
+    computer.git('commit', '--quiet', '--no-edit');
+    assert.equal(await check('merge pie'), true);
+
+    // Deleting the branches keeps the merge of pie (a merge commit names
+    // it); the fast-forward of soup left no trace once its branch is gone.
+    computer.git('branch', '--quiet', '-D', 'feature/bar-pie');
+    assert.equal(await check('merge pie'), true);
+    // The inn has nothing.
+    assert.equal(isChecked('merge pie', await readGitData(computer.dir, 'dev'), 'inn'), false);
   } finally {
     github.remove();
   }

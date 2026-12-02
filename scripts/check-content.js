@@ -9,6 +9,8 @@
 // - the missions in src/modules/github-guide/missions/ (the format in
 //   docs/adr/0002-mission-format.md)
 // - the links in the handbooks in handbooks/
+// - that the texts name the original's owner as package.json does
+//   (see docs/adr/0003-original-repo.md)
 //
 // The messages are in Swedish because they are meant for the person
 // editing the files. The code comments are in English.
@@ -20,7 +22,8 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
 import { parseMission, findLinks, anchorsIn } from '../src/shared/missions/parseMission.js';
-import { GIT_CHECKS } from '../src/modules/github-guide/git/checks.js';
+import { GIT_CHECKS, GIT_CHECKS_WITH_WORD, parseCheck } from '../src/modules/github-guide/git/checks.js';
+import { ORIGINAL } from '../src/shared/original-repo.js';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const worldsDir = path.join(root, 'src', 'modules', 'github-guide', 'worlds');
@@ -168,8 +171,12 @@ for (const file of missionFiles) {
   const mission = parseMission(source);
   mission.problems.forEach(add);
   for (const item of mission.checklist) {
-    if (item.git && !GIT_CHECKS.includes(item.git)) {
+    if (!item.git) continue;
+    const { name, word, extra } = parseCheck(item.git);
+    if (!GIT_CHECKS.includes(name)) {
       add(`<!-- git: ${item.git} --> finns inte. Appen kan se: ${GIT_CHECKS.join(', ')}.`);
+    } else if (extra || (word && !GIT_CHECKS_WITH_WORD.includes(name))) {
+      add(`<!-- git: ${item.git} -->: bara ${GIT_CHECKS_WITH_WORD.join(' och ')} kan ha ett ord efter namnet, och bara ett.`);
     }
   }
 
@@ -181,11 +188,50 @@ for (const file of missionFiles) {
   for (const link of findLinks(source)) await checkLink(full, link, add);
 }
 
+// Every "owner/repo" and "owner.github.io/repo" in the texts must name
+// the original's owner from package.json, or a stand-in for the reader's
+// own name. After the organisation is renamed, this lists every text
+// that still has the old name.
+const OWNER_STAND_INS = ['användarnamn', '{owner}'];
+const escapeRegExp = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const OWNER_MENTION = new RegExp(
+  `(?<![\\p{L}\\p{N}_.\\-])([\\p{L}\\p{N}][\\p{L}\\p{N}\\-]*)(?:\\.github\\.io)?\\/${escapeRegExp(ORIGINAL.name)}(?![\\p{L}\\p{N}_\\-])`,
+  'gu',
+);
+// The owner alone, without the repo after it, would not be found after a
+// rename, so it is always written together with the repo.
+const OWNER_ALONE = new RegExp(
+  `(?<![\\p{L}\\p{N}_.\\-/])${escapeRegExp(ORIGINAL.owner)}(?!(?:\\.github\\.io)?\\/${escapeRegExp(ORIGINAL.name)})(?![\\p{L}\\p{N}_\\-])`,
+  'giu',
+);
+function checkOwnerMentions(source, add) {
+  if (OWNER_ALONE.test(source)) {
+    add(`skriv ${ORIGINAL.owner} tillsammans med repot, som ${ORIGINAL.owner}/${ORIGINAL.name}, så att kontrollen hittar det efter ett namnbyte.`);
+  }
+  OWNER_ALONE.lastIndex = 0;
+  for (const [, owner] of source.matchAll(OWNER_MENTION)) {
+    const lower = owner.toLowerCase();
+    if (lower === ORIGINAL.owner.toLowerCase() || OWNER_STAND_INS.includes(lower)) continue;
+    add(`"${owner}/${ORIGINAL.name}" stämmer inte med originalet i package.json (${ORIGINAL.owner}/${ORIGINAL.name}).`);
+  }
+}
+
+for (const file of missionFiles) {
+  const full = path.join(missionsDir, file);
+  checkOwnerMentions(await readFile(full, 'utf8'), (message) => problems.push(`${relative(full)}: ${message}`));
+}
+for (const extra of ['README.md', 'CONTEXT.md']) {
+  const full = path.join(root, extra);
+  if (existsSync(full)) checkOwnerMentions(await readFile(full, 'utf8'), (message) => problems.push(`${extra}: ${message}`));
+}
+
 const handbookFiles = existsSync(handbooksDir) ? (await readdir(handbooksDir)).filter((f) => f.endsWith('.md')) : [];
 for (const file of handbookFiles) {
   const full = path.join(handbooksDir, file);
   const add = (message) => problems.push(`${relative(full)}: ${message}`);
-  const source = (await readFile(full, 'utf8')).replace(/```[\s\S]*?```/g, '').replace(/<!--[\s\S]*?-->/g, '');
+  const raw = await readFile(full, 'utf8');
+  checkOwnerMentions(raw, add);
+  const source = raw.replace(/```[\s\S]*?```/g, '').replace(/<!--[\s\S]*?-->/g, '');
   for (const link of findLinks(source)) await checkLink(full, link, add);
 }
 
