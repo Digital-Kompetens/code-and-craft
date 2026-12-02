@@ -80,7 +80,8 @@ function Legend({ onOk }) {
       <span><b>Fyrkantig grön bock:</b> du bockade av själv.</span>
       <span className="mp-legend-note">
         Dina egna bockar sparas i den här webbläsaren, för just den här adressen. På din publicerade sida
-        och på din dator har du alltså olika gröna bockar. De blå räknar appen ut varje gång.
+        och på din dator har du alltså olika gröna bockar. De blå räknar appen ut varje gång. Alla bockar
+        gäller för den värld du har valt, så du kan göra uppdragen en gång i varje värld.
       </span>
       <button type="button" className="mp-ok" onClick={onOk}>Jag förstår</button>
     </div>

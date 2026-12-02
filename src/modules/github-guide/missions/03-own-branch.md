@@ -14,7 +14,7 @@ Uppdrag 2 klart. VS Code med din fork öppen och sidan igång med `npm run dev`.
 - Lägg till en rätt i menyn i `src/my/github-guide/{myFile}` och spara <!-- show: menu -->
 - Gör en commit med ett meddelande som `Add a dish to the menu`
 - Ångra commiten med Undo Last Commit. Ändringen ligger kvar under Staged Changes
-- Ändra något i rätten, till exempel priset,, och gör en commit igen
+- Ändra priset och spara. Den nya ändringen hamnar under Changes, så klicka `+` vid filen innan du gör en commit igen. Annars kommer bara den första ändringen med
 - Ändra öppettiderna och spara. Slå sedan bort ändringen med Discard Changes. Öppettiderna blir som förut <!-- show: hours -->
 
 ## Visa hur i VS Code
@@ -23,7 +23,7 @@ Uppdrag 2 klart. VS Code med din fork öppen och sidan igång med `npm run dev`.
 2. I `{myFile}`: kopiera ett helt block `{ ... },` i `menu` och klistra in det under. Byt namn, beskrivning och pris.
 3. Source Control → `+` vid filen → meddelande → Commit.
 4. Source Control → de tre prickarna (More Actions) → Commit → Undo Last Commit.
-5. Ändra priset, spara, och gör en commit igen.
+5. Ändra priset och spara. Nu står filen både under Staged Changes (rätten) och under Changes (priset). Klicka `+` vid filen under Changes och gör en commit.
 6. Ändra öppettiderna och spara. Högerklicka på filen under Changes → Discard Changes.
 
 ## Visa kommandot i terminalen
@@ -33,6 +33,8 @@ git switch -c feature/{world}-menu
 git add src/my/github-guide/{myFile}
 git commit -m "Add a dish to the menu"
 git reset --soft HEAD~1          # Undo Last Commit
+# ändra priset och spara
+git add src/my/github-guide/{myFile}
 git commit -m "Add a dish to the menu"
 git restore src/my/github-guide/{myFile}   # Discard Changes
 ```
@@ -41,6 +43,7 @@ git restore src/my/github-guide/{myFile}   # Discard Changes
 
 - **Appen bockar inte av din branch.** Kontrollera att `{world}` står som ett eget ord i branchnamnet. Se [Namn på branches](../../../../handbooks/github-guide.md#namn-på-branches).
 - **Du gjorde en commit på `main` i stället.** Gör Undo Last Commit, byt till din branch och gör en commit där. Se [Undo Last Commit](../../../../handbooks/github-guide.md#undo-last-commit).
+- **Priset kom inte med i commiten.** Det låg under Changes. Klicka `+` vid filen och gör en commit till. Se [Undo Last Commit](../../../../handbooks/github-guide.md#undo-last-commit).
 - **Webbläsaren visar en röd ruta efter att du har lagt till en rätt.** Ofta saknas ett kommatecken efter `}`. Skriv `npm run check`.
 
 [Läs mer om branches och att ångra i handboken](../../../../handbooks/github-guide.md#branch)
