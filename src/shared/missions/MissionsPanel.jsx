@@ -199,6 +199,8 @@ export default function MissionsPanel({
               <Blocks blocks={entry.mission.intro} resolveLink={resolveLink} />
             </div>
 
+            <HandbookBox link={entry.mission.handbookLink} resolveLink={resolveLink} handbookUrl={handbookUrl} />
+            
             {entry.mission.sections.needs && (
               <div className="mp-info">
                 <span className="mp-i" aria-hidden="true">i</span>
@@ -209,7 +211,6 @@ export default function MissionsPanel({
               </div>
             )}
 
-            <HandbookBox link={entry.mission.handbookLink} resolveLink={resolveLink} handbookUrl={handbookUrl} />
 
             <div className="mp-listhead">
               <h3 id="mp-checklist">Checklista</h3>
