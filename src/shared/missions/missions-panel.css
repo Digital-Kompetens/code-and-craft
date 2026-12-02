@@ -399,7 +399,7 @@
   font-size: 15.5px;
   font-weight: 700;
   padding: 9px 12px;
-  border: 1.5px solid var(--mp-ink);
+  border: 2px solid var(--mp-ink);
   border-radius: 8px;
   background: transparent;
 }
@@ -408,13 +408,14 @@
    button among light ones looks pressed in, as if something hung. */
 .mp-nav button.primary {
   background: var(--mp-card);
-  border: 2.5px solid var(--mp-now);
-  color: var(--mp-now-text);
+  border: 3px solid var(--mp-now);
+  /* color: var(--mp-now-text); */
 }
 
 .mp-nav button:disabled {
   opacity: 0.45;
   cursor: default;
+  border: 2px solid;
 }
 
 .mp-all {

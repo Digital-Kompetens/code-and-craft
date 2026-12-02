@@ -262,11 +262,11 @@ export default function MissionsPanel({
             ) : (
               <>
                 <button type="button" disabled={currentIndex === 0} onClick={() => goTo(currentIndex - 1)}>
-                  <span aria-hidden="true">← </span>Föregående
+                  Föregående
                 </button>
                 <button type="button" onClick={() => setView('all')}>Alla uppdrag</button>
                 <button type="button" className="primary" disabled={currentIndex === missions.length - 1} onClick={() => goTo(currentIndex + 1)}>
-                  Nästa<span aria-hidden="true"> →</span>
+                  Nästa
                 </button>
               </>
             )}
