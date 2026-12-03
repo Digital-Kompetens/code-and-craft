@@ -10,7 +10,7 @@
 // No mission is ever locked.
 // =====================================================================
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { useStoredState } from '../useStoredState.js';
 import { Blocks, Inline } from './MissionText.jsx';
 import './missions-panel.css';
@@ -147,6 +147,7 @@ export default function MissionsPanel({
   const [showLegend, setShowLegend] = useState(false);
   const [view, setView] = useState('mission');
   const titleRef = useRef(null);
+  const lineId = useId();
 
   const currentIndex = Math.min(progress.current ?? 0, missions.length - 1);
   const entry = missions[currentIndex];
@@ -270,8 +271,13 @@ export default function MissionsPanel({
               {entry.mission.checklist.map((item, index) => {
                 const state = states[index];
                 const auto = Boolean(item.git && canAutoCheck);
-                const label =
-                  state === 'git' ? 'Klart, appen såg det i Git' : state === 'self' ? 'Klart, du bockade av' : auto ? 'Inte klart. Appen bockar av när den ser det i Git' : 'Inte klart';
+                // The checkbox is named by the line's own text, so a screen
+                // reader says what the step is. aria-checked gives done or
+                // not done; the description says who checked it.
+                const textId = `${lineId}-${index}-text`;
+                const noteId = `${lineId}-${index}-note`;
+                const note =
+                  state === 'git' ? 'Appen såg det i Git' : state === 'self' ? 'Du bockade av' : auto ? 'Appen bockar av när den ser det i Git' : '';
                 return (
                   <li key={index} className={state ? 'is-done' : ''}>
                     <button
@@ -279,16 +285,18 @@ export default function MissionsPanel({
                       role="checkbox"
                       aria-checked={Boolean(state)}
                       aria-disabled={state === 'git'}
-                      aria-label={label}
+                      aria-labelledby={textId}
+                      aria-describedby={note ? noteId : undefined}
                       className={`mp-box ${auto || state === 'git' ? 'mp-git' : 'mp-self'}${state ? ' is-done' : ''}`}
                       onClick={() => state !== 'git' && toggleSelf(index)}
                     >
                       {state === 'git' ? <GitIcon /> : state === 'self' ? '✓' : ''}
                     </button>
-                    <span className="mp-t">
+                    <span className="mp-t" id={textId}>
                       {item.optional && <span className="sr-only">Frivilligt. </span>}
                       <Inline text={item.text} resolveLink={resolveLink} />
                     </span>
+                    {note && <span className="sr-only" id={noteId}>{note}</span>}
                   </li>
                 );
               })}

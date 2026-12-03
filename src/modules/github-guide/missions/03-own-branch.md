@@ -30,12 +30,14 @@ Uppdrag 2 klart. VS Code med din fork öppen och sidan igång med `npm run dev`.
 
 ```bash
 git switch -c feature/{world}-menu
+# lägg till en rätt i menyn och spara
 git add src/my/github-guide/{myFile}
 git commit -m "Add a dish to the menu"
 git reset --soft HEAD~1          # Undo Last Commit
 # ändra priset och spara
 git add src/my/github-guide/{myFile}
 git commit -m "Add a dish to the menu"
+# ändra öppettiderna och spara
 git restore src/my/github-guide/{myFile}   # Discard Changes
 ```
 

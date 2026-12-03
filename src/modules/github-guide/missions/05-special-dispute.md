@@ -41,9 +41,11 @@ Spara filen. Klicka `+` vid filen under Merge Changes och sedan Commit. Meddelan
 
 ```bash
 git switch -c feature/{world}-soup
+# byt specialen till en soppa och spara
 git commit -am "Make soup today's special"
 git switch main
 git switch -c feature/{world}-pie
+# byt specialen till en paj och spara
 git commit -am "Make pie today's special"
 git switch main
 git merge feature/{world}-soup

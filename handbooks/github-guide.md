@@ -9,6 +9,7 @@
 - [Fork](#fork)
 - [Actions och Pages](#actions-och-pages)
 - [Clone](#clone)
+- [Var finns vad?](#var-finns-vad)
 - [Din fil i src/my](#din-fil-i-srcmy)
 - [Commit och push](#commit-och-push)
 - [Branch](#branch)
@@ -257,6 +258,23 @@ code .
 </details>
 
 > **I uppdragen:** du gör clone av din fork och startar sidan. Testa det i [uppdrag 2, Första skiftet](../src/modules/github-guide/missions/02-first-change.md).
+
+## Var finns vad?
+
+När du gör uppdragen finns samma app på flera ställen. De ser likadana ut, så det är lätt att tro att du tittar på din egen sida när du inte gör det.
+
+| Ställe | Adress | Vad det är | När du använder det |
+| --- | --- | --- | --- |
+| Originalet | `github.com/Digital-Kompetens/code-and-craft` | Repot som alla gör fork av | Bara när du gör din fork. Du ändrar aldrig något där |
+| Originalets sida | `digital-kompetens.github.io/code-and-craft` | Appen byggd från originalet. Appen bockar inte av något här | För att se hur appen ser ut, och i uppdrag 1 innan du har en egen sida |
+| Din fork | `github.com/ANVÄNDARNAMN/code-and-craft` | Din kopia på GitHub | För pull requests, merge, revert och Actions |
+| Din kod på datorn | Mappen du gjorde clone till | Din kopia på datorn, med Git | Här ändrar du filer och gör commits |
+| Din sida på datorn | `http://localhost:5173` | Appen, byggd från koden på datorn | När du arbetar, från uppdrag 2. Visar ändringen så fort du sparar |
+| Din publicerade sida | `ANVÄNDARNAMN.github.io/code-and-craft` | Appen, byggd från `main` i din fork | För att visa andra. Uppdateras först efter push och en körning i Actions |
+
+Du ändrar på datorn och skickar upp ändringen till din fork med push. Därifrån bygger Actions din publicerade sida från `main`. Originalet påverkas aldrig av det du gör.
+
+> **I uppdragen:** dina egna bockar i appen sparas för varje adress, så de är olika på din dator och på din publicerade sida. Appens statusrad visar var du är: står det Publicerad sida tittar du på en sida på GitHub. Du byter till din egen sida i [uppdrag 1, Eget ställe](../src/modules/github-guide/missions/01-own-place.md) och till sidan på datorn i [uppdrag 2, Första skiftet](../src/modules/github-guide/missions/02-first-change.md).
 
 ## Din fil i src/my
 
