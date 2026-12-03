@@ -10,13 +10,43 @@ En träningsapp för Git och GitHub. Du gör en egen kopia av ett påhittat stä
 
 Alla tre världarna har samma kod. Det enda som skiljer är texterna och utseendet.
 
-![Appen i världen Baren vid bältets ände. Till vänster scenen med skylten, öppettiderna, menyn och servicebotten SERV-7, som säger något i en pratbubbla. Till höger panelen Uppdrag med uppdrag 1, Eget ställe: en kort beskrivning, en länk till handboken, vad som behövs och början på checklistan.](docs/images/app-missions-panel.png)
-
 ## Börja här
 
-1. Öppna appen på [digital-kompetens.github.io/code-and-craft](https://digital-kompetens.github.io/code-and-craft/) och välj en värld högst upp. Panelen Uppdrag till höger visar uppdrag 1.
-2. Gör uppdrag 1, Eget ställe. Du gör en egen kopia av appen, en fork, och får en egen sida. Allt görs i webbläsaren, och du behöver bara ett konto på GitHub.
-3. Fortsätt med uppdragen på din egen sida. Där bockar appen av det den ser i Git. Från uppdrag 2 arbetar du också på din egen dator.
+Du arbetar alltid i en egen kopia av code-and-craft, aldrig i originalet. Originalet är repot du läser nu, `Digital-Kompetens/code-and-craft`, och det är förlagan som alla kopierar.
+
+**Var är jag?** Titta uppe till vänster på GitHub. Står originalets namn där är du i originalet. Står ditt eget användarnamn före code-and-craft är du i din kopia. Är du redan där, hoppa till steg 3.
+
+### 1. Det här behövs
+
+| När | Vad | Hjälp |
+| --- | --- | --- |
+| Uppdrag 1 | Ett konto på GitHub och en webbläsare | [Skapa ett konto på GitHub](handbooks/github-guide.md#skapa-ett-konto-på-github) |
+| Från uppdrag 2 | VS Code, Git och Node 24 eller senare, installerade på din dator | [Första gången?](handbooks/github-guide.md#första-gången) |
+
+Du behöver inte installera något för att göra uppdrag 1.
+
+### 2. Gör en egen kopia: uppdrag 1
+
+Följ [uppdrag 1, Eget ställe](src/modules/github-guide/missions/01-own-place.md). Du gör en fork, alltså en egen kopia av repot på GitHub, och slår på en egen sida där appen visas. Allt görs i webbläsaren.
+
+När du är klar har du två saker som är dina:
+
+- din kopia på GitHub, `github.com/ANVÄNDARNAMN/code-and-craft`
+- din sida, `ANVÄNDARNAMN.github.io/code-and-craft`
+
+`ANVÄNDARNAMN` är ditt namn på GitHub. Har du döpt om din kopia står det nya namnet i stället för `code-and-craft`.
+
+### 3. Fortsätt i din egen kopia
+
+Öppna din egen sida. Panelen Uppdrag till höger visar uppdragen. Gå vidare till uppdrag 2. Där hämtar du din kopia till datorn och arbetar i VS Code. Från och med nu bockar appen av det den ser i Git.
+
+Så här ser appen ut, med panelen Uppdrag öppen:
+
+![Appen i världen Baren vid bältets ände. Till vänster scenen med skylten, öppettiderna, menyn och servicebotten SERV-7, som säger något i en pratbubbla. Till höger panelen Uppdrag med uppdrag 1, Eget ställe: en kort beskrivning, en länk till handboken, vad som behövs och början på checklistan.](docs/images/app-missions-panel.png)
+
+Vill du se appen innan du har gjort en kopia finns originalets sida på [digital-kompetens.github.io/code-and-craft](https://digital-kompetens.github.io/code-and-craft/). Den är bara till för att titta: där kan appen inte bocka av något åt dig.
+
+### Handboken
 
 [Handboken: Git och GitHub](handbooks/github-guide.md) förklarar allt och går att läsa för sig, före, under eller efter uppdragen. Varje uppdrag länkar till rätt avsnitt.
 
