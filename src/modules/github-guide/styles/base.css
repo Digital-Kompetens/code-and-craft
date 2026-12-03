@@ -656,7 +656,10 @@ button:focus-visible {
   }
 }
 
-/* Low screens, for example a TV with large scaling */
+/* Low screens, for example a TV with large scaling. Nothing is hidden
+   here: the participant's changes (slogan, menu descriptions) must show
+   on every screen. Tighter spacing instead, and the text follows the
+   window's height (see html above). */
 @media (max-height: 650px) {
 @container scene (min-width: 640.01px) {
   .bar {
@@ -666,10 +669,6 @@ button:focus-visible {
   .name-sign {
     margin-top: 0.75rem;
     padding: 0.5rem 1.5rem 0.6rem;
-  }
-
-  .name-sign .tagline {
-    display: none;
   }
 
   .bar-right {
@@ -683,10 +682,6 @@ button:focus-visible {
 
   .menu-list {
     gap: 0.5rem;
-  }
-
-  .menu-item p {
-    display: none;
   }
 
   .bar-host {
