@@ -530,3 +530,20 @@
   flex: none;
   color: var(--mp-ink);
 }
+
+/* The note that this is the original: stands out by shape (a thick
+   frame and a heavier heading), not by colour alone, and not in red,
+   since nothing is wrong. */
+.mp-info.mp-notice {
+  border: 3px solid var(--mp-now-text);
+  border-left-width: 10px;
+  background: var(--mp-paper);
+  color: var(--mp-ink);
+}
+
+.mp-notice b {
+  display: block;
+  font-family: var(--mp-heading);
+  font-size: 1.2em;
+  line-height: 1.25;
+}

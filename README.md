@@ -1,6 +1,6 @@
 # Code & Craft
 
-En träningsapp för Git och GitHub, gjord för vuxna som lär sig koda. Man gör en egen kopia av ett påhittat ställe i en av tre världar och övar i sin egen takt. Inget kan gå sönder: allt går att ändra tillbaka.
+En app med guider för vuxna som lär sig koda. Den är byggd för att rymma fler guider, och den första handlar om Git och GitHub. Där gör man en egen kopia av ett påhittat ställe i en av tre världar och övar i sin egen takt. Allt görs i den egna kopian, så originalet påverkas inte, och det som finns i en commit går att få tillbaka.
 
 **Ska du göra uppdragen? Börja i [handboken](handbooks/github-guide.md).** Där står vad du behöver och alla steg.
 
@@ -16,12 +16,12 @@ Alla tre världarna har samma kod. Det enda som skiljer är texterna och utseend
 
 ## Vad man lär sig
 
-Fem uppdrag tar en från en egen kopia av projektet till sin första merge conflict: fork, clone, commit och push, branch, pull request och merge, att ångra, och att lösa en konflikt. Ändringarna syns direkt i scenen, och appen bockar av det den ser i Git.
+I guiden om Git och GitHub tar fem uppdrag en från en egen kopia av projektet till sin första merge conflict: fork, clone, commit och push, branch, pull request och merge, att ångra, och att lösa en konflikt. Ändringarna syns direkt i scenen, och appen bockar av det den ser i Git.
 
 ## Anpassat för fler
 
 - Inga uppdrag är låsta. Man kan gå tillbaka, göra om och öva på det man vill.
-- Allt går att ångra, och handboken visar hur.
+- Nästan allt går att ångra. Handboken visar hur, och vilka ändringar som inte går att få tillbaka.
 - Kontrast minst 7:1, fungerar med skärmläsare, och rörelse går att stänga av.
 - Handboken går att läsa för sig, med fällbara rutor för den som vill veta mer eller börja från grunden.
 

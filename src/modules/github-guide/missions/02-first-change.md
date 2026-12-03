@@ -37,6 +37,7 @@ npm run dev
 `npm run dev` håller terminalen upptagen. Öppna en ny terminal för resten:
 
 ```bash
+# skriv dagens special i {myFile} och spara
 git add src/my/github-guide/{myFile}
 git commit -m "Add today's special"
 git push
@@ -47,7 +48,7 @@ git push
 - **Webbläsaren visar en röd ruta.** Skriv `npm run check` i terminalen. Den säger vilken rad det gäller. Se [Din fil i src/my](../../../../handbooks/github-guide.md#din-fil-i-srcmy).
 - **VS Code ber dig ställa in `user.name` och `user.email`.** Se [Berätta för Git vem du är](../../../../handbooks/github-guide.md#berätta-för-git-vem-du-är).
 - **Git säger att LF kommer att ersättas med CRLF.** Det är ofarligt.
-- **Specialen syns inte på din sida.** Kontrollera att körningen i Actions är klar, och att du tittar på din egen sida och inte originalets. Se [Actions och Pages](../../../../handbooks/github-guide.md#actions-och-pages).
+- **Specialen syns inte på din sida.** Kontrollera att körningen i Actions är klar, och att du tittar på din egen sida och inte originalets. Se [Actions och Pages](../../../../handbooks/github-guide.md#actions-och-pages) och [Var finns vad?](../../../../handbooks/github-guide.md#var-finns-vad).
 - **Push stoppas med "Can't push refs to remote", och Pull hjälper inte.** Öppna View → Output → Git. Står det `permission denied` har Git loggat in med ett annat konto. Se [Push stoppas med permission denied](../../../../handbooks/github-guide.md#push-stoppas-med-permission-denied).
 
 [Läs mer om commit och push i handboken](../../../../handbooks/github-guide.md#commit-och-push)
