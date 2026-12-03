@@ -16,7 +16,7 @@ import { useGitData } from '../../../shared/git/useGitData.js';
 import { useStoredState } from '../../../shared/useStoredState.js';
 import MissionsPanel from '../../../shared/missions/MissionsPanel.jsx';
 import { isChecked } from '../git/checks.js';
-import { canAutoCheck } from '../git/auto-check.js';
+import { canAutoCheck, isOriginalSite } from '../git/auto-check.js';
 import { missionsFor, resolveLink, HANDBOOK_URL, LEGEND_ON } from '../missions/index.js';
 import SettingsMenu from './SettingsMenu.jsx';
 import WorldSwitcher from './WorldSwitcher.jsx';
@@ -27,6 +27,12 @@ import OpeningHours from './OpeningHours.jsx';
 import Menu from './Menu.jsx';
 
 // What the status line at the bottom of the panel says.
+// Shown on the original's own site, so nobody starts working there.
+const ORIGINAL_NOTICE = {
+  title: 'Det här är originalet',
+  text: 'Gör uppdrag 1 för att få en egen kopia. Fortsätt sedan med uppdragen på din egen sida.',
+};
+
 function gitStatus(gitState) {
   if (gitState.phase === 'loading') return { branch: null, changes: 0, text: 'Läser Git …' };
   const data = gitState.data;
@@ -157,6 +163,7 @@ export default function GuideView({ settings }) {
           status={gitStatus(gitState)}
           onClose={closePanel}
           focusOnOpen={openedByHand}
+          notice={isOriginalSite(gitState) ? ORIGINAL_NOTICE : null}
         />
       )}
     </div>

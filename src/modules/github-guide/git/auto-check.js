@@ -9,9 +9,13 @@
 
 import { isOriginalOwner } from '../../../shared/original-repo.js';
 
-export function canAutoCheck(gitState) {
+// The published site of the original, the one everyone forks from.
+export function isOriginalSite(gitState) {
   const data = gitState?.data;
-  if (gitState?.phase !== 'ready' || !data?.available) return false;
-  const isOriginalSite = data.source === 'build' && isOriginalOwner(data.repo?.owner);
-  return !isOriginalSite;
+  return gitState?.phase === 'ready' && data?.source === 'build' && isOriginalOwner(data.repo?.owner);
+}
+
+export function canAutoCheck(gitState) {
+  if (gitState?.phase !== 'ready' || !gitState.data?.available) return false;
+  return !isOriginalSite(gitState);
 }

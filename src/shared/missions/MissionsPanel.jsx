@@ -113,6 +113,22 @@ function countDone(entry, states) {
   return { done: required.filter(({ state }) => state).length, total: required.length };
 }
 
+// A note from the guide that holds for every mission, such as "this is
+// the original". Always visible, right under the title, so a screen
+// reader reaches it straight after the title gets focus.
+function Notice({ notice }) {
+  if (!notice) return null;
+  return (
+    <div className="mp-info mp-notice" role="note">
+      <span className="mp-i" aria-hidden="true">i</span>
+      <div>
+        <b>{notice.title}</b>
+        <p>{notice.text}</p>
+      </div>
+    </div>
+  );
+}
+
 export default function MissionsPanel({
   missions,
   storageKey,
@@ -124,6 +140,7 @@ export default function MissionsPanel({
   status,
   onClose,
   focusOnOpen,
+  notice,
 }) {
   const [progress, setProgress] = useStoredState(`missions:${storageKey}`, { current: 0, self: {} });
   const [legendSeen, setLegendSeen] = useStoredState('missions:legend-seen', false);
@@ -191,6 +208,7 @@ export default function MissionsPanel({
         {view === 'all' ? (
           <>
             <h2 className="mp-title" tabIndex={-1} ref={titleRef}>Alla uppdrag</h2>
+            <Notice notice={notice} />
             <ol className="mp-all">
               {missions.map((m, i) => (
                 <li key={m.id}>
@@ -209,6 +227,7 @@ export default function MissionsPanel({
         ) : (
           <>
             <h2 className="mp-title" tabIndex={-1} ref={titleRef}>{entry.mission.title}</h2>
+            <Notice notice={notice} />
             <div className="mp-want">
               <Blocks blocks={entry.mission.intro} resolveLink={resolveLink} />
             </div>
