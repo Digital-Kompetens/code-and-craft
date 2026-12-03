@@ -165,11 +165,20 @@ export default function MissionsPanel({
   // or changes mission. Not when the page loads with the panel already open.
   const focusKey = `${currentIndex}:${view}`;
   const lastFocusKey = useRef(focusOnOpen ? null : focusKey);
+  // A new world has its own progress, so the mission can change with it.
+  // That is not the participant moving in the panel, so focus stays where
+  // it is (on the world switcher).
+  const lastStorageKey = useRef(storageKey);
   useEffect(() => {
+    if (lastStorageKey.current !== storageKey) {
+      lastStorageKey.current = storageKey;
+      lastFocusKey.current = focusKey;
+      return;
+    }
     if (lastFocusKey.current === focusKey) return;
     lastFocusKey.current = focusKey;
     titleRef.current?.focus();
-  }, [focusKey]);
+  }, [focusKey, storageKey]);
 
   // Back from "Visa var" on a smaller screen: to the same line again.
   useEffect(() => {

@@ -124,6 +124,10 @@ p {
   color: inherit;
 }
 
+.switcher-button:hover {
+  border-color: var(--color-text);
+}
+
 .switcher-button {
   display: inline-flex;
   align-items: center;
@@ -147,37 +151,49 @@ p {
 }
 
 .switcher-option {
-  position: relative;
-  cursor: pointer;
-}
-
-/* The radio button itself is hidden; the label is what you see and click */
-.switcher-option input {
-  position: absolute;
-  opacity: 0;
-  inset: 0;
-  margin: 0;
-  cursor: pointer;
-}
-
-.switcher-option span {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  width: 100%;
+  font: inherit;
   font-size: 0.95em;
-  padding: 0.4em 0.9em;
-  border-radius: var(--radius);
-  color: var(--color-text);
+  text-align: left;
   white-space: nowrap;
+  padding: 0.45em 0.9em 0.45em 0.6em;
+  border: 2px solid transparent;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
 }
 
-.switcher-option input:checked + span {
+.switcher-check {
+  width: 1em;
+  text-align: center;
+  font-weight: 700;
+}
+
+/* Hover and keyboard focus look the same: a frame and a light fill, so
+   it is clear that the world can be chosen. */
+.switcher-option:hover,
+.switcher-option:focus-visible {
+  border-color: var(--button-border);
+  background: var(--button-bg);
+}
+
+.switcher-option:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+.switcher-option[aria-checked='true'] {
   background: var(--color-accent);
   color: var(--color-on-accent);
   font-weight: 700;
 }
 
-.switcher-option input:focus-visible + span {
-  outline: 3px solid var(--color-accent);
-  outline-offset: 2px;
+.switcher-option[aria-checked='true']:hover {
+  border-color: var(--color-on-accent);
 }
 
 .motion-toggle[aria-pressed='true'] {
@@ -767,6 +783,60 @@ button:focus-visible {
 
   .footrail {
     bottom: 1.25rem;
+  }
+}
+
+/* The same half-wide scene on a low screen, such as a TV or a laptop with
+   the missions panel open: the opening hours move to the left, above the
+   bubble, so the hours and the menu sit side by side instead of on top of
+   each other, and the host gets a little less height. */
+@media (max-height: 650px) {
+  @container scene (min-width: 640.01px) and (max-width: 1024px) {
+    .name-sign {
+      margin-top: 0.75rem;
+      padding: 0.5rem 1.5rem 0.6rem;
+    }
+
+    .name-sign .tagline {
+      display: none;
+    }
+
+    .bar-main {
+      grid-template-rows: auto auto 1fr;
+      grid-template-areas:
+        'hours  menu'
+        'bubble menu'
+        'host   special';
+      row-gap: 0.75rem;
+      padding-top: 0.75rem;
+    }
+
+    .bubble {
+      top: 0;
+      margin-bottom: 0;
+    }
+
+    .bubble::before,
+    .bubble::after {
+      display: none;
+    }
+
+    .special {
+      align-self: end;
+      margin-bottom: 0.75rem;
+    }
+
+    .bar {
+      grid-template-rows: auto 1fr 3rem;
+    }
+
+    .bar-host {
+      --host-max-height: 30vh;
+    }
+
+    .footrail {
+      bottom: 0.75rem;
+    }
   }
 }
 

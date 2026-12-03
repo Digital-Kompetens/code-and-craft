@@ -5,11 +5,16 @@
 // to take room on the screen all the time. The list shows all three
 // worlds, so nothing is hidden once it is open.
 //
-// The list is built from real radio buttons, so screen readers say
-// "Baren, radio button, 1 of 3", and the arrow keys move the choice.
-// Choosing a world closes the list. Esc or a click outside closes it
-// without changing anything. The chosen world is filled and bold, so it
-// does not rely on colour.
+// It follows the usual pattern for a menu button, so it works the same
+// as menus elsewhere:
+//   Enter, Space or Arrow down on the button opens the list.
+//   Arrow up and down move between the worlds, Home and End to the ends.
+//   Enter, Space or a click chooses a world and closes the list.
+//   Esc, Tab or a click outside closes it without changing anything.
+// Moving with the arrows does not change the world. Only choosing does,
+// so the scene does not jump while you look through the list.
+// The chosen world is filled, bold and has a check, so it does not rely
+// on colour.
 // =====================================================================
 
 import { useEffect, useRef, useState } from 'react';
@@ -28,14 +33,16 @@ export default function WorldSwitcher({ worlds, currentId, onChange }) {
   const list = useRef(null);
   const current = worlds.find((w) => w.id === currentId) ?? worlds[0];
 
-  const close = () => {
+  const items = () => [...(list.current?.querySelectorAll('[role="menuitemradio"]') ?? [])];
+
+  const close = (focusButton = true) => {
     setOpen(false);
-    button.current?.focus();
+    if (focusButton) button.current?.focus();
   };
 
   // When the list opens, the chosen world gets focus.
   useEffect(() => {
-    if (open) list.current?.querySelector('input:checked')?.focus();
+    if (open) items().find((el) => el.getAttribute('aria-checked') === 'true')?.focus();
   }, [open]);
 
   useEffect(() => {
@@ -47,7 +54,7 @@ export default function WorldSwitcher({ worlds, currentId, onChange }) {
       }
     };
     const onClick = (event) => {
-      if (!list.current?.contains(event.target) && !button.current?.contains(event.target)) setOpen(false);
+      if (!list.current?.contains(event.target) && !button.current?.contains(event.target)) close(false);
     };
     window.addEventListener('keydown', onKey, true);
     window.addEventListener('pointerdown', onClick);
@@ -58,7 +65,22 @@ export default function WorldSwitcher({ worlds, currentId, onChange }) {
   });
 
   const choose = (id) => {
-    onChange(id);
+    if (id !== currentId) onChange(id);
+    close();
+  };
+
+  const onListKey = (event) => {
+    const all = items();
+    const at = all.indexOf(document.activeElement);
+    const go = (index) => {
+      event.preventDefault();
+      all[(index + all.length) % all.length]?.focus();
+    };
+    if (event.key === 'ArrowDown') go(at + 1);
+    else if (event.key === 'ArrowUp') go(at - 1);
+    else if (event.key === 'Home') go(0);
+    else if (event.key === 'End') go(all.length - 1);
+    else if (event.key === 'Tab') close(false);
   };
 
   return (
@@ -67,39 +89,41 @@ export default function WorldSwitcher({ worlds, currentId, onChange }) {
         type="button"
         ref={button}
         className="topbar-button switcher-button"
+        aria-haspopup="menu"
         aria-expanded={open}
         aria-controls="world-list"
         onClick={() => setOpen(!open)}
+        onKeyDown={(event) => {
+          if (event.key === 'ArrowDown' && !open) {
+            event.preventDefault();
+            setOpen(true);
+          }
+        }}
       >
         <span className="switcher-label">Värld:</span> {current.label ?? current.name}
         <ArrowIcon />
       </button>
       {open && (
-        <div className="switcher-list" id="world-list" ref={list} role="radiogroup" aria-label="Välj värld">
-          {worlds.map((world) => (
-            <label key={world.id} className="switcher-option">
-              <input
-                type="radio"
-                name="world"
-                value={world.id}
-                checked={world.id === currentId}
-                onChange={() => choose(world.id)}
-                // A click or Enter on a world chooses it and closes the list.
-                // The arrow keys only move the choice, so the list stays open.
-                onClick={(event) => {
-                  if (event.detail > 0) close();
-                }}
-                onKeyDown={(event) => {
-                  if (event.key === 'Enter' || event.key === ' ') {
-                    event.preventDefault();
-                    choose(world.id);
-                    close();
-                  }
-                }}
-              />
-              <span>{world.label ?? world.name}</span>
-            </label>
-          ))}
+        <div className="switcher-list" id="world-list" ref={list} role="menu" aria-label="Välj värld" onKeyDown={onListKey}>
+          {worlds.map((world) => {
+            const chosen = world.id === currentId;
+            return (
+              <button
+                key={world.id}
+                type="button"
+                role="menuitemradio"
+                aria-checked={chosen}
+                tabIndex={-1}
+                className="switcher-option"
+                onClick={() => choose(world.id)}
+              >
+                <span className="switcher-check" aria-hidden="true">
+                  {chosen ? '✓' : ''}
+                </span>
+                {world.label ?? world.name}
+              </button>
+            );
+          })}
         </div>
       )}
     </div>
