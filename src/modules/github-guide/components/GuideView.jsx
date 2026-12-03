@@ -29,7 +29,7 @@ import Menu from './Menu.jsx';
 // What the status line at the bottom of the panel says.
 // Shown on the original's own site, so nobody starts working there.
 const ORIGINAL_NOTICE = {
-  title: 'Det här är originalet',
+  title: 'Det här är originalet, inte din kopia',
   text: 'Gör uppdrag 1 för att få en egen kopia. Fortsätt sedan med uppdragen på din egen sida.',
 };
 
