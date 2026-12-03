@@ -23,6 +23,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
 import { parseMission, findLinks, anchorsIn } from '../src/shared/missions/parseMission.js';
 import { GIT_CHECKS, GIT_CHECKS_WITH_WORD, parseCheck } from '../src/modules/github-guide/git/checks.js';
+import { XRAY_NAMES } from '../src/modules/github-guide/xray/targets.js';
 import { ORIGINAL } from '../src/shared/original-repo.js';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -171,6 +172,9 @@ for (const file of missionFiles) {
   const mission = parseMission(source);
   mission.problems.forEach(add);
   for (const item of mission.checklist) {
+    if (item.show && !XRAY_NAMES.includes(item.show)) {
+      add(`<!-- show: ${item.show} --> finns inte. Röntgensyn kan visa: ${XRAY_NAMES.join(', ')}.`);
+    }
     if (!item.git) continue;
     const { name, word, extra } = parseCheck(item.git);
     if (!GIT_CHECKS.includes(name)) {

@@ -17,6 +17,7 @@ import './missions-panel.css';
 // The body font of the panel, bundled with the app (no Google Fonts).
 import '@fontsource/atkinson-hyperlegible-next/400.css';
 import '@fontsource/atkinson-hyperlegible-next/700.css';
+import { XrayIcon } from '../xray/XRay.jsx';
 
 function GitIcon() {
   return (
@@ -141,6 +142,8 @@ export default function MissionsPanel({
   onClose,
   focusOnOpen,
   notice,
+  showWhere,
+  returnToWhere,
 }) {
   const [progress, setProgress] = useStoredState(`missions:${storageKey}`, { current: 0, self: {} });
   const [legendSeen, setLegendSeen] = useStoredState('missions:legend-seen', false);
@@ -162,11 +165,30 @@ export default function MissionsPanel({
   // or changes mission. Not when the page loads with the panel already open.
   const focusKey = `${currentIndex}:${view}`;
   const lastFocusKey = useRef(focusOnOpen ? null : focusKey);
+  // A new world has its own progress, so the mission can change with it.
+  // That is not the participant moving in the panel, so focus stays where
+  // it is (on the world switcher).
+  const lastStorageKey = useRef(storageKey);
   useEffect(() => {
+    if (lastStorageKey.current !== storageKey) {
+      lastStorageKey.current = storageKey;
+      lastFocusKey.current = focusKey;
+      return;
+    }
     if (lastFocusKey.current === focusKey) return;
     lastFocusKey.current = focusKey;
     titleRef.current?.focus();
-  }, [focusKey]);
+  }, [focusKey, storageKey]);
+
+  // Back from "Visa var" on a smaller screen: to the same line again.
+  useEffect(() => {
+    if (!returnToWhere) return;
+    const button = document.querySelector(`.mp-where[data-show="${returnToWhere}"]`);
+    button?.scrollIntoView({ block: 'center' });
+    button?.focus();
+    // Only when the panel opens.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const goTo = (index) => {
     setProgress({ ...progress, current: index });
@@ -296,6 +318,19 @@ export default function MissionsPanel({
                       {item.optional && <span className="sr-only">Frivilligt. </span>}
                       <Inline text={item.text} resolveLink={resolveLink} />
                     </span>
+                    {item.show && showWhere?.can(item.show) && (
+                      <button
+                        type="button"
+                        className="mp-where"
+                        data-show={item.show}
+                        aria-pressed={showWhere.active === item.show}
+                        aria-describedby={textId}
+                        onClick={() => showWhere.onShow(item.show)}
+                      >
+                        <XrayIcon width={20} />
+                        Visa var
+                      </button>
+                    )}
                     {note && <span className="sr-only" id={noteId}>{note}</span>}
                   </li>
                 );

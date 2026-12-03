@@ -23,7 +23,7 @@ The panel needs to find the title, the intro, the checklist and the folds in a m
 - **The last line is a link to the handbook**, for example `[Läs mer om fork i handboken](../../../../handbooks/github-guide.md#fork)`. The panel shows it as "read more".
 - **Markers at the end of a checklist line**, as HTML comments, so they are invisible on GitHub and in Word:
   - `<!-- git: name -->`: the app checks the line off when it sees it in Git (a round, blue checkmark). The names are `GIT_CHECKS` in `src/modules/github-guide/git/checks.js`: `fork`, `pages`, `branch`, `commit`, `push`, `merge`, `pull` and `revert`. `branch` and `merge` may carry one word from the branch name, `<!-- git: merge soup -->`, for a mission with more than one branch (see the addition below).
-  - `<!-- show: name -->`: the thing on the page that the line is about, for "Visa var" in X-ray. Hidden in version 1.0.
+  - `<!-- show: name -->`: the thing on the page that the line is about. The panel shows a "Visa var" button on the line, which turns on X-ray and marks that thing (ADR 0004). The names are `XRAY_NAMES` in `src/modules/github-guide/xray/targets.js`: `name`, `hours`, `menu` and `special`. `npm run check` stops on a name that is not in the list.
   - A line without a marker is checked off by the participant (a square, green checkmark).
   - A line that starts with `Frivilligt` is optional and does not count toward "done".
 - **Checks are per world, not per mission.** They look at the state of Git. `commit` and `push` are therefore already checked after mission 2, so later missions only mark what is new there.

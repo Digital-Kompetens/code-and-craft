@@ -25,6 +25,13 @@ import HostPicture from './HostPicture.jsx';
 import SpecialOfTheDay from './SpecialOfTheDay.jsx';
 import OpeningHours from './OpeningHours.jsx';
 import Menu from './Menu.jsx';
+import XRay, { XrayButton } from '../../../shared/xray/XRay.jsx';
+import { xrayTargetsFor } from '../xray/xrayTargets.js';
+import { MY_FOLDER } from '../xray/targets.js';
+
+// Below this width the missions panel lies on top of the scene
+// (same limit as in missions-panel-themes.css).
+const PANEL_COVERS_SCENE = '(max-width: 64rem)';
 
 // What the status line at the bottom of the panel says.
 // Shown on the original's own site, so nobody starts working there.
@@ -56,6 +63,7 @@ export default function GuideView({ settings }) {
   const owner = gitState.data?.repo?.owner;
   const repoName = gitState.data?.repo?.name;
   const missions = missionsFor(world.id, owner, repoName);
+  const xrayTargets = xrayTargetsFor(world.id);
 
   // The panel is open the first time, then the app remembers.
   const [panelOpen, setPanelOpen] = useStoredState('missions:open', true);
@@ -63,6 +71,32 @@ export default function GuideView({ settings }) {
   const missionsButton = useRef(null);
   const topbar = useRef(null);
   const appRef = useRef(null);
+  const stageRef = useRef(null);
+
+  // X-ray: off when the page loads. focus is the one thing "Visa var"
+  // marks, or null when everything is marked. closedPanel is true when
+  // "Visa var" closed the panel to show the scene on a smaller screen.
+  const [xray, setXray] = useState({ on: false, focus: null, closedPanel: false });
+  const xrayOff = () => setXray({ on: false, focus: null, closedPanel: false });
+  const toggleXray = () => (xray.on ? xrayOff() : setXray({ on: true, focus: null, closedPanel: false }));
+  const showWhere = (name) => {
+    if (xray.on && xray.focus === name) {
+      xrayOff();
+      return;
+    }
+    const covered = window.matchMedia(PANEL_COVERS_SCENE).matches;
+    if (covered) setPanelOpen(false);
+    setReturnToWhere(null);
+    setXray({ on: true, focus: name, closedPanel: covered });
+  };
+  // Back to the line in the panel where "Visa var" was clicked.
+  const [returnToWhere, setReturnToWhere] = useState(null);
+  const backToMission = () => {
+    setReturnToWhere(xray.focus);
+    xrayOff();
+    setOpenedByHand(false);
+    setPanelOpen(true);
+  };
 
   const closePanel = () => {
     setPanelOpen(false);
@@ -71,16 +105,20 @@ export default function GuideView({ settings }) {
   const togglePanel = () => {
     if (panelOpen) closePanel();
     else {
+      setReturnToWhere(null);
       setOpenedByHand(true);
       setPanelOpen(true);
     }
   };
 
-  // Esc closes the panel (the settings menu handles its own Esc first).
+  // Esc turns X-ray off first, then closes the panel
+  // (the settings menu handles its own Esc first).
   useEffect(() => {
-    if (!panelOpen) return undefined;
+    if (!panelOpen && !xray.on) return undefined;
     const onKey = (event) => {
-      if (event.key === 'Escape' && !event.defaultPrevented) closePanel();
+      if (event.key !== 'Escape' || event.defaultPrevented) return;
+      if (xray.on) xrayOff();
+      else closePanel();
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
@@ -120,11 +158,12 @@ export default function GuideView({ settings }) {
           >
             Uppdrag
           </button>
+          <XrayButton on={xray.on} onToggle={toggleXray} className="topbar-button" />
           <SettingsMenu settings={settings} />
         </div>
       </div>
 
-      <div className="stage">
+      <div className={`stage${xray.on ? ' xray-stage-on' : ''}`} ref={stageRef}>
       <div className="bar">
         {pictures && <div className="bar-scene" dangerouslySetInnerHTML={{ __html: pictures.scene }} />}
 
@@ -149,6 +188,16 @@ export default function GuideView({ settings }) {
           <span className="footrail" />
         </div>
       </div>
+      <XRay
+        on={xray.on}
+        focus={xray.focus}
+        targets={xrayTargets}
+        stageRef={stageRef}
+        folder={MY_FOLDER}
+        motion={motion}
+        onOff={xrayOff}
+        onBack={xray.closedPanel ? backToMission : null}
+      />
       </div>
 
       {panelOpen && (
@@ -164,6 +213,12 @@ export default function GuideView({ settings }) {
           onClose={closePanel}
           focusOnOpen={openedByHand}
           notice={isOriginalSite(gitState) ? ORIGINAL_NOTICE : null}
+          returnToWhere={returnToWhere}
+          showWhere={{
+            active: xray.on ? xray.focus : null,
+            can: (name) => xrayTargets.some((t) => t.name === name),
+            onShow: showWhere,
+          }}
         />
       )}
     </div>
