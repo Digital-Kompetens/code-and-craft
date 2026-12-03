@@ -1,0 +1,466 @@
+/* =====================================================================
+   Git-historik: a list with the graph on the left. Uses the colours of
+   the world you are in, from the theme files. Text has its own size, like
+   the top bar, so it stays readable on a low screen where the scene
+   shrinks. No motion here, so there is nothing to turn off.
+   ===================================================================== */
+
+.history {
+  --history-side: var(--board-price, var(--color-accent));
+  --history-row: 3.6em;
+  max-width: 68em;
+  margin: 0 auto;
+  padding: 1.25rem 1.5rem 3rem;
+  font-size: clamp(15px, 13px + 0.3vw, 17px);
+  line-height: 1.45;
+  display: grid;
+  gap: 0.75em;
+}
+
+.history-notice,
+.history-note,
+.history-empty {
+  margin: 0;
+  padding: 0.65em 1em;
+  border-radius: var(--radius);
+  border: 2px solid var(--button-border);
+  background: var(--button-bg);
+}
+
+.history-notice {
+  border-left: 0.5em solid var(--history-side);
+}
+
+.history-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5em 1.5em;
+  color: var(--color-muted);
+  font-size: 0.92em;
+}
+
+.history-legend ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em 1.25em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.history-legend li,
+.history-type,
+.history-tag,
+.history-box-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+}
+
+.history-icon {
+  flex: none;
+}
+
+/* ---------- The list ---------- */
+.history-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 2px solid var(--button-border);
+  border-radius: calc(var(--radius) * 2);
+  background: var(--button-bg);
+  overflow: hidden;
+}
+
+.history-row + .history-row {
+  border-top: 1px solid var(--button-border);
+}
+
+.history-head,
+.history-details {
+  display: flex;
+  align-items: stretch;
+}
+
+.history-graph {
+  position: relative;
+  flex: none;
+  align-self: stretch;
+}
+
+.history-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.history-lines path {
+  fill: none;
+  stroke-width: 3.5;
+}
+
+.history-line-main {
+  stroke: var(--color-text);
+}
+
+.history-line-side {
+  stroke: var(--history-side);
+}
+
+/* ---------- The dots in the graph ---------- */
+.history-dot {
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  background: var(--history-side);
+  box-shadow: 0 0 0 2px var(--button-bg);
+}
+
+.history-dot.on-main {
+  background: var(--color-text);
+}
+
+/* A merge: a ring with a dot in it, like the icon */
+.history-dot.dot-merge,
+.history-dot.dot-solved {
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  background: radial-gradient(circle, var(--color-text) 0 3px, var(--button-bg) 3.5px);
+  border: 3px solid var(--color-text);
+  box-shadow: none;
+}
+
+/* The original: a box, since it stands for many commits */
+.history-dot.dot-original {
+  width: 22px;
+  height: 16px;
+  margin: -8px 0 0 -11px;
+  border-radius: 5px;
+  background: var(--button-bg);
+  border: 2px solid var(--color-muted);
+  box-shadow: none;
+}
+
+/* Where you are now: a dashed ring around the dot */
+.history-dot.is-here::after {
+  content: '';
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  border: 2px dashed var(--color-text);
+}
+
+/* ---------- One row ---------- */
+.history-toggle {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 8.5em minmax(0, 1.2fr) minmax(0, 1fr) 1.25em;
+  align-items: center;
+  gap: 0.25em 1em;
+  min-height: var(--history-row);
+  padding: 0.55em 1em 0.55em 0.25em;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.history-head:has(.history-toggle:hover),
+.history-row.is-open .history-head {
+  background: color-mix(in srgb, var(--color-text) 7%, transparent);
+}
+
+.history-toggle:focus-visible {
+  outline: 3px solid var(--color-text);
+  outline-offset: -3px;
+}
+
+.history-type {
+  font-weight: 700;
+}
+
+.history-subject {
+  display: block;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.history-sub {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.15em 0.6em;
+  color: var(--color-muted);
+  font-size: 0.88em;
+}
+
+.history-tag {
+  gap: 0.25em;
+  padding: 0 0.5em;
+  border: 1.5px solid var(--button-border);
+  border-radius: 999px;
+  color: var(--color-text);
+}
+
+.history-tag.is-place {
+  border-style: dashed;
+}
+
+.history-summary {
+  overflow-wrap: anywhere;
+}
+
+/* Merges are lower and quieter than commits, but keep icon and word */
+.history-row.kind-merge .history-toggle,
+.history-row.kind-original .history-toggle {
+  min-height: 2.9em;
+  padding-block: 0.35em;
+}
+
+.history-row.kind-merge .history-type,
+.history-row.kind-merge .history-subject,
+.history-row.kind-original .history-type,
+.history-row.kind-original .history-subject {
+  font-weight: 400;
+}
+
+.history-row.kind-merge .history-toggle,
+.history-row.kind-original .history-toggle {
+  color: var(--color-muted);
+}
+
+.history-chevron {
+  justify-self: end;
+  width: 0.6em;
+  height: 0.6em;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg) translateY(-25%);
+}
+
+.history-row.is-open .history-chevron {
+  transform: rotate(-135deg) translate(-25%, 0);
+}
+
+/* ---------- Old and new text ---------- */
+.history-old {
+  color: var(--color-muted);
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+.history-new {
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.history-plus,
+.history-minus {
+  font-weight: 700;
+}
+
+.history-quiet {
+  color: var(--color-muted);
+}
+
+/* ---------- Opened details ---------- */
+.history-details {
+  border-top: 1px dashed var(--button-border);
+}
+
+.history-details-body {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 1em;
+  padding: 1em 1.25em 1.25em 0.25em;
+}
+
+.history-change-full {
+  display: grid;
+  gap: 0.5em;
+}
+
+.history-change-full h3 {
+  margin: 0;
+  font-size: 1em;
+}
+
+.history-boxes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6em;
+}
+
+.history-boxes.is-three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.history-box {
+  display: grid;
+  align-content: start;
+  gap: 0.25em;
+  padding: 0.6em 0.9em;
+  border: 2px solid var(--button-border);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+}
+
+.history-box.is-after {
+  border: 3px solid var(--color-text);
+}
+
+.history-box-label {
+  color: var(--color-muted);
+  font-size: 0.88em;
+}
+
+.history-box-value {
+  font-size: 1.12em;
+  overflow-wrap: anywhere;
+}
+
+.history-box.is-after .history-box-value {
+  font-weight: 700;
+}
+
+.history-item {
+  display: grid;
+}
+
+.history-item span + span {
+  font-size: 0.85em;
+  font-weight: 400;
+}
+
+.history-where,
+.history-meta {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.9em;
+}
+
+.history-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3em 1.25em;
+  padding-top: 0.6em;
+  border-top: 1px solid var(--button-border);
+}
+
+.history-meta a {
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+.history-code {
+  margin: 0;
+  padding: 0.6em 0.8em;
+  border-radius: var(--radius);
+  background: var(--color-bg);
+  border: 1px solid var(--button-border);
+  font-family: Consolas, 'Courier New', monospace;
+  font-size: 0.9em;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.history-more summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.history-more[open] summary {
+  margin-bottom: 0.5em;
+}
+
+.history-original-list {
+  margin: 0;
+  padding-left: 1.25em;
+  display: grid;
+  gap: 0.3em;
+  max-height: 22em;
+  overflow-y: auto;
+}
+
+.history-original-list small {
+  margin-left: 0.6em;
+}
+
+/* ---------- Narrow screens: the change goes under the message ---------- */
+@media (max-width: 52rem) {
+  .history {
+    padding: 1rem 0.75rem 2.5rem;
+  }
+
+  .history-toggle {
+    grid-template-columns: minmax(0, 1fr) 1.25em;
+  }
+
+  .history-type,
+  .history-message,
+  .history-summary {
+    grid-column: 1;
+  }
+
+  .history-type {
+    font-size: 0.9em;
+  }
+
+  .history-chevron {
+    grid-row: 1;
+    grid-column: 2;
+  }
+
+  .history-boxes,
+  .history-boxes.is-three {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------- The switch in the top bar: Scenen | Git-historik ---------- */
+.view-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+}
+
+.view-switch-group {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: calc(var(--radius) + 3px);
+  border: 2px solid var(--button-border);
+  background: var(--button-bg);
+}
+
+.view-switch-group .topbar-button {
+  border-color: transparent;
+  background: none;
+}
+
+.view-switch-group .topbar-button[aria-pressed='true'] {
+  background: var(--color-text);
+  border-color: var(--color-text);
+  color: var(--color-bg);
+}
+
+.beta-badge {
+  font-size: 0.8em;
+  font-weight: 700;
+  padding: 0.1em 0.5em;
+  border-radius: 4px;
+  background: var(--color-text);
+  color: var(--color-bg);
+  letter-spacing: 0.02em;
+}
