@@ -615,7 +615,7 @@ button:focus-visible {
 }
 
 /* ---------- Small screens: the signs are stacked ---------- */
-@container scene (max-width: 1024px) {
+@container scene (max-width: 640px) {
   .bar {
     grid-template-rows: auto auto 3rem;
   }
@@ -658,7 +658,7 @@ button:focus-visible {
 
 /* Low screens, for example a TV with large scaling */
 @media (max-height: 650px) {
-@container scene (min-width: 1024px) {
+@container scene (min-width: 640.01px) {
   .bar {
     grid-template-rows: auto 1fr 4.5rem;
   }
@@ -701,7 +701,9 @@ button:focus-visible {
 
 /* =====================================================================
    Half screen and mobile
-   Paste-in addition: overrides the "Small screens" rules above.
+   From a phone's width and up, the scene has the same layout everywhere:
+   the opening hours and the bubble on the left, the host in the middle,
+   the menu with today's special on the right. Only phones stack.
    ===================================================================== */
 
 /* Half screen, for example code on one side and the browser on the other */
@@ -711,132 +713,29 @@ button:focus-visible {
   }
 }
 
+/* Narrower than a full screen: the menu gets more room and starts under
+   the name sign, so they never meet. */
 @container scene (min-width: 640.01px) and (max-width: 1024px) {
-  .bar {
-    grid-template-rows: auto 1fr 5rem;
-  }
-
   .name-sign {
-    margin-top: 1.5rem;
-    max-width: 90cqi;
+    max-width: 44cqi;
+    padding-inline: 1.25rem;
   }
 
-  /* Let the signs inside the left and right groups be placed one by one */
-  .bar-left,
-  .bar-right {
-    display: contents;
-  }
-
+  /* Less room for the wall on the left, more for the menu */
   .bar-main {
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-    grid-template-rows: auto 1fr auto;
-    grid-template-areas:
-      'bubble hours'
-      'host   menu'
-      'host   special';
-    column-gap: 1.25rem;
-    row-gap: 1rem;
-    padding: 1rem 1.25rem 0;
-  }
-
-  .bubble { grid-area: bubble; align-self: start; margin-bottom: 1.5rem; top: 10rem;
-    z-index: 2;}
-  .hours { grid-area: hours; align-self: start; }
-  .menu-board { grid-area: menu; align-self: start; }
-  .special { grid-area: special; justify-self: center; margin-bottom: 1.25rem; }
-
-  .bar-host {
-    grid-area: host;
-    align-self: end;
-    justify-self: center;
-    width: 100%;
-    max-width: 24rem;
-    margin: 0;
-    padding: 0;
+    grid-template-columns: 6% 22% minmax(0, 1fr) 34%;
+    padding: 0 1.25rem;
+    column-gap: 1rem;
   }
 
   .bar-host {
-    --host-max-height: 45vh;
+    width: 120%;
+    margin-left: -10%;
   }
 
-  /* The bubble's tail points down at the host */
-  .bubble::before,
-  .bubble::after {
-    display: block;
-    top: auto;
-    right: auto;
-    left: 45%;
-  }
-
-  .bubble::before {
-    bottom: -1.6rem;
-    border-width: 1.6rem 0.8rem 0 0.8rem;
-    border-color: var(--bubble-text) transparent transparent transparent;
-  }
-
-  .bubble::after {
-    bottom: -1.1rem;
-    margin: 0 0 0 0.25rem;
-    border-width: 1.2rem 0.55rem 0 0.55rem;
-    border-color: var(--bubble-bg) transparent transparent transparent;
-  }
-
-  .footrail {
-    bottom: 1.25rem;
-  }
-}
-
-/* The same half-wide scene on a low screen, such as a TV or a laptop with
-   the missions panel open: the opening hours move to the left, above the
-   bubble, so the hours and the menu sit side by side instead of on top of
-   each other, and the host gets a little less height. */
-@media (max-height: 650px) {
-  @container scene (min-width: 640.01px) and (max-width: 1024px) {
-    .name-sign {
-      margin-top: 0.75rem;
-      padding: 0.5rem 1.5rem 0.6rem;
-    }
-
-    .name-sign .tagline {
-      display: none;
-    }
-
-    .bar-main {
-      grid-template-rows: auto auto 1fr;
-      grid-template-areas:
-        'hours  menu'
-        'bubble menu'
-        'host   special';
-      row-gap: 0.75rem;
-      padding-top: 0.75rem;
-    }
-
-    .bubble {
-      top: 0;
-      margin-bottom: 0;
-    }
-
-    .bubble::before,
-    .bubble::after {
-      display: none;
-    }
-
-    .special {
-      align-self: end;
-      margin-bottom: 0.75rem;
-    }
-
-    .bar {
-      grid-template-rows: auto 1fr 3rem;
-    }
-
-    .bar-host {
-      --host-max-height: 30vh;
-    }
-
-    .footrail {
-      bottom: 0.75rem;
-    }
+  /* The menu starts under the name sign instead of beside it */
+  .bar-right {
+    margin-top: 0;
   }
 }
 
