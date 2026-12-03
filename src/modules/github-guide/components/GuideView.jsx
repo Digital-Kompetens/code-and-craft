@@ -25,7 +25,7 @@ import HostPicture from './HostPicture.jsx';
 import SpecialOfTheDay from './SpecialOfTheDay.jsx';
 import OpeningHours from './OpeningHours.jsx';
 import Menu from './Menu.jsx';
-import XRay from '../../../shared/xray/XRay.jsx';
+import XRay, { XrayButton } from '../../../shared/xray/XRay.jsx';
 import { xrayTargetsFor } from '../xray/xrayTargets.js';
 import { MY_FOLDER } from '../xray/targets.js';
 
@@ -158,6 +158,7 @@ export default function GuideView({ settings }) {
           >
             Uppdrag
           </button>
+          <XrayButton on={xray.on} onToggle={toggleXray} className="topbar-button" />
           <SettingsMenu settings={settings} />
         </div>
       </div>
@@ -194,7 +195,6 @@ export default function GuideView({ settings }) {
         stageRef={stageRef}
         folder={MY_FOLDER}
         motion={motion}
-        onToggle={toggleXray}
         onOff={xrayOff}
         onBack={xray.closedPanel ? backToMission : null}
       />

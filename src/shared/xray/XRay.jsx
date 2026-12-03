@@ -8,6 +8,10 @@
 // focus   the name of one target to mark ("Visa var"), or null for all
 // targets [{ name, label, selector, file, line, field }]
 //
+// The button that turns X-ray on sits in the guide's top bar, with the
+// other tools (XrayButton below). While X-ray is on, a note at the top of
+// the scene says so, with Stäng av.
+//
 // The marks are measured from the real elements in the scene, so they
 // follow the layout on every screen size. Looks the same in every world:
 // it shows the tool, not the world.
@@ -82,7 +86,17 @@ function where(target) {
     : { file: `Står inte i ${target.file}.`, field: null };
 }
 
-export default function XRay({ on, focus, targets, stageRef, folder, motion, onToggle, onOff, onBack }) {
+// The button for the top bar. aria-pressed says if X-ray is on.
+export function XrayButton({ on, onToggle, className = '' }) {
+  return (
+    <button type="button" className={`${className} xray-button`.trim()} aria-pressed={on} onClick={onToggle}>
+      <XrayIcon width={22} />
+      Röntgensyn
+    </button>
+  );
+}
+
+export default function XRay({ on, focus, targets, stageRef, folder, motion, onOff, onBack }) {
   const [marks, setMarks] = useState([]);
   const [area, setArea] = useState({ w: 0, h: 0 });
   const [spots, setSpots] = useState({});
@@ -157,7 +171,7 @@ export default function XRay({ on, focus, targets, stageRef, folder, motion, onT
     const blocked = [];
     const stage = stageRef.current;
     const control = controlRef.current;
-    if (stage && control && getComputedStyle(control).position === 'absolute') {
+    if (stage && control) {
       const base = stage.getBoundingClientRect();
       const r = control.getBoundingClientRect();
       blocked.push({ x: r.left - base.left, y: r.top - base.top, w: r.width, h: r.height });
@@ -183,8 +197,9 @@ export default function XRay({ on, focus, targets, stageRef, folder, motion, onT
     const rects = [el.getBoundingClientRect(), labelRefs.current[focus]?.getBoundingClientRect()].filter(Boolean);
     const top = Math.min(...rects.map((r) => r.top)) - 24;
     const bottom = Math.max(...rects.map((r) => r.bottom)) + 24;
-    const topLimit = 90;
-    const bottomLimit = window.innerHeight - (controlRef.current?.offsetHeight ?? 0);
+    const topLimit = (stageRef.current?.closest('.app')?.querySelector('.topbar')?.getBoundingClientRect().bottom ?? 80) + 8;
+    const note = controlRef.current?.querySelector('.xray-note')?.getBoundingClientRect();
+    const bottomLimit = Math.min(window.innerHeight, note ? note.top - 8 : window.innerHeight);
     const move = bottom > bottomLimit ? bottom - bottomLimit : top < topLimit ? top - topLimit : 0;
     if (move) window.scrollBy({ top: move, behavior: motion ? 'smooth' : 'auto' });
   });
@@ -271,31 +286,29 @@ export default function XRay({ on, focus, targets, stageRef, folder, motion, onT
         </ul>
       )}
 
-      <div ref={controlRef} className={`xray-control${on ? ' is-on' : ''}`}>
-        <button type="button" className="xray-toggle" aria-pressed={on} onClick={onToggle}>
-          <XrayIcon />
-          Röntgensyn
-        </button>
-        {on && (
-          <div className="xray-note">
-            <span>
-              <b>Röntgensyn är på.</b> Det markerade ändrar du i <code>{folder}</code>.
-            </span>
-            <span className="xray-note-buttons">
-              {onBack && (
-                <button type="button" onClick={onBack}>
-                  Tillbaka till uppdraget
+      <div className="xray-note-place">
+        <div ref={controlRef} className="xray-control">
+          {on && (
+            <div className="xray-note">
+              <span>
+                <b>Röntgensyn är på.</b> Det markerade ändrar du i <code>{folder}</code>.
+              </span>
+              <span className="xray-note-buttons">
+                {onBack && (
+                  <button type="button" onClick={onBack}>
+                    Tillbaka till uppdraget
+                  </button>
+                )}
+                <button type="button" onClick={onOff}>
+                  Stäng av
                 </button>
-              )}
-              <button type="button" onClick={onOff}>
-                Stäng av
-              </button>
-            </span>
-          </div>
-        )}
-        <span className="sr-only" role="status">
-          {announcement}
-        </span>
+              </span>
+            </div>
+          )}
+          <span className="sr-only" role="status">
+            {announcement}
+          </span>
+        </div>
       </div>
     </>
   );

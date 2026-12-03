@@ -11,8 +11,19 @@
 }
 
 html {
-  /* Text and signs grow a little on big screens. (Min, wanted, max) */
-  font-size: clamp(60%, 0.55rem + 0.6vw, 90%);
+  /* Text and signs grow a little on big screens. (Min, wanted, max)
+     The wanted size follows both the width and the height of the window,
+     whichever is smaller, so that the whole scene fits on a wide but low
+     laptop screen at 100 % zoom. Zooming in the browser still works. */
+  font-size: clamp(60%, min(0.55rem + 0.6vw, 1.65vh), 90%);
+}
+
+/* When the missions panel takes room on a wide screen, the scene is
+   narrower and its signs wrap onto more lines, so it needs a little less. */
+@media (min-width: 64.01rem) {
+  html:has(.app.panel-open) {
+    font-size: clamp(60%, min(0.55rem + 0.6 * (100vw - 440px) / 100, 1.5vh), 90%);
+  }
 }
 
 body {
@@ -93,40 +104,46 @@ p {
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 0.75rem;
-  padding: 1rem 2rem;
+  gap: 0.75em;
+  padding: 1em 2em;
+  /* The top bar is the app's own tools. It keeps its size when the scene
+     scales with the window, so the buttons are always easy to hit. */
+  font-size: clamp(12px, 9px + 0.4vw, 14.4px);
 }
 
 .switcher {
-  display: flex;
-  gap: 0.5rem;
-  align-items: center;
+  position: relative;
 }
 
 .switcher-label {
+  font-weight: 400;
   color: var(--color-muted);
-  font-size: 0.95rem;
 }
 
-.motion-toggle {
-  font: inherit;
-  font-size: 0.95rem;
-  padding: 0.4rem 0.9rem;
+.switcher-button[aria-expanded='true'] .switcher-label {
+  color: inherit;
+}
+
+.switcher-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+}
+
+/* The list of worlds that opens under the button */
+.switcher-list {
+  position: absolute;
+  top: calc(100% + 0.5em);
+  left: 0;
+  z-index: 60;
+  min-width: 100%;
+  display: grid;
+  gap: 0.25em;
+  padding: 0.4em;
   border-radius: var(--radius);
   border: 2px solid var(--button-border);
-  background: var(--button-bg);
-  color: var(--color-text);
-  cursor: pointer;
-}
-
-/* The segmented control: one shared frame, the chosen world filled */
-.switcher-track {
-  display: flex;
-  padding: 3px;
-  gap: 3px;
-  border: 2px solid var(--button-border);
-  border-radius: calc(var(--radius) + 3px);
-  background: var(--button-bg);
+  background: var(--color-bg);
+  box-shadow: 0 1rem 2rem rgba(0, 0, 0, 0.45);
 }
 
 .switcher-option {
@@ -145,8 +162,8 @@ p {
 
 .switcher-option span {
   display: block;
-  font-size: 0.95rem;
-  padding: 0.3rem 0.85rem;
+  font-size: 0.95em;
+  padding: 0.4em 0.9em;
   border-radius: var(--radius);
   color: var(--color-text);
   white-space: nowrap;

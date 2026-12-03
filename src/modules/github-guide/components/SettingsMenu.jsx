@@ -1,6 +1,6 @@
 // =====================================================================
 // The Settings menu in the top bar: the host's lines and movement.
-// (The world switcher sits in the top bar itself, next to Missions.)
+// (The world switcher is a menu of its own, on the left of the top bar.)
 // The button opens and closes it, and so does Esc.
 // =====================================================================
 

@@ -12,14 +12,14 @@
 .topbar-brand {
   font-family: var(--font-heading, inherit);
   font-weight: 700;
-  font-size: 1.00rem;
+  font-size: 1.00em;
   line-height: 1.2;
 }
 
 .topbar-brand small {
   display: block;
   font-weight: 400;
-  font-size: 0.80rem;
+  font-size: 0.80em;
   color: var(--color-muted);
 }
 
@@ -28,15 +28,15 @@
   flex-wrap: wrap;
   justify-content: flex-end;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.5em;
   position: relative;
 }
 
 .topbar-button {
   font: inherit;
-  font-size: 0.90rem;
+  font-size: 0.90em;
   font-weight: 700;
-  padding: 0.4rem 0.9rem;
+  padding: 0.4em 0.9em;
   border-radius: var(--radius);
   border: 2px solid var(--button-border);
   background: var(--button-bg);
@@ -48,7 +48,7 @@
 .topbar-button:has(.topbar-icon) {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
+  gap: 0.45em;
 }
 
 .topbar-icon {
@@ -64,13 +64,13 @@
 
 .settings-menu {
   position: absolute;
-  top: calc(100% + 0.5rem);
+  top: calc(100% + 0.5em);
   right: 0;
   z-index: 60;
-  width: min(22rem, 90vw);
+  width: min(22em, 90vw);
   display: grid;
-  gap: 1rem;
-  padding: 1rem 1.1rem;
+  gap: 1em;
+  padding: 1em 1.1em;
   border-radius: var(--radius);
   border: 2px solid var(--button-border);
   background: var(--color-bg);
@@ -79,8 +79,8 @@
 }
 
 .settings-menu h2 {
-  font-size: 1rem;
-  margin-bottom: 0.4rem;
+  font-size: 1em;
+  margin-bottom: 0.4em;
 }
 
 /* Left: where you are (code-and-craft and the world). Right: what you do. */
@@ -88,44 +88,15 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem 1.5rem;
+  gap: 0.75em 1.5em;
 }
 
-/* On a phone: the world switcher on a line of its own at the top, as
-   wide as the screen, then code-and-craft, Missions and Settings. The
-   switcher goes first so the Tab order follows what you see. */
+/* On a phone the right side wraps onto its own line under
+   code-and-craft and the world. */
 @media (max-width: 40rem) {
   .topbar {
-    row-gap: 0.5rem;
-  }
-
-  .topbar-where,
-  .topbar-actions {
-    display: contents;
-  }
-
-  .topbar-brand {
-    flex: 1;
-    min-width: 0;
-    font-size: 0.95rem;
-  }
-
-  .topbar .switcher {
-    order: -1;
-    flex-basis: 100%;
-  }
-
-  .switcher-track {
-    flex: 1;
-  }
-
-  .switcher-option {
-    flex: 1;
-    text-align: center;
-  }
-
-  .switcher-option span {
-    padding-inline: 0.4rem;
+    padding: 0.75em 1em;
+    row-gap: 0.6em;
   }
 }
 
@@ -133,9 +104,9 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 1em;
 }
 
 .settings-row .topbar-button {
-  min-width: 4.5rem;
+  min-width: 4.5em;
 }
