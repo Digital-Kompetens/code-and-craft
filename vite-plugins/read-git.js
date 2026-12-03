@@ -9,6 +9,7 @@
 // =====================================================================
 
 import { execFile } from 'node:child_process';
+import { addMyChanges } from './read-changes.js';
 
 // Separators that never appear in commit messages or file names.
 const RECORD = '\x1e';
@@ -163,7 +164,9 @@ async function readCommits(cwd, revisions) {
     `--format=${RECORD}%H${FIELD}%P${FIELD}%aI${FIELD}%s${FIELD}%b${END_OF_HEADER}`,
   ]);
   // null when there are no commits yet, or the branch does not exist.
-  return out ? parseLog(out) : [];
+  const commits = out ? parseLog(out) : [];
+  // Before and after in src/my/, for the Git history.
+  return addMyChanges(cwd, (args) => gitOrNull(cwd, args), commits);
 }
 
 // Parses "git status --porcelain=v1 -z".
