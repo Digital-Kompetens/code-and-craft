@@ -43,4 +43,4 @@ npm run dev
 | `npm run build` | Kontrollerar och bygger den färdiga sidan |
 | `npm test` | Kör testerna |
 
-Licens: MIT. Se [LICENSE](LICENSE).
+Alla rättigheter förbehålls. Du får forka repot och öva i din egen fork. Se [LICENSE](LICENSE).
