@@ -280,6 +280,8 @@ Du ändrar på datorn och skickar upp ändringen till din fork med push. Därifr
 
 I code-and-craft ligger dina egna filer i `src/my/github-guide/`: `my-bar.js`, `my-inn.js` och `my-cafe.js`, en för varje värld. Där ändrar du skylten, specialen, menyn och öppettiderna. Uppdateringar från originalet rör aldrig den mappen, så det du skriver där får vara kvar.
 
+Knappen Röntgensyn nere till vänster i scenen visar vilken rad i filen som styr skylten, specialen, menyn och öppettiderna. Knappen Visa var i ett uppdrag visar bara den sak som raden i checklistan gäller.
+
 Blir det fel visar webbläsaren en röd ruta. Det är nästan alltid ett citattecken eller ett kommatecken som saknas. Skriv `npm run check` i terminalen, så får du veta vilken fil och vilken rad det gäller. Inget är förstört: rätta raden och spara.
 
 <details>

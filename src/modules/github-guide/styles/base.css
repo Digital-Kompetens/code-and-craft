@@ -54,6 +54,8 @@ p {
    the @media rules for the top bar. */
 .stage {
   container: scene / inline-size;
+  /* X-ray draws its marks on top of the scene, measured from here. */
+  position: relative;
 }
 
 /* ---------- The bar: one big stage ---------- */

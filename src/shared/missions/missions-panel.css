@@ -287,6 +287,43 @@
   border-bottom: 1px solid var(--mp-line);
 }
 
+/* "Visa var": turns on X-ray and marks the thing the line is about.
+   Under the line's text, so the text keeps its full width. Dark with
+   light text when it is on, the same in every world. */
+.mp-checklist li:has(.mp-where) {
+  display: grid;
+  grid-template-columns: 28px 1fr;
+  column-gap: 12px;
+}
+
+.mp-where {
+  grid-column: 2;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.4rem;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  border: 2px solid var(--mp-ink);
+  background: transparent;
+  color: var(--mp-ink);
+  cursor: pointer;
+}
+
+.mp-where[aria-pressed='true'] {
+  background: var(--mp-ink);
+  color: var(--mp-paper);
+}
+
+.mp-where:focus-visible {
+  outline: 3px solid var(--mp-ink);
+  outline-offset: 2px;
+}
+
 .mp-checklist li.is-done .mp-t {
   color: var(--mp-ink-soft);
   /* A line through says "done" at a glance. The text keeps its contrast,
