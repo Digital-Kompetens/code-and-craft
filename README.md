@@ -1,6 +1,10 @@
 # Code & Craft
 
-En träningsapp för Git och GitHub. Du gör en egen kopia av ett påhittat ställe i en av tre världar och övar i din egen takt. Du kan inte förstöra något: allt går att ändra tillbaka.
+En träningsapp för Git och GitHub, gjord för vuxna som lär sig koda. Man gör en egen kopia av ett påhittat ställe i en av tre världar och övar i sin egen takt. Inget kan gå sönder: allt går att ändra tillbaka.
+
+**Ska du göra uppdragen? Börja i [handboken](handbooks/github-guide.md).** Där står vad du behöver och alla steg.
+
+![Appen i världen Baren vid bältets ände. Till vänster scenen med skylten, öppettiderna, menyn och servicebotten SERV-7, som säger något i en pratbubbla. Till höger panelen Uppdrag med uppdrag 1, Eget ställe: en kort beskrivning, en länk till handboken, vad som behövs och början på checklistan.](docs/images/app-missions-panel.png)
 
 | Värld | Värd | Stämning |
 | --- | --- | --- |
@@ -10,16 +14,16 @@ En träningsapp för Git och GitHub. Du gör en egen kopia av ett påhittat stä
 
 Alla tre världarna har samma kod. Det enda som skiljer är texterna och utseendet.
 
-## Kom igång
+## Vad man lär sig
 
-- **[Handboken: Git och GitHub](handbooks/github-guide.md)** förklarar allt och går att läsa för sig.
-- **Uppdragen** är övningarna, i ordning:
-  - [Uppdrag 1: Eget ställe](src/modules/github-guide/missions/01-own-place.md): fork och en egen sida, allt på GitHub
-  - [Uppdrag 2: Första skiftet](src/modules/github-guide/missions/02-first-change.md): clone, din första ändring, commit och push
-  - [Uppdrag 3: Egen branch](src/modules/github-guide/missions/03-own-branch.md): branch och att ångra lokalt
-  - [Uppdrag 4: Hoppsan](src/modules/github-guide/missions/04-oops.md): pull request, merge, pull och revert
-  - [Uppdrag 5: Bråk om specialen](src/modules/github-guide/missions/05-special-dispute.md): merge conflict
-  - Uppdrag 6, Ny leverans, kommer i nästa version.
+Fem uppdrag tar en från en egen kopia av projektet till sin första merge conflict: fork, clone, commit och push, branch, pull request och merge, att ångra, och att lösa en konflikt. Ändringarna syns direkt i scenen, och appen bockar av det den ser i Git.
+
+## Anpassat för fler
+
+- Inga uppdrag är låsta. Man kan gå tillbaka, göra om och öva på det man vill.
+- Allt går att ångra, och handboken visar hur.
+- Kontrast minst 7:1, fungerar med skärmläsare, och rörelse går att stänga av.
+- Handboken går att läsa för sig, med fällbara rutor för den som vill veta mer eller börja från grunden.
 
 ## Köra sidan på din egen dator
 
