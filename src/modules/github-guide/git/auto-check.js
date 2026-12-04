@@ -19,3 +19,17 @@ export function canAutoCheck(gitState) {
   if (gitState?.phase !== 'ready' || !gitState.data?.available) return false;
   return !isOriginalSite(gitState);
 }
+
+// Which of the three places the participant is on (ADR 0007):
+//   'original'   the original's published site
+//   'published'  the participant's own published site
+//   'home'       the app on the participant's computer, in their fork
+//   null         still loading, no Git, or the original run on a computer
+//                (a developer, not a participant)
+export function placeOf(gitState) {
+  const data = gitState?.data;
+  if (gitState?.phase !== 'ready' || !data?.available) return null;
+  const original = isOriginalOwner(data.repo?.owner);
+  if (data.source === 'build') return original ? 'original' : 'published';
+  return data.repo?.owner && !original ? 'home' : null;
+}

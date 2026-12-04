@@ -92,28 +92,110 @@ function Legend({ onOk }) {
       <span className="mp-box mp-git is-done" aria-hidden="true"><GitIcon /></span>
       <span><b>Rund blå bock:</b> automatisk. Appen såg det i Git.</span>
       <span className="mp-box mp-self is-done" aria-hidden="true">✓</span>
-      <span><b>Fyrkantig grön bock:</b> du bockade av själv.</span>
+      <span><b>Fyrkantig grön bock:</b> bockas av för hand. Du kan alltid ta bort den.</span>
       <span className="mp-legend-note">
-        Dina egna bockar sparas i den här webbläsaren, för just den här adressen. På din publicerade sida
-        och på din dator har du alltså olika gröna bockar. De blå räknar appen ut varje gång. Alla bockar
-        gäller för den värld du har valt, så du kan göra uppdragen en gång i varje värld.
+        Dina egna bockar sparas i den här webbläsaren, för just den här adressen. Uppdrag 1 bockar du av
+        på originalets sida, och resten på din dator. Där bockar appen av uppdrag 1 åt dig, eftersom den
+        inte hade kunnat köra utan fork och clone. De blå räknar appen ut varje gång. Alla bockar gäller
+        för den värld du har valt, så du kan göra uppdrag 2–5 en gång i varje värld.
       </span>
       <button type="button" className="mp-ok" onClick={onOk}>Jag förstår</button>
     </div>
   );
 }
 
-// A note from the guide that holds for every mission, such as "this is
-// the original". Always visible, right under the title, so a screen
-// reader reaches it straight after the title gets focus.
+// The folds, in the order they come in the file.
+const HOW_TO = [
+  ['github', 'Visa hur på GitHub'],
+  ['vscode', 'Visa hur i VS Code'],
+  ['terminal', 'Visa kommandot i terminalen'],
+];
+const TROUBLE = [['trouble', 'Om något blir fel']];
+
+function Folds({ entry, keys, resolveLink }) {
+  const present = keys.filter(([key]) => entry.mission.sections[key]?.length);
+  if (present.length === 0) return null;
+  return (
+    <div className="mp-fold">
+      {present.map(([key, heading]) => (
+        <details key={`${entry.id}-${key}`}>
+          <summary>{heading}</summary>
+          <div className="mp-fold-body">
+            <Blocks blocks={entry.mission.sections[key]} resolveLink={resolveLink} />
+          </div>
+        </details>
+      ))}
+    </div>
+  );
+}
+
+// The three places a participant works in (ADR 0007), each with its own
+// icon. The colours are the app's own, the same in every world.
+function PlaceIcon({ place }) {
+  const common = { width: 20, height: 20, viewBox: '0 0 24 24', 'aria-hidden': true, focusable: false };
+  if (place === 'original') {
+    return (
+      <svg {...common}>
+        <path d="M6 21V3.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+        <path d="M6 4h11.5l-2.6 4 2.6 4H6" fill="currentColor" />
+      </svg>
+    );
+  }
+  if (place === 'published') {
+    return (
+      <svg {...common}>
+        <g fill="none" stroke="currentColor" strokeWidth="2">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M3 12h18M12 3c2.6 2.5 3.8 5.6 3.8 9s-1.2 6.5-3.8 9c-2.6-2.5-3.8-5.6-3.8-9S9.4 5.5 12 3Z" />
+        </g>
+      </svg>
+    );
+  }
+  return (
+    <svg {...common}>
+      <g fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
+        <rect x="4" y="5" width="16" height="10.5" rx="1.2" />
+        <path d="M2 19h20l-1.5-3.5h-17Z" />
+      </g>
+    </svg>
+  );
+}
+
+// A note from the guide about where the participant is: on the original,
+// on their published site or at home on their computer. Right under the
+// title, so a screen reader reaches it straight after the title.
+// notice: { place, title, text, places: [{ place, text }], after, links: [{ href, text, primary }] }
 function Notice({ notice }) {
   if (!notice) return null;
   return (
-    <div className="mp-info mp-notice" role="note">
-      <span className="mp-i" aria-hidden="true">i</span>
+    <div className={`mp-info mp-notice mp-place-${notice.place}`} role="note">
+      <span className="mp-place-icon"><PlaceIcon place={notice.place} /></span>
       <div>
         <b>{notice.title}</b>
         <p>{notice.text}</p>
+        {notice.places && (
+          <ul className="mp-places" aria-label="Var gör du vad?">
+            {notice.places.map((p) => (
+              <li key={p.place} className={p.place === notice.place ? 'is-here' : ''}>
+                <PlaceIcon place={p.place} />
+                <span>
+                  {p.text}
+                  {p.place === notice.place && <span className="mp-here">du är här</span>}
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
+        {notice.after && <p>{notice.after}</p>}
+        {notice.links && (
+          <div className="mp-place-links">
+            {notice.links.map((link) => (
+              <a key={link.href} href={link.href} className={link.primary ? 'is-primary' : ''}>
+                {link.text}
+              </a>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );
@@ -204,6 +286,33 @@ export default function MissionsPanel({
   const percent = total ? Math.round((done / total) * 100) : 0;
   const barLabel = `${doneCount} av ${missions.length} uppdrag klara. Uppdrag ${currentIndex + 1}: ${done} av ${total} punkter klara.`;
 
+  // The note is shown on every mission, or only on the missions it names
+  // (the computer's note: mission 1 only). Never in the list of all
+  // missions when it names missions.
+  const noticeHere = (id) => (notice && (!notice.missions || notice.missions.includes(id)) ? notice : null);
+
+  // On the participant's published site the panel shows only the note:
+  // the missions are done on the original's site and on the computer.
+  if (notice?.only) {
+    return (
+      <aside className="missions-panel" aria-label="Uppdrag">
+        <div className="mp-scroll">
+          <div className="mp-head">
+            <h2 className="mp-title mp-title-only" tabIndex={-1} ref={titleRef}>Uppdrag</h2>
+            <button type="button" className="mp-close" aria-label="Stäng uppdrag" onClick={onClose}>✕</button>
+          </div>
+          <Notice notice={notice} />
+        </div>
+        <div className="mp-status" role="status">
+          {status.branch && (
+            <span className="mp-branch"><BranchIcon />{status.branch}</span>
+          )}
+          <span className="mp-dirty">{status.text}</span>
+        </div>
+      </aside>
+    );
+  }
+
   return (
     <aside className="missions-panel" aria-label="Uppdrag">
       <div className="mp-scroll">
@@ -225,7 +334,7 @@ export default function MissionsPanel({
         {view === 'all' ? (
           <>
             <h2 className="mp-title" tabIndex={-1} ref={titleRef}>Alla uppdrag</h2>
-            <Notice notice={notice} />
+            <Notice notice={notice?.missions ? null : notice} />
             <ol className="mp-all">
               {missions.map((m, i) => (
                 <li key={m.id}>
@@ -244,7 +353,7 @@ export default function MissionsPanel({
         ) : (
           <>
             <h2 className="mp-title" tabIndex={-1} ref={titleRef}>{entry.mission.title}</h2>
-            <Notice notice={notice} />
+            <Notice notice={noticeHere(entry.id)} />
             <div className="mp-want">
               <Blocks blocks={entry.mission.intro} resolveLink={resolveLink} />
             </div>
@@ -293,7 +402,7 @@ export default function MissionsPanel({
                 const textId = `${lineId}-${index}-text`;
                 const noteId = `${lineId}-${index}-note`;
                 const note =
-                  state === 'git' ? 'Appen såg det i Git' : state === 'self' ? 'Du bockade av' : auto ? 'Appen bockar av när den ser det i Git' : '';
+                  state === 'git' ? 'Appen såg det i Git' : state === 'self' ? 'Bockad för hand' : auto ? 'Appen bockar av när den ser det i Git' : '';
                 return (
                   <li key={index} className={state ? 'is-done' : ''}>
                     <button
@@ -331,6 +440,10 @@ export default function MissionsPanel({
               })}
             </ul>
 
+            {/* Visa hur right under the list, so it is found when a step is
+                unclear (ADR 0007). Then I par, visible, and last Om något blir fel. */}
+            <Folds entry={entry} keys={HOW_TO} resolveLink={resolveLink} />
+
             {/* Doing the mission with someone else: visible, not folded,
                 so that nobody has to look for it under Om något blir fel. */}
             {entry.mission.sections.pair && (
@@ -343,22 +456,7 @@ export default function MissionsPanel({
               </div>
             )}
 
-            <div className="mp-fold">
-              {[
-                ['vscode', 'Visa hur i VS Code'],
-                ['terminal', 'Visa kommandot i terminalen'],
-                ['trouble', 'Om något blir fel'],
-              ]
-                .filter(([key]) => entry.mission.sections[key]?.length)
-                .map(([key, heading]) => (
-                  <details key={`${entry.id}-${key}`}>
-                    <summary>{heading}</summary>
-                    <div className="mp-fold-body">
-                      <Blocks blocks={entry.mission.sections[key]} resolveLink={resolveLink} />
-                    </div>
-                  </details>
-                ))}
-            </div>
+            <Folds entry={entry} keys={TROUBLE} resolveLink={resolveLink} />
 
           </>
         )}

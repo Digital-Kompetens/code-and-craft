@@ -16,12 +16,13 @@ import { useGitData } from '../../../shared/git/useGitData.js';
 import { useStoredState } from '../../../shared/useStoredState.js';
 import MissionsPanel from '../../../shared/missions/MissionsPanel.jsx';
 import { isChecked } from '../git/checks.js';
-import { canAutoCheck, isOriginalSite } from '../git/auto-check.js';
-import { missionsFor, resolveLink, HANDBOOK_URL, LEGEND_ON } from '../missions/index.js';
+import { canAutoCheck, placeOf } from '../git/auto-check.js';
+import { ORIGINAL } from '../../../shared/original-repo.js';
+import { missionsFor, resolveLink, HANDBOOK_URL, LEGEND_ON, PREFILLED_MISSION } from '../missions/index.js';
 import SettingsMenu from './SettingsMenu.jsx';
 import WorldSwitcher from './WorldSwitcher.jsx';
 import SpeechBubble from './SpeechBubble.jsx';
-import { allMissionsDone } from '../../../shared/missions/progress.js';
+import { allMissionsDone, prefilledLines } from '../../../shared/missions/progress.js';
 import { snapshotOf, workDone } from '../hosts/host-line.js';
 import { useHostLine } from '../hosts/useHostLine.js';
 import { Bunting } from '../hosts/Party.jsx';
@@ -41,11 +42,46 @@ import HistoryView from '../history/HistoryView.jsx';
 // (same limit as in missions-panel-themes.css).
 const PANEL_COVERS_SCENE = '(max-width: 64rem)';
 
-// What the status line at the bottom of the panel says.
-// Shown on the original's own site, so nobody starts working there.
-const ORIGINAL_NOTICE = {
-  title: 'Det här är originalet, inte din kopia',
-  text: 'Gör uppdrag 1 för att få en egen kopia. Fortsätt sedan med uppdragen på din egen sida.',
+// The three places a participant works in, and the note in the missions
+// panel at each of them. See docs/adr/0007-participant-journey.md.
+const PLACES = [
+  { place: 'original', text: 'Originalets sida: uppdrag 1' },
+  { place: 'published', text: 'Din publicerade sida: resultatet' },
+  { place: 'home', text: 'Din dator: uppdrag 2–5' },
+];
+
+const NOTICES = {
+  // On every mission, so nobody starts working in the original.
+  original: {
+    place: 'original',
+    title: 'Här börjar du: originalet',
+    text: 'Uppdrag 1 gör du här. Sedan fortsätter du på din dator.',
+    places: PLACES,
+  },
+  // Instead of the missions: they are not done here.
+  published: {
+    place: 'published',
+    only: true,
+    title: 'Det här är din publicerade sida',
+    text: 'Här syns resultatet av det du gör. Uppdragen gör du inte här.',
+    places: PLACES,
+    after: 'Är du mitt i uppdrag 1? Gå tillbaka till originalets sida och fortsätt där.',
+    links: [
+      { href: ORIGINAL.pagesUrl, text: 'Till originalets sida', primary: true },
+      { href: HANDBOOK_URL, text: 'Handboken' },
+    ],
+  },
+  // Only on mission 1, where the participant arrives at home.
+  home: {
+    place: 'home',
+    missions: [PREFILLED_MISSION],
+    title: 'Nu är du hemma: din dator',
+    text:
+      'Här gör du uppdrag 2–5, och här sparas dina bockar. Appen har bockat av det du redan har gjort i uppdrag 1, ' +
+      'eftersom den inte hade kunnat köra här utan fork och clone. Den sista raden, att välja värld, bockar du av själv. ' +
+      'Stämmer något inte kan du ta bort en bock.',
+    places: PLACES,
+  },
 };
 
 function gitStatus(gitState) {
@@ -75,6 +111,24 @@ export default function GuideView({ settings }) {
   // panel, since the hosts and the party need it when the panel is closed.
   const [progress, setProgress] = useStoredState(`missions:${world.id}`, { current: 0, self: {} });
   const autoCheck = canAutoCheck(gitState);
+  const place = placeOf(gitState);
+
+  // At home on the computer, mission 1 is ticked in advance the first time
+  // the app sees this world there: the app could not run without the fork
+  // and the clone. Only once (prefilled), so a line the participant unticks
+  // stays unticked. Lines marked <!-- where: home --> are left empty.
+  useEffect(() => {
+    if (place !== 'home' || progress.prefilled) return;
+    const first = missions.find((m) => m.id === PREFILLED_MISSION);
+    if (!first) return;
+    const self = progress.self ?? {};
+    setProgress({
+      ...progress,
+      current: missions.indexOf(first),
+      self: { ...self, [first.id]: prefilledLines(first.mission) },
+      prefilled: true,
+    });
+  }, [place, progress, missions, setProgress]);
   const checkLine = (name) => autoCheck && isChecked(name, gitState.data, world.id);
   const missionIndex = Math.min(progress.current ?? 0, missions.length - 1);
   const party = allMissionsDone(missions, progress, checkLine);
@@ -263,7 +317,7 @@ export default function GuideView({ settings }) {
           status={gitStatus(gitState)}
           onClose={closePanel}
           focusOnOpen={openedByHand}
-          notice={isOriginalSite(gitState) ? ORIGINAL_NOTICE : null}
+          notice={place ? NOTICES[place] : null}
           returnToWhere={returnToWhere}
           showWhere={{
             active: xray.on ? xray.focus : null,
