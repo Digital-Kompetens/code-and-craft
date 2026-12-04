@@ -23,7 +23,22 @@ import { commitsByHash, mergedIn } from '../../../shared/git/history.js';
 // (a pull brings a merge and commits), the host talks about the biggest.
 export const GIT_EVENTS = ['solved', 'revert', 'pull', 'merge', 'push', 'commit', 'branch', 'pages', 'fork'];
 
-const FACES = new Set(['missingHours', 'missingSpecial', 'allGood']);
+// The face for each event. Big steps make the host proud, something going
+// wrong on purpose makes the host curious, a missing thing has its own
+// face, and everything else is the happy face.
+const FACE_FOR = {
+  merge: 'proud',
+  pull: 'proud',
+  solved: 'proud',
+  party: 'proud',
+  revert: 'curious',
+  missingHours: 'missingHours',
+  missingSpecial: 'missingSpecial',
+};
+
+// The missions where something goes wrong on purpose (4, Hoppsan) or
+// clashes (5, the conflict): the opening line comes with a curious face.
+const CURIOUS_MISSIONS = new Set([3, 4]);
 
 // Which mood the world's content puts the host in, as before the events:
 // 'missingHours', 'missingSpecial' or 'allGood'.
@@ -71,14 +86,12 @@ export function lineFor(world, said) {
   const lines = world.lines ?? {};
   const fallback = contentMood(world);
   if (said.kind === 'mission') {
-    return { text: lines.missions?.[said.mission] ?? lines[fallback], mood: fallback };
+    // The mission's line is a welcome, so the host looks happy (or curious).
+    const mood = CURIOUS_MISSIONS.has(said.mission) ? 'curious' : 'allGood';
+    return { text: lines.missions?.[said.mission] ?? lines[fallback], mood };
   }
   const key = said.kind === 'party' ? 'party' : said.key;
-  return {
-    text: lines[key] ?? lines[fallback],
-    // A good event gives the content face; a missing thing its own face.
-    mood: FACES.has(key) ? key : 'allGood',
-  };
+  return { text: lines[key] ?? lines[fallback], mood: FACE_FOR[key] ?? 'allGood' };
 }
 
 // What the participant has done in a world, counted from Git, for the party.

@@ -18,6 +18,16 @@ const snap = (git = {}, rest = {}) => ({
   ...rest,
 });
 
+test('every host has a picture for every face', async () => {
+  const { readFileSync } = await import('node:fs');
+  for (const world of ['bar', 'inn', 'cafe']) {
+    for (const face of ['all-good', 'proud', 'curious', 'missing-hours', 'missing-special']) {
+      const svg = readFileSync(new URL(`../src/modules/github-guide/art/${world}-host-${face}.svg`, import.meta.url), 'utf8');
+      assert.match(svg, /^<svg[\s\S]*<\/svg>\s*$/, `${world} ${face}`);
+    }
+  }
+});
+
 test('every host has a line for every mission and every event', () => {
   const keys = ['fork', 'pages', 'commit', 'push', 'branch', 'merge', 'pull', 'revert', 'solved', 'special', 'menu', 'sign', 'missingHours', 'missingSpecial', 'allGood', 'party'];
   for (const world of [bar, inn, cafe]) {
@@ -46,10 +56,14 @@ test('changes in the participant\'s file are events too', () => {
 test('the face follows the line', () => {
   const world = { ...bar, specialOfTheDay: '' };
   assert.equal(contentMood(world), 'missingSpecial');
-  assert.deepEqual(lineFor(world, { kind: 'mission', mission: 1 }), { text: bar.lines.missions[1], mood: 'missingSpecial' });
+  // The mission's line is a welcome, even when the special is missing.
+  assert.deepEqual(lineFor(world, { kind: 'mission', mission: 1 }), { text: bar.lines.missions[1], mood: 'allGood' });
+  assert.equal(lineFor(world, { kind: 'mission', mission: 3 }).mood, 'curious');
   assert.deepEqual(lineFor(world, { kind: 'event', key: 'push' }), { text: bar.lines.push, mood: 'allGood' });
+  assert.equal(lineFor(world, { kind: 'event', key: 'merge' }).mood, 'proud');
+  assert.equal(lineFor(world, { kind: 'event', key: 'revert' }).mood, 'curious');
   assert.equal(lineFor(world, { kind: 'event', key: 'missingHours' }).mood, 'missingHours');
-  assert.equal(lineFor(world, { kind: 'party' }).text, bar.lines.party);
+  assert.deepEqual(lineFor(world, { kind: 'party' }), { text: bar.lines.party, mood: 'proud' });
 });
 
 test('the party needs every required line in every mission', () => {
