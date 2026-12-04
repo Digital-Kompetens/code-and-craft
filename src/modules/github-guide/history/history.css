@@ -455,12 +455,26 @@
   color: var(--color-bg);
 }
 
+.view-switch-group .topbar-button.has-beta {
+  position: relative;
+}
+
+/* A tag on the top right corner of the button, slightly tilted, like a
+   sticker. It sits outside the word, so it never covers it. */
 .beta-badge {
-  font-size: 0.8em;
+  position: absolute;
+  top: -0.9em;
+  right: -0.75em;
+  z-index: 1;
+  font-size: 0.7em;
   font-weight: 700;
-  padding: 0.1em 0.5em;
+  line-height: 1;
+  padding: 0.3em 0.5em;
   border-radius: 4px;
-  background: var(--color-text);
-  color: var(--color-bg);
-  letter-spacing: 0.02em;
+  background: #f2c98a;
+  color: #2a1d0c;
+  border: 1.5px solid #2a1d0c;
+  transform: rotate(8deg);
+  letter-spacing: 0.03em;
+  pointer-events: none;
 }
