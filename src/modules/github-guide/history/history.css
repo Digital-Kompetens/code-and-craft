@@ -387,7 +387,8 @@
 
 .history-original-list {
   margin: 0;
-  padding-left: 1.25em;
+  /* Room for three-digit numbers: the original has many commits. */
+  padding-left: 2.5em;
   display: grid;
   gap: 0.3em;
   max-height: 22em;

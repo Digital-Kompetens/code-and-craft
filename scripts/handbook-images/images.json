@@ -2,7 +2,7 @@
   "about": "One entry per picture in handbooks/images/<module>/. See annotate.py. Boxes are [left, top, right, bottom] in a preview that is `view` px wide. Marks are numbered in the order they are listed.",
   "images": [
     { "module": "github-guide", "out": "fork-copy-main-only.png", "source": "page_create_new_fork.JPG", "view": 1100, "crop": [280, 85, 820, 500], "marks": [[288, 370, 640, 405], [733, 463, 810, 492]] },
-    { "module": "github-guide", "out": "actions-run-workflow.png", "source": "actions_deploy, run_workflow.JPG", "view": 1100, "crop": [0, 0, 1100, 330], "marks": [[5, 140, 218, 160], [970, 84, 1058, 108], [958, 198, 1048, 224]] },
+    { "module": "github-guide", "out": "actions-run-workflow.png", "source": "7_github_workflows_run_workflow.JPG", "view": 1100, "crop": [0, 0, 1100, 330], "marks": [[8, 143, 218, 164], [975, 89, 1057, 112], [963, 204, 1046, 227]] },
     { "module": "github-guide", "out": "pr-base-repository.png", "source": "github_pr_request_details_1.JPG", "view": 1100, "crop": [0, 0, 1100, 240], "marks": [[58, 83, 325, 110]] },
     { "module": "github-guide", "out": "pr-merge-button.png", "source": "github_pr_request_merge_pr.JPG", "view": 1100, "crop": [100, 0, 1030, 490], "marks": [[162, 441, 298, 468]] },
     { "module": "github-guide", "out": "vscode-sign-in-allow.png", "source": "vscode_github_wants_to_sign_in.JPG", "view": 1100, "crop": [150, 180, 900, 352], "marks": [[560, 288, 606, 306]] },

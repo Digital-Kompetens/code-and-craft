@@ -182,7 +182,9 @@ I en fork är Actions avstängt från början, så att ingen workflow startar in
 2. Gå till Settings → Pages. Under Build and deployment väljer du Source: GitHub Actions.
 3. Gå tillbaka till fliken Actions, välj workflowen som publicerar sidan och klicka Run workflow. I code-and-craft heter den "Deploy to GitHub Pages".
 
-![Fliken Actions i en fork. Markering 1: Deploy to GitHub Pages i listan till vänster. Markering 2: knappen Run workflow. Markering 3: den gröna knappen Run workflow i rutan som öppnas.](images/github-guide/actions-run-workflow.png)
+![Fliken Actions i en fork. Markering 1: Deploy to GitHub Pages i listan till vänster, med Pull request checks under. Markering 2: knappen Run workflow. Markering 3: den gröna knappen Run workflow i rutan som öppnas.](images/github-guide/actions-run-workflow.png)
+
+I listan till vänster finns också Pull request checks. Den startar av sig själv när du öppnar en pull request, så den behöver du inte köra.
 
 En körning tar ett par minuter. Under tiden visar fliken Actions en gul cirkel som snurrar. En grön bock betyder att sidan är publicerad, ett rött kryss att något gick fel. Klicka på körningen för att se vad.
 
