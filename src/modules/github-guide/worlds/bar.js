@@ -55,10 +55,33 @@ export default {
     },
   ],
 
-  // What the host says. The code picks one depending on what is missing.
+  // What the host says. The code picks one (see ../hosts/host-line.js):
+  // the last thing that happened decides. Each mission has an opening
+  // line, each thing the app sees in Git or in the participant's file
+  // has a line, and party is when every mission in the world is done.
   lines: {
-    missingHours: 'Jag har noterat att öppettiderna saknas. Jag är inte arg. Bara besviken.',
+    missions: [
+      'Ny ägare registrerad. Jag följer med i köpet. Jag följer med i alla köp.',
+      'Första skiftet. Jag har förberett mig genom att stå här. Det är min specialitet.',
+      'En egen branch. Där kan du testa saker utan att gästerna ser. Jag önskar att jag hade en sådan för mina skämt.',
+      'I dag ska något gå fel med flit. Äntligen en plan jag förstår.',
+      'Två förslag till dagens special. Mina kretsar kan bara visa ett. Du får avgöra.',
+    ],
+    fork: 'Kopia skapad. Jag är också en kopia. SERV-1 till 6 finns någonstans. Vi hörs inte.',
+    pages: 'Sidan är publicerad. Automagiskt, som det heter. Det är en workflow, men jag säger automagiskt ändå.',
+    commit: 'Commit sparad i loggen. Jag har läst den två gånger. Den håller.',
+    push: 'Uppskickat till GitHub. Nu finns det på två ställen. Jag gillar backuper.',
+    branch: 'Ny branch. Huvudspåret märker ingenting. Jag skvallrar inte.',
+    merge: 'Sammanslaget. Två historier blev en. Ingen rad gick förlorad, jag har räknat.',
+    pull: 'Hämtat från GitHub. Datorn och molnet är överens. Sällsynt lugnt.',
+    revert: 'Ångrat med en ny commit. Det gamla finns kvar i historiken. Jag glömmer heller aldrig något.',
+    solved: 'Konflikten är löst. Du valde, Git tackar, och jag med.',
+    special: 'Ny special registrerad. Gästerna har slutat stirra. Nästan.',
+    menu: 'Menyn är uppdaterad. Jag har sparat priserna i mitt minne. Det är stort.',
+    sign: 'Ny skylt. Jag har kalibrerat om min hälsningsfras.',
+    missingHours: 'Öppettiderna saknas. Gästerna knackar på luftslussen och undrar. Jag svarar "kanske".',
     missingSpecial: 'Dagens special: ingenting. Igen. Gästerna stirrar på mig. Jag har inga ögonlock, så jag stirrar tillbaka.',
     allGood: 'Allt är på plats. Det är ovanligt. Jag misstänker ett fel i mina sensorer.',
+    party: 'Alla uppdrag klara. Jag har bytt till festläge. Det ser ut som vanligt läge, fast med hatt.',
   },
 };

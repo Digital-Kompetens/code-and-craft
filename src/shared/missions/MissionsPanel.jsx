@@ -6,12 +6,15 @@
 // Checkmarks: the app checks off what it sees in Git (round, blue),
 // the participant checks off the rest (square, green). Shape, colour
 // and icon all differ, so colour is never the only difference.
-// Progress is kept per world (storageKey), in the browser.
+// Progress is kept per world by the guide (progress and onProgress), in
+// the browser. finale is shown when every mission is done: on the last
+// mission and under the list of all missions.
 // No mission is ever locked.
 // =====================================================================
 
 import { useEffect, useId, useRef, useState } from 'react';
 import { useStoredState } from '../useStoredState.js';
+import { lineStates, countDone } from './progress.js';
 import { Blocks, Inline } from './MissionText.jsx';
 import './missions-panel.css';
 // The body font of the panel, bundled with the app (no Google Fonts).
@@ -100,20 +103,6 @@ function Legend({ onOk }) {
   );
 }
 
-// The state of every line: 'git' (the app saw it), 'self' or null.
-function lineStates(entry, selfChecked, isChecked) {
-  return entry.mission.checklist.map((item, index) => {
-    if (item.git && isChecked(item.git)) return 'git';
-    if (selfChecked.includes(index)) return 'self';
-    return null;
-  });
-}
-
-function countDone(entry, states) {
-  const required = entry.mission.checklist.map((item, i) => ({ item, state: states[i] })).filter(({ item }) => !item.optional);
-  return { done: required.filter(({ state }) => state).length, total: required.length };
-}
-
 // A note from the guide that holds for every mission, such as "this is
 // the original". Always visible, right under the title, so a screen
 // reader reaches it straight after the title gets focus.
@@ -133,6 +122,9 @@ function Notice({ notice }) {
 export default function MissionsPanel({
   missions,
   storageKey,
+  progress,
+  onProgress,
+  finale,
   isChecked,
   canAutoCheck,
   resolveLink,
@@ -145,7 +137,9 @@ export default function MissionsPanel({
   showWhere,
   returnToWhere,
 }) {
-  const [progress, setProgress] = useStoredState(`missions:${storageKey}`, { current: 0, self: {} });
+  // The progress is kept by the guide (it also decides the hosts and the
+  // party), so the panel gets it and tells the guide when it changes.
+  const setProgress = onProgress;
   const [legendSeen, setLegendSeen] = useStoredState('missions:legend-seen', false);
   const [showLegend, setShowLegend] = useState(false);
   const [view, setView] = useState('mission');
@@ -368,6 +362,8 @@ export default function MissionsPanel({
 
           </>
         )}
+
+        {finale && (view === 'all' || currentIndex === missions.length - 1) && finale}
 
         {/* Moving between missions, last and below a line, so it is always
             in the same place. Nästa fills with the world's colour when every

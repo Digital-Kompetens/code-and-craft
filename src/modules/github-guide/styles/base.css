@@ -379,10 +379,15 @@ button:focus-visible {
   animation: host-arrive 0.4s ease-out both;
 }
 
-.nametag {
+.nametag-place {
   position: absolute;
   left: var(--tag-left, 18%);
   bottom: var(--tag-bottom, 22%);
+  z-index: 3;
+}
+
+.nametag {
+  display: block;
   transform: rotate(-5deg);
   background: var(--tag-bg);
   color: var(--tag-text);
@@ -394,12 +399,19 @@ button:focus-visible {
   border: 2px dashed rgba(255, 255, 255, 0.45);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
   white-space: nowrap;
-  cursor: help;
+  cursor: pointer;
 }
 
-.world-bar .nametag { --tag-left: 30%; --tag-bottom: 28%; border-style: solid; border-color: #7A818F; }
-.world-inn .nametag { --tag-left: 57%; --tag-bottom: 13%; }
-.world-cafe .nametag { --tag-left: 36%; --tag-bottom: 9%; border-radius: 999px; }
+.nametag:focus-visible {
+  outline: 3px solid var(--color-text);
+  outline-offset: 3px;
+}
+
+.world-bar .nametag-place { --tag-left: 30%; --tag-bottom: 28%; }
+.world-bar .nametag { border-style: solid; border-color: #7A818F; }
+.world-inn .nametag-place { --tag-left: 57%; --tag-bottom: 13%; }
+.world-cafe .nametag-place { --tag-left: 36%; --tag-bottom: 9%; }
+.world-cafe .nametag { border-radius: 999px; }
 
 /* ---------- Menu board ---------- */
 .menu-board {

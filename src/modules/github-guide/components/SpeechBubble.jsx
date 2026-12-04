@@ -1,23 +1,20 @@
 // =====================================================================
-// The host comments on what is missing in the world.
+// The host's speech bubble. What the host says is chosen in
+// ../hosts/host-line.js. Brokk speaks in verse: " / " starts a new line.
 // =====================================================================
 
-// Returns which mood the host is in: 'missingHours', 'missingSpecial' or 'allGood'.
-// The same name is used for the host's line and for the host's picture.
-export function chooseMood(world) {
-  const hasHours = Array.isArray(world.openingHours) && world.openingHours.length > 0;
-  const hasSpecial = typeof world.specialOfTheDay === 'string' && world.specialOfTheDay.trim() !== '';
-
-  if (!hasHours) return 'missingHours';
-  if (!hasSpecial) return 'missingSpecial';
-  return 'allGood';
-}
-
-export default function SpeechBubble({ world, mood }) {
+export default function SpeechBubble({ world, text }) {
+  const verse = text.split(' / ');
   return (
     <p className="bubble" aria-live="polite">
       <span className="sr-only">{world.host.name} säger: </span>
-      {world.lines[mood]}
+      {verse.length > 1
+        ? verse.map((line, i) => (
+            <span key={i} className="verse-line">
+              {line}
+            </span>
+          ))
+        : text}
     </p>
   );
 }
