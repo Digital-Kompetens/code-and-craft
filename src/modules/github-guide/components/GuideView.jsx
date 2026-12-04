@@ -9,7 +9,7 @@
 // changes from src/my/github-guide/ on top.
 // =====================================================================
 
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { worlds } from '../worlds/index.js';
 import { art } from '../art/index.js';
 import { useGitData } from '../../../shared/git/useGitData.js';
@@ -20,7 +20,13 @@ import { canAutoCheck, isOriginalSite } from '../git/auto-check.js';
 import { missionsFor, resolveLink, HANDBOOK_URL, LEGEND_ON } from '../missions/index.js';
 import SettingsMenu from './SettingsMenu.jsx';
 import WorldSwitcher from './WorldSwitcher.jsx';
-import SpeechBubble, { chooseMood } from './SpeechBubble.jsx';
+import SpeechBubble from './SpeechBubble.jsx';
+import { allMissionsDone } from '../../../shared/missions/progress.js';
+import { snapshotOf, workDone } from '../hosts/host-line.js';
+import { useHostLine } from '../hosts/useHostLine.js';
+import { Bunting } from '../hosts/Party.jsx';
+import PartySummary from '../hosts/PartySummary.jsx';
+import '../hosts/party.css';
 import HostPicture from './HostPicture.jsx';
 import SpecialOfTheDay from './SpecialOfTheDay.jsx';
 import OpeningHours from './OpeningHours.jsx';
@@ -58,13 +64,25 @@ export default function GuideView({ settings }) {
   const { motion, lines } = settings;
   const [worldId, setWorldId] = useStoredState('world', worlds[0].id);
   const world = worlds.find((w) => w.id === worldId) ?? worlds[0];
-  const mood = chooseMood(world);
   const pictures = art[world.id];
 
   const gitState = useGitData();
   const owner = gitState.data?.repo?.owner;
   const repoName = gitState.data?.repo?.name;
   const missions = missionsFor(world.id, owner, repoName);
+
+  // How far the participant has come in this world. Kept here, not in the
+  // panel, since the hosts and the party need it when the panel is closed.
+  const [progress, setProgress] = useStoredState(`missions:${world.id}`, { current: 0, self: {} });
+  const autoCheck = canAutoCheck(gitState);
+  const checkLine = (name) => autoCheck && isChecked(name, gitState.data, world.id);
+  const missionIndex = Math.min(progress.current ?? 0, missions.length - 1);
+  const party = allMissionsDone(missions, progress, checkLine);
+
+  // What the host says and the face the host makes: the last thing that happened.
+  const snapshot = useMemo(() => snapshotOf(world, gitState.data, autoCheck), [world, gitState.data, autoCheck]);
+  const host = useHostLine({ world, missionIndex, snapshot, ready: gitState.phase !== 'loading', allDone: party });
+  const mood = host.mood;
 
   // The scene or the Git history. The app remembers which.
   const [storedView, setView] = useStoredState('view', 'scene');
@@ -190,6 +208,7 @@ export default function GuideView({ settings }) {
       <div className={`stage${xray.on ? ' xray-stage-on' : ''}`} ref={stageRef}>
       <div className="bar">
         {pictures && <div className="bar-scene" dangerouslySetInnerHTML={{ __html: pictures.scene }} />}
+        {party && <Bunting />}
 
         <header className="sign name-sign">
           <h1>{world.name}</h1>
@@ -199,9 +218,9 @@ export default function GuideView({ settings }) {
         <main className="bar-main">
           <div className="bar-left">
             <OpeningHours hours={world.openingHours} />
-            {lines && <SpeechBubble world={world} mood={mood} />}
+            {lines && <SpeechBubble world={world} text={host.text} />}
           </div>
-          <HostPicture world={world} mood={mood} />
+          <HostPicture world={world} mood={mood} party={party} />
           <div className="bar-right">
             <Menu items={world.menu} />
             <SpecialOfTheDay text={world.specialOfTheDay} />
@@ -229,8 +248,15 @@ export default function GuideView({ settings }) {
         <MissionsPanel
           missions={missions}
           storageKey={world.id}
+          progress={progress}
+          onProgress={setProgress}
+          finale={
+            party ? (
+              <PartySummary world={world} work={autoCheck ? workDone(gitState.data, world.id) : null} missionCount={missions.length} />
+            ) : null
+          }
           isChecked={(name) => isChecked(name, gitState.data, world.id)}
-          canAutoCheck={canAutoCheck(gitState)}
+          canAutoCheck={autoCheck}
           resolveLink={resolveLink}
           handbookUrl={HANDBOOK_URL}
           legendOn={LEGEND_ON}

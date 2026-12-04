@@ -55,10 +55,33 @@ export default {
     },
   ],
 
-  // What the host says. The code picks one depending on what is missing.
+  // What the host says. The code picks one (see ../hosts/host-line.js):
+  // the last thing that happened decides. Each mission has an opening
+  // line, each thing the app sees in Git or in the participant's file
+  // has a line, and party is when every mission in the world is done.
   lines: {
-    missingHours: 'Ve oss! Ingen vet när portarna öppnas! Resenärerna irrar i mörkret och sjunger sorgsna visor!',
-    missingSpecial: 'Grytan står tom, kocken gråter och bardens luta har tystnat. Vad blir dagens special, o främling?',
-    allGood: 'Hör, hör! Portarna står öppna, grytan puttrar och allt är som det ska. Detta ska bli en visa!',
+    missions: [
+      'Här är nyckeln, här är ditt hus, / tänd i spisen och fyll varje krus!',
+      'Första kvällen, ljusen brinner, / skriv på tavlan medan tiden rinner!',
+      'Ta en egen stig, gå vart du vill, / huvudvägen står kvar och väntar still.',
+      'Även hjältar snubblar ibland, / ett misstag ångras med stadig hand.',
+      'Två kockar grälar vid grytans kant, / döm du, o värd, vem som har rätt, minsann!',
+    ],
+    fork: 'Samma ritning, ett nytt hus, / byggt av dig i dagens ljus!',
+    pages: 'Skylten hänger ute i världens vind, / byggd automagiskt, snabb som en hind!',
+    commit: 'Skrivet i krönikan, svart på vitt, / det du har gjort är för alltid ditt!',
+    push: 'Budbäraren red med brevet i hand, / nu vet hela riket, från stad till land!',
+    branch: 'En ny stig slingrar sig in i skogen, / huvudvägen väntar, lugn och trogen.',
+    merge: 'Två stigar möttes och blev en väg, / det blir en visa om varje steg!',
+    pull: 'Nyheter kom från GitHubs land, / nu vet vi samma, hand i hand!',
+    revert: 'Ett misstag ångrat med heder och ära, / krönikan minns det, och det är en lära!',
+    solved: 'Grälet vid grytan är nu förbi, / du dömde klokt, och nu råder frid!',
+    special: 'Hör, hör! På tavlan står kvällens rätt, / kocken slutar gråta, och var gäst blir mätt!',
+    menu: 'Ny meny, nya rätter att pröva, / en vers om varje, det ska jag öva!',
+    sign: 'En ny skylt över porten hängd, / i generationer blir den känd!',
+    missingHours: 'Ingen vet när porten slås upp, / i mörkret irrar en vilsen trupp!',
+    missingSpecial: 'Grytan står tom och lutan har tystnat, / vad blir kvällens rätt? Hela salen har lyssnat.',
+    allGood: 'Porten står öppen, grytan puttrar varm, / allt är som det ska, och ingen slår larm!',
+    party: 'Alla uppdrag klara, upp med flaggorna nu, / denna kväll blir en saga, och hjälten är du!',
   },
 };

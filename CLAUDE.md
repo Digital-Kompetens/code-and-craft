@@ -11,6 +11,7 @@ Interactive guides (starting with Git and GitHub) for adults learning to code, m
 - Use the words in `CONTEXT.md`. Decisions are recorded in `docs/adr/`.
 - Accessibility is a requirement: contrast at least 7:1, motion can be turned off, screen readers work, no neon colours.
 - Changes to `main` go through a pull request. Run `npm run build` before opening one.
+- Commit messages, pull request titles and pull request descriptions are in English, like the code. Only text shown in the app is Swedish.
 
 ## Agent skills
 

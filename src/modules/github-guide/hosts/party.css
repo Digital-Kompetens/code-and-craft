@@ -1,0 +1,109 @@
+/* =====================================================================
+   The party: pennants across the top of the scene and a hat on the host.
+   The colours come from each world's theme. Nothing here moves.
+   ===================================================================== */
+
+.party-bunting {
+  position: absolute;
+  inset: 0 0 auto 0;
+  width: 100%;
+  height: clamp(60px, 11vh, 110px);
+  /* Under the signs, over the scene picture */
+  z-index: 0;
+  pointer-events: none;
+}
+
+.bar > .party-bunting {
+  position: absolute;
+  z-index: 0;
+}
+
+.party-string {
+  fill: none;
+  stroke: var(--sign-edge);
+  stroke-width: 3;
+  vector-effect: non-scaling-stroke;
+}
+
+.party-pennant {
+  stroke: var(--color-bg);
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.party-pennant.p0 { fill: var(--color-accent); }
+.party-pennant.p1 { fill: var(--board-edge); }
+.party-pennant.p2 { fill: var(--special-edge); }
+.party-pennant.p3 { fill: var(--color-text); }
+
+/* The hat sits on the host's head. Where the head is differs per host,
+   so each world sets the place as a share of the host picture. */
+.party-hat {
+  position: absolute;
+  left: var(--hat-left, 40%);
+  top: var(--hat-top, 0%);
+  width: var(--hat-width, 18%);
+  height: auto;
+  transform: rotate(var(--hat-tilt, -12deg));
+  transform-origin: 50% 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.hat-cone { fill: var(--color-accent); stroke: var(--color-bg); stroke-width: 2; }
+.hat-stripe { fill: none; stroke: var(--special-edge); stroke-width: 5; stroke-linecap: round; }
+.hat-brim { fill: none; stroke: var(--board-edge); stroke-width: 5; stroke-linecap: round; }
+.hat-pompom { fill: var(--board-edge); stroke: var(--color-bg); stroke-width: 2; }
+
+.world-bar .host-figure { --hat-left: 44%; --hat-top: 1%; --hat-width: 17%; --hat-tilt: -10deg; }
+.world-inn .host-figure { --hat-left: 44%; --hat-top: -8%; --hat-width: 16%; --hat-tilt: 8deg; }
+.world-cafe .host-figure { --hat-left: 45%; --hat-top: -6%; --hat-width: 15%; --hat-tilt: -8deg; }
+
+/* The host's role, shown when the name tag is clicked: a small card
+   above the tag, in the bubble's colours so it is easy to read */
+.nametag-role {
+  position: absolute;
+  bottom: calc(100% + 0.4rem);
+  left: 0;
+  width: max-content;
+  max-width: 16rem;
+  margin: 0;
+  padding: 0.45rem 0.7rem;
+  background: var(--bubble-bg);
+  color: var(--bubble-text);
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+
+.nametag-role[hidden] {
+  display: none;
+}
+
+/* Brokk speaks in verse: each line of the verse on its own line */
+.bubble .verse-line {
+  display: block;
+}
+
+/* ---------- The summary in the missions panel ---------- */
+.party-summary {
+  margin: 1rem 0 0;
+  padding: 0.9rem 1rem;
+  border: 2px solid var(--mp-now, currentColor);
+  border-radius: 10px;
+}
+
+.party-summary h3 {
+  margin: 0 0 0.35rem;
+  font-size: 1.05em;
+}
+
+.party-summary p {
+  margin: 0 0 0.4rem;
+}
+
+.party-summary ul {
+  margin: 0 0 0.6rem;
+  padding-left: 1.2em;
+}
