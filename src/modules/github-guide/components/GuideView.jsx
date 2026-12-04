@@ -28,6 +28,8 @@ import Menu from './Menu.jsx';
 import XRay, { XrayButton } from '../../../shared/xray/XRay.jsx';
 import { xrayTargetsFor } from '../xray/xrayTargets.js';
 import { MY_FOLDER } from '../xray/targets.js';
+import ViewSwitch, { VIEWS } from './ViewSwitch.jsx';
+import HistoryView from '../history/HistoryView.jsx';
 
 // Below this width the missions panel lies on top of the scene
 // (same limit as in missions-panel-themes.css).
@@ -63,6 +65,10 @@ export default function GuideView({ settings }) {
   const owner = gitState.data?.repo?.owner;
   const repoName = gitState.data?.repo?.name;
   const missions = missionsFor(world.id, owner, repoName);
+
+  // The scene or the Git history. The app remembers which.
+  const [storedView, setView] = useStoredState('view', 'scene');
+  const view = VIEWS.some((v) => v.id === storedView) ? storedView : 'scene';
   const xrayTargets = xrayTargetsFor(world.id);
 
   // The panel is open the first time, then the app remembers.
@@ -78,8 +84,20 @@ export default function GuideView({ settings }) {
   // "Visa var" closed the panel to show the scene on a smaller screen.
   const [xray, setXray] = useState({ on: false, focus: null, closedPanel: false });
   const xrayOff = () => setXray({ on: false, focus: null, closedPanel: false });
-  const toggleXray = () => (xray.on ? xrayOff() : setXray({ on: true, focus: null, closedPanel: false }));
+  // X-ray marks things in the scene, so it switches to the scene first.
+  const toggleXray = () => {
+    if (xray.on) xrayOff();
+    else {
+      setView('scene');
+      setXray({ on: true, focus: null, closedPanel: false });
+    }
+  };
+  const changeView = (id) => {
+    if (id !== 'scene') xrayOff();
+    setView(id);
+  };
   const showWhere = (name) => {
+    setView('scene');
     if (xray.on && xray.focus === name) {
       xrayOff();
       return;
@@ -147,6 +165,7 @@ export default function GuideView({ settings }) {
             <small>Git och GitHub</small>
           </div>
           <WorldSwitcher worlds={worlds} currentId={world.id} onChange={setWorldId} />
+          <ViewSwitch current={view} onChange={changeView} />
         </div>
         <div className="topbar-actions">
           <button
@@ -163,6 +182,11 @@ export default function GuideView({ settings }) {
         </div>
       </div>
 
+      {view === 'history' ? (
+        <div className="stage history-stage">
+          <HistoryView gitState={gitState} worlds={worlds} handbookUrl={HANDBOOK_URL} />
+        </div>
+      ) : (
       <div className={`stage${xray.on ? ' xray-stage-on' : ''}`} ref={stageRef}>
       <div className="bar">
         {pictures && <div className="bar-scene" dangerouslySetInnerHTML={{ __html: pictures.scene }} />}
@@ -199,6 +223,7 @@ export default function GuideView({ settings }) {
         onBack={xray.closedPanel ? backToMission : null}
       />
       </div>
+      )}
 
       {panelOpen && (
         <MissionsPanel

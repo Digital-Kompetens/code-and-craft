@@ -34,6 +34,11 @@ function isStarterFile(path, worldId) {
   return path === `${MY_FOLDER}my-${worldId}.js`;
 }
 
+// A starter file in any world (my-bar.js, my-inn.js and so on).
+export function isAnyStarterFile(path) {
+  return /^src\/my\/github-guide\/my-[^/]+\.js$/.test(path);
+}
+
 // A change counts for a world when it touches one of the world's files.
 // The starter files are created by the original, so creating one ("A")
 // never counts: every fork has that commit from the start. The original

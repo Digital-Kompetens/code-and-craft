@@ -1,6 +1,6 @@
 # 0001: Git data for the tree and the checks
 
-Date: 2026-11-29. Status: accepted.
+Date: 2026-11-29. Status: accepted. The tree became the Git history, see ADR 0005.
 
 ## Context
 

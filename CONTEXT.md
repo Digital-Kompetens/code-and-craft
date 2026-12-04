@@ -14,7 +14,7 @@ One word for one thing. The app speaks Swedish, the code speaks English. Use the
 | handbook | handboken | All the facts of a guide in one document, the source of truth, in `handbooks/<module id>.md`. Missions link to it instead of explaining. Can be read on its own, on one page, printed and downloaded. | document, docs, overview, explainer |
 | missions panel | panelen Uppdrag | The panel that shows one mission at a time. | sidebar, notebook |
 | X-ray | Röntgensyn | Shows what the page is built from and which file to change. | inspect, debug mode |
-| tree | Trädet | A drawing of the participant's real Git history: branches, commits, merges and reverts. | graph, timeline |
+| history | Git-historik | The participant's real Git history as a list, newest first, with before and after for their own commits. Beside the scene, switched with Scenen \| Git-historik. | tree, timeline, log |
 | delivery | leverans | An update from the original, on the branch `delivery`, that the participant pulls into their fork. | release, patch |
 | original | originalet | `Digital-Kompetens/code-and-craft`, the repo everyone forks. Its owner and name are in `repository` in `package.json` (ADR 0003). | template, upstream (in app text) |
 | my folder | `src/my/` | The participant's own files, one folder per module. The original never changes them. | user data, config |
