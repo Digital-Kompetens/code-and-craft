@@ -1,6 +1,6 @@
 # Hoppsan
 
-> Platshållare: `{world}` är din värld (`bar`, `inn` eller `cafe`), `{myFile}` är din fil (`my-bar.js`, `my-inn.js` eller `my-cafe.js`), `{owner}` är ditt användarnamn på GitHub och `{repo}` är namnet på ditt repo, oftast `code-and-craft`. I appen står rätt namn redan ifyllt.
+> Platshållare: `{world}` är din värld (`bar`, `inn` eller `cafe`), `{myFile}` är din fil (`my-bar.js`, `my-inn.js` eller `my-cafe.js`), `{owner}` är ditt användarnamn på GitHub och `{repo}` är namnet på ditt repo, till exempel `code-and-craft-kim`. I appen står rätt namn redan ifyllt.
 
 Den nya rätten från uppdrag 3 kommer in i `main` med en pull request och en merge. Sedan visar det sig att den inte skulle ut än. Du ångrar den med en revert, och ser att ingenting försvinner ur historiken.
 

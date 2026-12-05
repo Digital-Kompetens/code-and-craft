@@ -25,9 +25,11 @@
 
 ## Om handboken
 
-Handboken förklarar Git och GitHub: vad det är, hur du gör och vad du kan testa när något blir fel. Den går att läsa för sig. Du behöver inte göra något annat för att få ut allt av den.
+Handboken förklarar Git och GitHub: vad det är, hur du gör och vad du kan testa när något blir fel. Den följer med dig under uppdragen i appen, om du gör dem, och finns kvar när du vill slå upp något efteråt.
 
-Exemplen kommer från **code-and-craft**, en träningsapp för den som lär sig koda, men förklaringarna gäller i alla projekt. I appen väljer du en av tre **världar**: Baren vid bältets ände, Värdshuset Halva Draken eller Kafé Paradox. Det gör att du kan välja den miljö du gillar mest samt gör det möjligt att öva flera gånger i samma projekt. Du övar genom att ändra skylten, menyn och dagens special i din egen kopia av appen, och ändringarna syns på sidan. Ett antal uppdrag leder dig från en egen kopia till din första merge conflict, och appen bockar av det den ser i Git medan du får bocka av det den inte ser i Git.
+Handboken är för alla som behöver den: dig som lär dig koda, dig som kan koda men inte har arbetat med Git, och dig som har arbetat med Git länge och behöver slå upp ett kommando du har glömt. Lathundarna sist i handboken är gjorda för det.
+
+Exemplen kommer från **code-and-craft**, appen som hör till handboken, men förklaringarna gäller i alla projekt. I appen väljer du en av tre **världar**: Baren vid bältets ände, Värdshuset Halva Draken eller Kafé Paradox. Du kan välja den du gillar mest och öva flera gånger i samma projekt. Du övar genom att ändra skylten, menyn och dagens special i din egen kopia av appen, och ändringarna syns på sidan. Fem uppdrag leder dig från en egen kopia till din första merge conflict. Appen bockar av det den ser i Git, och resten bockar du av själv.
 
 > **I uppdragen:** stycken som börjar så här gäller bara den som gör uppdragen i appen. Gör du inte uppdragen kan du hoppa över dem.
 
@@ -200,17 +202,20 @@ En **clone** är en kopia av ett repo från GitHub på din dator, med hela histo
 
 Forken och clonen är alltså två olika kopior. Forken är ditt repo på GitHub. Clonen är kopian på din dator, och den syns aldrig på GitHub. På ditt konto på GitHub finns bara forken, och det du gör i clonen kommer dit när du skickar upp det.
 
-Första gången kommer det några rutor där du loggar in. De kommer i den här ordningen:
+VS Code behöver logga in på GitHub för att kunna visa listan över dina repon. Första gången kommer det därför några rutor där du loggar in. Så här gör du clone, och rutorna kommer i den här ordningen:
 
 1. I VS Code: öppna Command Palette (Ctrl+Shift+P, på Mac Cmd+Shift+P), skriv Git: Clone och välj Clone from GitHub.
 2. VS Code säger "The extension 'GitHub' wants to sign in using GitHub". Välj Allow.
 3. Webbläsaren öppnas. Logga in på GitHub om du inte redan är inloggad, och klicka Authorize Visual Studio Code. Det kan också komma en ruta som heter Connect to GitHub. Välj då Sign in with your browser.
-4. Tillbaka i VS Code visas dina repon. Välj din fork, till exempel `ANVÄNDARNAMN/code-and-craft`.
+4. Tillbaka i VS Code visas dina repon. Välj din fork, till exempel `ANVÄNDARNAMN/code-and-craft-kim`.
 5. Välj var på datorn projektet ska ligga. Git skapar en mapp med repots namn där.
 6. Välj Open när VS Code frågar.
 7. VS Code frågar "Do you trust the authors of the files in this folder?". Välj Yes, I trust the authors. VS Code frågar så för varje ny mapp, eftersom ett projekt kan innehålla kod som körs. Här är det din egen fork av ett repo du vet vad det är.
 
-Så här ser rutorna ut, i samma ordning:
+<details>
+<summary>Så ser rutorna ut</summary>
+
+I samma ordning som stegen:
 
 ![Steg 2: VS Code frågar om tillägget GitHub får logga in. Markering 1: knappen Allow.](images/github-guide/vscode-sign-in-allow.png)
 
@@ -221,6 +226,8 @@ Så här ser rutorna ut, i samma ordning:
 ![Steg 4: VS Code listar dina repon. Markering 1: forken guiding-ligth/code-and-craft-my.](images/github-guide/vscode-clone-pick-repo.png)
 
 ![Steg 7: VS Code frågar Do you trust the authors of the files in this folder. Markering 1: knappen Yes, I trust the authors.](images/github-guide/vscode-trust-authors.png)
+
+</details>
 
 Kommer det en notis om att logga in för GitHub Actions kan du stänga den. Den kommer från ett tillägg i VS Code som du inte behöver.
 
@@ -250,12 +257,12 @@ I andra projekt är det vanligt med beroenden för till exempel datum och tider 
 <summary>Samma sak i terminalen</summary>
 
 ```bash
-git clone https://github.com/ANVÄNDARNAMN/code-and-craft.git
-cd code-and-craft
+git clone https://github.com/ANVÄNDARNAMN/REPONAMN.git
+cd REPONAMN
 code .
 ```
 
-`cd` betyder att gå in i en mapp. `code .` öppnar mappen du står i med VS Code. På Mac fungerar `code` först när du har öppnat Command Palette i VS Code och kört Shell Command: Install 'code' command in PATH.
+Byt ANVÄNDARNAMN mot ditt användarnamn och REPONAMN mot namnet på din fork. `cd` betyder att gå in i en mapp. `code .` öppnar mappen du står i med VS Code. På Mac fungerar `code` först när du har öppnat Command Palette i VS Code och kört Shell Command: Install 'code' command in PATH.
 
 </details>
 
@@ -269,10 +276,10 @@ När du gör uppdragen finns samma app på flera ställen. De ser likadana ut, s
 | --- | --- | --- | --- |
 | Originalet | `github.com/Digital-Kompetens/code-and-craft` | Repot som alla gör fork av | Bara när du gör din fork. Du ändrar aldrig något där |
 | Originalets sida | `digital-kompetens.github.io/code-and-craft` | Appen byggd från originalet. Appen bockar inte av något här | För att se hur appen ser ut, och i uppdrag 1 innan du har en egen sida |
-| Din fork | `github.com/ANVÄNDARNAMN/code-and-craft` | Din kopia på GitHub | För pull requests, merge, revert och Actions |
+| Din fork | `github.com/ANVÄNDARNAMN/REPONAMN` | Din kopia på GitHub | För pull requests, merge, revert och Actions |
 | Din kod på datorn | Mappen du gjorde clone till | Din kopia på datorn, med Git | Här ändrar du filer och gör commits |
 | Din sida på datorn | `http://localhost:5173` | Appen, byggd från koden på datorn | När du arbetar, från uppdrag 2. Visar ändringen så fort du sparar |
-| Din publicerade sida | `ANVÄNDARNAMN.github.io/code-and-craft` | Appen, byggd från `main` i din fork | För att visa andra. Uppdateras först efter push och en körning i Actions |
+| Din publicerade sida | `ANVÄNDARNAMN.github.io/REPONAMN` | Appen, byggd från `main` i din fork | För att visa andra. Uppdateras först efter push och en körning i Actions |
 
 Du ändrar på datorn och skickar upp ändringen till din fork med push. Därifrån bygger Actions din publicerade sida från `main`. Originalet påverkas aldrig av det du gör.
 
@@ -398,7 +405,7 @@ Ibland säger VS Code "Can't push refs to remote. Try running "Pull" first to in
 Tala om för Git vilket konto repot ska använda. Skriv i terminalen, med ditt användarnamn och ditt repos namn:
 
 ```bash
-git remote set-url origin https://ANVÄNDARNAMN@github.com/ANVÄNDARNAMN/code-and-craft.git
+git remote set-url origin https://ANVÄNDARNAMN@github.com/ANVÄNDARNAMN/REPONAMN.git
 git push
 ```
 
