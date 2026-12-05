@@ -41,6 +41,16 @@ jobs:
           # Makes the site work at https://<owner>.github.io/<repository-name>/
           BASE_PATH: /${{ github.event.repository.name }}/
 
+      # The handbook as a Word file, next to the app. Only in the original:
+      # the handbook links to the original's copy, so a fork does not need
+      # it, and a participant's first run in Actions stays quick.
+      - name: Handbook as a Word file
+        if: ${{ !github.event.repository.fork }}
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq pandoc
+          sh scripts/handbook-docx/build.sh
+
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
