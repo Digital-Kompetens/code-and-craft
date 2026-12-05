@@ -20,7 +20,7 @@ html {
 
 /* When the missions panel takes room on a wide screen, the scene is
    narrower and its signs wrap onto more lines, so it needs a little less. */
-@media (min-width: 64.01rem) {
+@media (min-width: 1080.01px) {
   html:has(.app.panel-open) {
     font-size: clamp(60%, min(0.55rem + 0.6 * (100vw - 440px) / 100, 1.5vh), 90%);
   }
@@ -230,7 +230,8 @@ button:focus-visible {
 
 .name-sign {
   justify-self: center;
-  margin-top: 1.75rem;
+  /* At least room for X-ray's frame and corners above the sign */
+  margin-top: max(1.75rem, 22px);
   padding: 0.9rem 2.25rem 1rem;
   max-width: min(38rem, 60cqi);
 }
@@ -687,7 +688,7 @@ button:focus-visible {
   }
 
   .name-sign {
-    margin-top: 0.75rem;
+    margin-top: max(0.75rem, 22px);
     padding: 0.5rem 1.5rem 0.6rem;
   }
 
@@ -791,13 +792,15 @@ button:focus-visible {
   .bar-main {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: 'host' 'bubble' 'hours' 'menu' 'special';
-    row-gap: var(--label-room);
+    row-gap: 1.25rem;
     padding: 1.5rem 1rem 2rem;
   }
 
   .bubble { grid-area: bubble; }
-  .hours { grid-area: hours; }
-  .menu-board { grid-area: menu; }
+  /* Room for the X-ray line under the opening hours and the menu. The
+     host and the bubble stay close together. */
+  .hours { grid-area: hours; margin-top: 10px; margin-bottom: calc(var(--label-room) - 1.25rem); }
+  .menu-board { grid-area: menu; margin-bottom: calc(var(--label-room) - 1.25rem); }
   .special { grid-area: special; justify-self: center; margin-bottom: 1.25rem; }
 
   .bar-host {

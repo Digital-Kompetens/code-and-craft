@@ -204,7 +204,11 @@ export default function XRay({ on, focus, targets, stageRef, folder, motion, onO
     const blocked = [];
     const stage = stageRef.current;
     const control = controlRef.current;
-    if (stage && control) {
+    // The note is in the way only where it stays in the scene. On smaller
+    // screens it is fixed to the bottom of the window and moves over the
+    // scene when the page scrolls, so a label cannot keep clear of it.
+    const fixed = control && getComputedStyle(control.parentElement).position === 'fixed';
+    if (stage && control && !fixed) {
       const base = stage.getBoundingClientRect();
       const r = control.getBoundingClientRect();
       blocked.push({ x: r.left - base.left, y: r.top - base.top, w: r.width, h: r.height });

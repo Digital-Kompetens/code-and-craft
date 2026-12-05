@@ -40,7 +40,10 @@ import HistoryView from '../history/HistoryView.jsx';
 
 // Below this width the missions panel lies on top of the scene
 // (same limit as in missions-panel-themes.css).
-const PANEL_COVERS_SCENE = '(max-width: 64rem)';
+// The panel covers the scene until the window has room for both the
+// panel (440px) and a scene wider than the phone layout (640px). Keep in
+// step with missions-panel-themes.css and base.css.
+const PANEL_COVERS_SCENE = '(max-width: 1080px)';
 
 // The three places a participant works in, and the note in the missions
 // panel at each of them. See docs/adr/0007-participant-journey.md.
