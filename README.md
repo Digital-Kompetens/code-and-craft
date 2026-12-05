@@ -36,7 +36,8 @@ Fem uppdrag tar dig från en egen kopia till din första krock mellan två ändr
 
 - Inga uppdrag är låsta. Du kan gå tillbaka, göra om och öva på det du vill.
 - Nästan allt går att ångra. Handboken visar hur, och vilka ändringar som inte går att få tillbaka.
-- Kontrast minst 7:1, fungerar med skärmläsare, och rörelse går att stänga av.
+- Kontrast minst 7:1, och rörelse går att stänga av.
+- Byggd för att fungera med skärmläsare, men inte testad med en än.
 - Tangentbordet fungerar i det mesta av appen och utvecklas fortfarande.
 - Handboken går att läsa för sig, med fällbara rutor för den som vill veta mer eller börja från grunden.
 
