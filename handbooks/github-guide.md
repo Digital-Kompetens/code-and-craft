@@ -43,6 +43,8 @@ Huvudtexten förutsätter att du kan grunderna i kod. Resten ligger i rutor som 
 
 Sist i handboken finns lathundar för branchnamn och Git-kommandon, och en tabell över vanliga problem och vad du kan testa.
 
+Handboken finns också som Word-fil, som du kan skriva ut eller läsa utan internet: [Ladda ner handboken (.docx)](https://digital-kompetens.github.io/code-and-craft/github-guide-handbook.docx). I filen är alla rutor utfällda.
+
 Vill du öva på det du läser här, öppna [appen på originalets sida](https://digital-kompetens.github.io/code-and-craft/) och klicka Uppdrag. Uppdrag 1 gör du där, och resten i appen på din dator. Inget är låst, så du kan gå tillbaka, göra om ett uppdrag eller öva på det du vill. Uppdragen bygger på varandra, så första gången är det bra att ta dem i ordning. Bockarna gäller för den värld du har valt, så du kan göra uppdrag 2–5 en gång i varje värld.
 
 ## Första gången?
