@@ -80,8 +80,12 @@
 
 /* On wide screens the scene makes room for the panel, so that what you
    change (the menu, today's special) is still visible next to it.
-   Only the scene moves: the top bar keeps its full width. */
-@media (min-width: 64.01rem) {
+   Only the scene moves: the top bar keeps its full width.
+   1100px is the panel (440px), the widest phone layout (640px) and a
+   scrollbar (up to 20px; the window width in @media includes it): below
+   that the panel covers the scene, so the scene never jumps to the
+   phone layout just because the panel opened. */
+@media (min-width: 1100.01px) {
   .app.panel-open .stage {
     margin-right: min(440px, 100vw);
   }

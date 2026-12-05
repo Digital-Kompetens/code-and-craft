@@ -20,7 +20,7 @@ html {
 
 /* When the missions panel takes room on a wide screen, the scene is
    narrower and its signs wrap onto more lines, so it needs a little less. */
-@media (min-width: 64.01rem) {
+@media (min-width: 1100.01px) {
   html:has(.app.panel-open) {
     font-size: clamp(60%, min(0.55rem + 0.6 * (100vw - 440px) / 100, 1.5vh), 90%);
   }
@@ -61,8 +61,8 @@ p {
    the layout for its real width, so the signs never overlap.
    The limits in @container are in px on purpose: there, rem follows the
    page's own font size (which grows with the window), while in @media it
-   is always 16px. 1024px and 640px are the same as 64rem and 40rem in
-   the @media rules for the top bar. */
+   is always 16px. 640px is the same as 40rem in the @media rules for the
+   top bar. */
 .stage {
   container: scene / inline-size;
   /* X-ray draws its marks on top of the scene, measured from here. */
@@ -77,6 +77,12 @@ p {
   display: grid;
   grid-template-rows: auto 1fr 9rem;
   overflow: hidden;
+  /* The least room between two signs: enough for X-ray's frames and a
+     line with the file name between them. The scene has this room with
+     X-ray off too, so nothing moves when X-ray is turned on. When the
+     window is too small for it, the scene gets taller and the page
+     scrolls; no sign gets its own scroll box. */
+  --label-room: calc(3.75rem + 40px);
 }
 
 .bar-scene,
@@ -224,7 +230,8 @@ button:focus-visible {
 
 .name-sign {
   justify-self: center;
-  margin-top: 1.75rem;
+  /* At least room for X-ray's frame and corners above the sign */
+  margin-top: max(1.75rem, 22px);
   padding: 0.9rem 2.25rem 1rem;
   max-width: min(38rem, 60cqi);
 }
@@ -294,8 +301,10 @@ button:focus-visible {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 1.5rem;
-  padding: 1.5rem 0 3.5rem;
+  gap: var(--label-room);
+  /* The opening hours start below the name sign's X-ray line, which is
+     centred under the sign. */
+  padding: var(--label-room) 0 3.5rem;
 }
 
 .bar-right {
@@ -303,7 +312,7 @@ button:focus-visible {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 1.5rem;
+  gap: var(--label-room);
   padding-top: 0.5rem;
   margin-top: -6.5rem;
 }
@@ -679,13 +688,12 @@ button:focus-visible {
   }
 
   .name-sign {
-    margin-top: 0.75rem;
+    margin-top: max(0.75rem, 22px);
     padding: 0.5rem 1.5rem 0.6rem;
   }
 
   .bar-right {
     margin-top: -4rem;
-    gap: 0.75rem;
   }
 
   .menu-board {
@@ -721,8 +729,10 @@ button:focus-visible {
 }
 
 /* Narrower than a full screen: the menu gets more room and starts under
-   the name sign, so they never meet. */
-@container scene (min-width: 640.01px) and (max-width: 1024px) {
+   the name sign, so they never meet. The limit is wider than the top
+   bar's 1024px: at half of a 1920px screen the name sign and the menu
+   came too close for X-ray's frames. */
+@container scene (min-width: 640.01px) and (max-width: 1240px) {
   .name-sign {
     max-width: 44cqi;
     padding-inline: 1.25rem;
@@ -740,9 +750,11 @@ button:focus-visible {
     margin-left: -10%;
   }
 
-  /* The menu starts under the name sign instead of beside it */
+  /* The menu starts under the name sign instead of beside it, with room
+     for the sign's X-ray line in between. */
   .bar-right {
     margin-top: 0;
+    padding-top: var(--label-room);
   }
 }
 
@@ -785,8 +797,10 @@ button:focus-visible {
   }
 
   .bubble { grid-area: bubble; }
-  .hours { grid-area: hours; }
-  .menu-board { grid-area: menu; }
+  /* Room for the X-ray line under the opening hours and the menu. The
+     host and the bubble stay close together. */
+  .hours { grid-area: hours; margin-top: 10px; margin-bottom: calc(var(--label-room) - 1.25rem); }
+  .menu-board { grid-area: menu; margin-bottom: calc(var(--label-room) - 1.25rem); }
   .special { grid-area: special; justify-self: center; margin-bottom: 1.25rem; }
 
   .bar-host {
