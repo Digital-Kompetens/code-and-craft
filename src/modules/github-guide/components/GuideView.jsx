@@ -77,8 +77,8 @@ const NOTICES = {
     missions: [PREFILLED_MISSION],
     title: 'Nu är du hemma: din dator',
     text:
-      'Här gör du uppdrag 2–5, och här sparas dina bockar. Appen har bockat av det du redan har gjort i uppdrag 1, ' +
-      'eftersom den inte hade kunnat köra här utan fork och clone. Den sista raden, att välja värld, bockar du av själv. ' +
+      'Här gör du uppdrag 2–5, och här sparas dina bockar. Appen har bockat av det du redan har gjort i uppdrag 1. ' +
+      'Den sista raden, att välja värld, bockar du av själv. ' +
       'Stämmer något inte kan du ta bort en bock.',
     places: PLACES,
   },

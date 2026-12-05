@@ -95,8 +95,8 @@ function Legend({ onOk }) {
       <span><b>Fyrkantig grön bock:</b> bockas av för hand. Du kan alltid ta bort den.</span>
       <span className="mp-legend-note">
         Dina egna bockar sparas i den här webbläsaren, för just den här adressen. Uppdrag 1 bockar du av
-        på originalets sida, och resten på din dator. Där bockar appen av uppdrag 1 åt dig, eftersom den
-        inte hade kunnat köra utan fork och clone. De blå räknar appen ut varje gång. Alla bockar gäller
+        på originalets sida, och resten på din dator. Där bockar appen av uppdrag 1 åt dig. De blå räknar
+        appen ut varje gång. Alla bockar gäller
         för den värld du har valt, så du kan göra uppdrag 2–5 en gång i varje värld.
       </span>
       <button type="button" className="mp-ok" onClick={onOk}>Jag förstår</button>
@@ -358,8 +358,6 @@ export default function MissionsPanel({
               <Blocks blocks={entry.mission.intro} resolveLink={resolveLink} />
             </div>
 
-            <HandbookBox link={entry.mission.handbookLink} resolveLink={resolveLink} handbookUrl={handbookUrl} />
-            
             {entry.mission.sections.needs && (
               <div className="mp-info">
                 <span className="mp-i" aria-hidden="true">i</span>
@@ -457,6 +455,12 @@ export default function MissionsPanel({
             )}
 
             <Folds entry={entry} keys={TROUBLE} resolveLink={resolveLink} />
+
+            {/* Reading on comes last: the help for getting stuck (Visa hur,
+                Om något blir fel) is right under the list, and the handbook
+                is the next step after the mission, as in the list of all
+                missions. */}
+            <HandbookBox link={entry.mission.handbookLink} resolveLink={resolveLink} handbookUrl={handbookUrl} />
 
           </>
         )}

@@ -141,7 +141,7 @@ En **fork** är din egen kopia av någon annans repo, på GitHub. Den är koppla
 Du gör en fork med knappen Fork uppe till höger på repots sida. På sidan Create a new fork:
 
 - Owner: ditt konto.
-- Repository name: behåll namnet, om du inte har ett skäl att byta.
+- Repository name: lägg till något eget sist, till exempel ditt namn (`code-and-craft-kim`). Det kan vara vad som helst, så länge du ser att repot är ditt.
 - Copy the `main` branch only: låt rutan vara ikryssad. Då får du bara huvudspåret, `main`, och det räcker. Vad en branch är står under [Branch](#branch).
 
 ![Sidan Create a new fork. Markering 1: rutan Copy the main branch only, ikryssad. Markering 2: knappen Create fork.](images/github-guide/fork-copy-main-only.png)
