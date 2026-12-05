@@ -6,7 +6,11 @@
 //
 // on      X-ray is on
 // focus   the name of one target to mark ("Visa var"), or null for all
-// targets [{ name, label, selector, file, line, field }]
+// targets [{ name, label, selector, file, line, field, place }]
+//         place is where the file and line go first: 'below',
+//         'below-center' or 'left'. The same place every time, so the
+//         participant knows where to look. Only if it is taken or off the
+//         scene does X-ray try the other places.
 //
 // The button that turns X-ray on sits in the guide's top bar, with the
 // other tools (XrayButton below). While X-ray is on, a note at the top of
@@ -39,27 +43,55 @@ export function XrayIcon({ width = 24 }) {
 const PAD = 10;
 // Space between the frame and its label.
 const GAP = 16;
+// How far the camera corners reach outside the dashed frame.
+const CORNER = 7;
 
 function overlaps(a, b) {
   return a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
 }
 
-// Puts each label next to its frame: below, or above if there is no room,
-// left-aligned or right-aligned, wherever it does not cover another frame,
-// another label or the X-ray control.
+// Puts each label next to its frame. First in the target's own place
+// (see place above), then below or above, left- or right-aligned,
+// wherever it does not cover another frame, another label or the X-ray
+// control.
 function placeLabels(marks, sizes, area, blocked) {
-  const taken = [...marks.map((m) => m.box), ...blocked];
+  // Each frame with its camera corners, which reach a little outside it.
+  const taken = [
+    ...marks.map((m) => ({
+      x: m.box.x - CORNER,
+      y: m.box.y - CORNER,
+      w: m.box.w + 2 * CORNER,
+      h: m.box.h + 2 * CORNER,
+      of: m.name,
+    })),
+    ...blocked,
+  ];
   const placed = {};
   for (const m of marks) {
     const size = sizes[m.name];
     if (!size) continue;
     const { box } = m;
-    const left = Math.max(8, Math.min(box.x, area.w - size.w - 8));
-    const right = Math.max(8, Math.min(box.x + box.w - size.w, area.w - size.w - 8));
+    const clampX = (x) => Math.max(8, Math.min(x, area.w - size.w - 8));
+    const left = clampX(box.x);
+    const right = clampX(box.x + box.w - size.w);
     const below = box.y + box.h + GAP;
     const above = box.y - size.h - GAP;
-    const inside = Math.max(8, Math.min(box.x + box.w - size.w - 14, area.w - size.w - 8));
+    const inside = clampX(box.x + box.w - size.w - 14);
+    const beside = box.x - CORNER - GAP - size.w;
+    const own = {
+      below: [{ x: left, y: below }],
+      'below-center': [{ x: clampX(box.x + (box.w - size.w) / 2), y: below }],
+      // Beside the frame on the left, with the label's lower right corner
+      // level with the frame's lower left corner. If the X-ray note is in
+      // the way, still on the left but level with the frame's top. Not
+      // moved to fit: if neither fits, another place is used.
+      left: [
+        { x: beside, y: box.y + box.h + CORNER - size.h },
+        { x: beside, y: box.y - CORNER },
+      ],
+    }[m.place] ?? [];
     const options = [
+      ...own,
       { x: left, y: below },
       { x: right, y: below },
       { x: left, y: above },
@@ -67,8 +99,8 @@ function placeLabels(marks, sizes, area, blocked) {
       // When things lie close together: on the thing's own lower edge.
       { x: inside, y: box.y + box.h - size.h - 12 },
       { x: inside, y: box.y + 12 },
-    ].filter((o) => o.y >= 4 && o.y + size.h <= area.h - 4);
-    const fits = options.find((o) => !taken.some((t) => t !== box && overlaps({ ...o, ...size }, t)));
+    ].filter((o) => o.x >= 4 && o.x + size.w <= area.w - 4 && o.y >= 4 && o.y + size.h <= area.h - 4);
+    const fits = options.find((o) => !taken.some((t) => t.of !== m.name && overlaps({ ...o, ...size }, t)));
     const spot = fits ?? options[0] ?? { x: left, y: Math.max(4, Math.min(below, area.h - size.h - 4)) };
     placed[m.name] = spot;
     taken.push({ ...spot, ...size });
@@ -121,6 +153,7 @@ export default function XRay({ on, focus, targets, stageRef, folder, motion, onO
       const r = el.getBoundingClientRect();
       next.push({
         name: t.name,
+        place: t.place,
         box: {
           x: Math.round(r.left - base.left - PAD),
           y: Math.round(r.top - base.top - PAD),
@@ -229,10 +262,10 @@ export default function XRay({ on, focus, targets, stageRef, folder, motion, onO
             <rect className="xray-dim" width={area.w} height={area.h} mask="url(#xray-mask)" />
             {marks.map(({ name, box }) => {
               const c = 26;
-              const x1 = box.x - 7;
-              const y1 = box.y - 7;
-              const x2 = box.x + box.w + 7;
-              const y2 = box.y + box.h + 7;
+              const x1 = box.x - CORNER;
+              const y1 = box.y - CORNER;
+              const x2 = box.x + box.w + CORNER;
+              const y2 = box.y + box.h + CORNER;
               const corners = [
                 `M${x1} ${y1 + c}V${y1}H${x1 + c}`,
                 `M${x2 - c} ${y1}H${x2}V${y1 + c}`,
