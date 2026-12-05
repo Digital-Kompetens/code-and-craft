@@ -8,7 +8,7 @@ I guiden om Git och GitHub gör du en egen kopia av en app med tre världar. Var
 
 **Ska du göra uppdragen? Börja i [appen på originalets sida](https://digital-kompetens.github.io/code-and-craft/)** och klicka Uppdrag. Uppdrag 1 gör du där och resten i appen på din dator. Allt förklaras också i [handboken](handbooks/github-guide.md), som går att läsa för sig.
 
-![Appen i världen Baren vid bältets ände. Till vänster scenen med skylten, öppettiderna, menyn och servicebotten SERV-7, som säger något i en pratbubbla. Till höger panelen Uppdrag med uppdrag 1, Eget ställe: en kort beskrivning, en länk till handboken, vad som behövs och början på checklistan.](docs/images/app-missions-panel.png)
+![Appen i världen Baren vid bältets ände. Till vänster scenen med skylten, öppettiderna, menyn och servicebotten SERV-7, som säger något i en pratbubbla. Till höger panelen Uppdrag med uppdrag 1, Eget ställe: rutan Här börjar du, en kort beskrivning, vad som behövs och början på checklistan.](docs/images/app-missions-panel.png)
 
 ## Världarna
 
