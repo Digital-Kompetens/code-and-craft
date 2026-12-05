@@ -20,7 +20,7 @@ html {
 
 /* When the missions panel takes room on a wide screen, the scene is
    narrower and its signs wrap onto more lines, so it needs a little less. */
-@media (min-width: 1080.01px) {
+@media (min-width: 1100.01px) {
   html:has(.app.panel-open) {
     font-size: clamp(60%, min(0.55rem + 0.6 * (100vw - 440px) / 100, 1.5vh), 90%);
   }
