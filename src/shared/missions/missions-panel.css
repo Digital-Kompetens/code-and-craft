@@ -568,14 +568,32 @@
   color: var(--mp-ink);
 }
 
-/* The note that this is the original: stands out by shape (a thick
-   frame and a heavier heading), not by colour alone, and not in red,
-   since nothing is wrong. */
+/* The note about where the participant is (ADR 0007): the original, the
+   published site or the computer. One shape for all three. They differ
+   in icon, title and colour, so colour is never the only difference.
+   The place colours are the app's own, like the checkmarks: the same in
+   every world, at least 7:1 against every world's paper (white text on
+   them is above 9:1). Not red, since nothing is wrong. */
+.missions-panel {
+  --mp-place-original: #4b2a7a;
+  --mp-place-published: #0a423e;
+  --mp-place-home: #5c2c00;
+}
+
 .mp-info.mp-notice {
-  border: 3px solid var(--mp-now-text);
+  --mp-place: var(--mp-place-original);
+  border: 3px solid var(--mp-place);
   border-left-width: 10px;
-  background: var(--mp-paper);
+  background: color-mix(in srgb, var(--mp-place) 8%, var(--mp-paper));
   color: var(--mp-ink);
+}
+
+.mp-notice.mp-place-published {
+  --mp-place: var(--mp-place-published);
+}
+
+.mp-notice.mp-place-home {
+  --mp-place: var(--mp-place-home);
 }
 
 .mp-notice b {
@@ -583,4 +601,86 @@
   font-family: var(--mp-heading);
   font-size: 1.2em;
   line-height: 1.25;
+}
+
+.mp-place-icon {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 5px;
+  display: grid;
+  place-items: center;
+  background: var(--mp-place);
+  color: #fff;
+}
+
+.mp-places {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.mp-places li {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  gap: 8px;
+  align-items: center;
+  padding: 6px 8px;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  background: color-mix(in srgb, #fff 65%, transparent);
+}
+
+.mp-places li.is-here {
+  border-color: var(--mp-place);
+  font-weight: 700;
+}
+
+.mp-here {
+  display: inline-block;
+  white-space: nowrap;
+  margin-left: 6px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--mp-place);
+  color: #fff;
+  font-size: 0.8em;
+  font-weight: 700;
+}
+
+.mp-place-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.mp-place-links a {
+  padding: 8px 14px;
+  border: 2px solid var(--mp-ink);
+  border-radius: 8px;
+  background: var(--mp-card);
+  color: var(--mp-ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.mp-place-links a.is-primary {
+  background: var(--mp-place);
+  border-color: var(--mp-place);
+  color: #fff;
+}
+
+.mp-place-links a:hover {
+  text-decoration: underline;
+}
+
+.mp-title-only {
+  margin: 0;
+}
+
+.mp-head .mp-title-only {
+  flex: 1;
 }

@@ -19,7 +19,7 @@ The panel needs to find the title, the intro, the checklist and the folds in a m
 ### A mission file
 
 - **The missions live in the guide's folder**, `src/modules/<module id>/missions/`, one file each. The order comes from the file name (`01-own-place.md`, `02-first-change.md`, ...). No front matter.
-- **Fixed headings.** `#` is the title. Right after it may come a quote that starts with `> Platshållare:` and explains the placeholders for readers on GitHub; the panel leaves it out. The text before the first `##` is the intro. Then come these `##` headings, in this order: `Det här behövs`, `Checklista`, `Visa hur i VS Code`, `Visa kommandot i terminalen`, `Om något blir fel`. Only the title, `Checklista` and the link to the handbook are required. Headings that are there must be spelled right and come in order.
+- **Fixed headings.** `#` is the title. Right after it may come a quote that starts with `> Platshållare:` and explains the placeholders for readers on GitHub; the panel leaves it out. The text before the first `##` is the intro. Then come these `##` headings, in this order: `Det här behövs`, `Checklista`, `Visa hur på GitHub`, `Visa hur i VS Code`, `Visa kommandot i terminalen`, `I par`, `Om något blir fel` (order changed 2026-12-05, see the addition at the end). Only the title, `Checklista` and the link to the handbook are required. Headings that are there must be spelled right and come in order.
 - **The last line is a link to the handbook**, for example `[Läs mer om fork i handboken](../../../../handbooks/github-guide.md#fork)`. The panel shows it as "read more".
 - **Markers at the end of a checklist line**, as HTML comments, so they are invisible on GitHub and in Word:
   - `<!-- git: name -->`: the app checks the line off when it sees it in Git (a round, blue checkmark). The names are `GIT_CHECKS` in `src/modules/github-guide/git/checks.js`: `fork`, `pages`, `branch`, `commit`, `push`, `merge`, `pull` and `revert`. `branch` and `merge` may carry one word from the branch name, `<!-- git: merge soup -->`, for a mission with more than one branch (see the addition below).
@@ -68,3 +68,12 @@ Screenshots live only in the handbook (the panel shows no pictures), in `handboo
 ## Addition 2026-12-03: changing a checklist after the course has started
 
 The participant's own checkmarks are stored as the index of the line in the checklist (`missions:<world>` in `localStorage`). A line added, removed or moved shifts every checkmark after it, so a participant's square checkmarks can land on the wrong lines. Change the checklists freely before a course starts. After that, add new lines at the end, or accept that participants check some lines again. Stable ids per line were considered and left out: they add syntax to every line for a problem that only shows up when a running course gets a new version.
+
+## Addition 2026-12-05: Visa hur på GitHub, and where: home
+
+From ADR 0007.
+
+- **`## Visa hur på GitHub`** is a fold for steps taken on github.com, before `Visa hur i VS Code`. Mission 1 uses it.
+- **The folds come right after the checklist.** The order is now `Checklista`, `Visa hur på GitHub`, `Visa hur i VS Code`, `Visa kommandot i terminalen`, `I par`, `Om något blir fel`, in the file and in the panel. Before, `I par` came first and the folds lay at the bottom, where the tester never found them.
+- **`<!-- where: home -->`** marks a line that is done on the participant's computer. When mission 1 is ticked in advance on the computer, such a line is left empty. `npm run check` accepts no other value.
+- **`> **I uppdragen:**` paragraphs name the mission without a link.** The handbook links to the app on the original's site once, last in Om handboken. The mission files are for the app; on GitHub they are a readable copy.

@@ -21,10 +21,6 @@ Uppdrag 2 klart. VS Code med din fork öppen, på `main`, och sidan igång med `
 - Välj vilken special som ska gälla, spara, klicka `+` vid filen under Merge Changes och gör en commit <!-- git: merge pie --> <!-- show: special -->
 - Skicka upp `main` med Sync Changes och se specialen på din sida
 
-## I par
-
-Frivilligt. Den ena bjuder in den andra som collaborator i sin fork (Settings → Collaborators). Var och en gör sin branch på sin dator och skickar upp den. Sedan mergar ni dem med två pull requests. Den som mergar den andra får konflikten och löser den med Resolve conflicts på GitHub. Se [Merge conflict på GitHub](../../../../handbooks/github-guide.md#på-github).
-
 ## Visa hur i VS Code
 
 Båda brancherna ska utgå från `main`. Kontrollera därför att det står `main` nere till vänster innan du skapar en branch.
@@ -55,6 +51,10 @@ git add src/my/github-guide/{myFile}
 git commit --no-edit
 git push
 ```
+
+## I par
+
+Frivilligt. Den ena bjuder in den andra som collaborator i sin fork (Settings → Collaborators). Var och en gör sin branch på sin dator och skickar upp den. Sedan mergar ni dem med två pull requests. Den som mergar den andra får konflikten och löser den med Resolve conflicts på GitHub. Se [Merge conflict på GitHub](../../../../handbooks/github-guide.md#på-github).
 
 ## Om något blir fel
 

@@ -30,3 +30,12 @@ export function isMissionDone(entry, progress, isChecked) {
 export function allMissionsDone(missions, progress, isChecked) {
   return missions.length > 0 && missions.every((entry) => isMissionDone(entry, progress, isChecked));
 }
+
+// The lines ticked in advance when the participant arrives at home on
+// their computer (ADR 0007): their own lines, not the ones the app sees
+// in Git, and not the ones marked <!-- where: home -->.
+export function prefilledLines(mission) {
+  return mission.checklist
+    .map((item, index) => (!item.git && item.where !== 'home' ? index : null))
+    .filter((index) => index !== null);
+}

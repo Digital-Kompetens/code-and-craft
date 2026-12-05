@@ -72,6 +72,7 @@ const CHECKS = {
   fork: (data) => isFork(data),
 
   // The participant's own published page: built on GitHub from a fork.
+  // Not used in a mission since ADR 0007; the hosts still react to it.
   pages: (data) => data.source === 'build' && isFork(data),
 
   // A branch for the world on this computer (with the word, if given).

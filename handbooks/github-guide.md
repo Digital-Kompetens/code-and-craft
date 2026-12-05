@@ -29,8 +29,6 @@ Handboken förklarar Git och GitHub: vad det är, hur du gör och vad du kan tes
 
 Exemplen kommer från **code-and-craft**, en träningsapp för den som lär sig koda, men förklaringarna gäller i alla projekt. I appen väljer du en av tre **världar**: Baren vid bältets ände, Värdshuset Halva Draken eller Kafé Paradox. Det gör att du kan välja den miljö du gillar mest samt gör det möjligt att öva flera gånger i samma projekt. Du övar genom att ändra skylten, menyn och dagens special i din egen kopia av appen, och ändringarna syns på sidan. Ett antal uppdrag leder dig från en egen kopia till din första merge conflict, och appen bockar av det den ser i Git medan du får bocka av det den inte ser i Git.
 
-Du kan se hur appen ser ut på [digital-kompetens.github.io/code-and-craft](https://digital-kompetens.github.io/code-and-craft/). Vill du öva på det du läser här, börja med [uppdrag 1, Eget ställe](../src/modules/github-guide/missions/01-own-place.md). Uppdragen bygger på varandra, så ta dem i tur och ordning första gången. Inget uppdrag är låst: du kan gå tillbaka, göra om ett uppdrag eller öva på det du vill. Bockarna i appen gäller för den värld du har valt, så du kan göra uppdragen en gång i varje värld.
-
 > **I uppdragen:** stycken som börjar så här gäller bara den som gör uppdragen i appen. Gör du inte uppdragen kan du hoppa över dem.
 
 Avsnitten kommer i samma ordning som du stöter på dem i uppdragen. Du kan läsa uppifrån och ned eller hoppa direkt till det du undrar över.
@@ -42,6 +40,8 @@ Huvudtexten förutsätter att du kan grunderna i kod. Resten ligger i rutor som 
 - **Mer om …** går djupare, för den som är nyfiken.
 
 Sist i handboken finns lathundar för branchnamn och Git-kommandon, och en tabell över vanliga problem och vad du kan testa.
+
+Vill du öva på det du läser här, öppna [appen på originalets sida](https://digital-kompetens.github.io/code-and-craft/) och klicka Uppdrag. Uppdrag 1 gör du där, och resten i appen på din dator. Inget är låst, så du kan gå tillbaka, göra om ett uppdrag eller öva på det du vill. Uppdragen bygger på varandra, så första gången är det bra att ta dem i ordning. Bockarna gäller för den värld du har valt, så du kan göra uppdrag 2–5 en gång i varje värld.
 
 ## Första gången?
 
@@ -161,7 +161,7 @@ Med en clone av originalet arbetar du direkt i någon annans repo. Hämta uppdat
 
 Med en mall får du ett eget repo, men ingen koppling till originalet, så där kommer inga uppdateringar.
 
-> **I uppdragen:** du gör en fork av code-and-craft. Testa det i [uppdrag 1, Eget ställe](../src/modules/github-guide/missions/01-own-place.md).
+> **I uppdragen:** du gör en fork av code-and-craft. Testa det i uppdrag 1, Eget ställe.
 
 ## Actions och Pages
 
@@ -192,7 +192,7 @@ En fork har kvar originalets länk under About, till höger på repots förstasi
 
 **Varför syns inte min ändring på sidan?** Sidan visar bara det som finns i `main` på GitHub. En ändring syns när den är i en commit, har kommit upp till GitHub och har kommit in i `main`, och när Actions är klar.
 
-> **I uppdragen:** din fork ligger på `https://github.com/ANVÄNDARNAMN/code-and-craft`, och din sida får adressen `https://ANVÄNDARNAMN.github.io/code-and-craft/`. Det är repot på ditt eget konto du arbetar i, inte originalet, `Digital-Kompetens/code-and-craft`. Testa det i [uppdrag 1, Eget ställe](../src/modules/github-guide/missions/01-own-place.md).
+> **I uppdragen:** din fork ligger på `https://github.com/ANVÄNDARNAMN/REPONAMN`, och din sida får adressen `https://ANVÄNDARNAMN.github.io/REPONAMN/`. REPONAMN är namnet du gav din fork. Det är repot på ditt eget konto du arbetar i, inte originalet, `Digital-Kompetens/code-and-craft`. Testa det i uppdrag 1, Eget ställe.
 
 ## Clone
 
@@ -259,7 +259,7 @@ code .
 
 </details>
 
-> **I uppdragen:** du gör clone av din fork och startar sidan. Testa det i [uppdrag 2, Första skiftet](../src/modules/github-guide/missions/02-first-change.md).
+> **I uppdragen:** du gör clone av din fork och startar sidan i slutet av uppdrag 1, Eget ställe.
 
 ## Var finns vad?
 
@@ -276,7 +276,7 @@ När du gör uppdragen finns samma app på flera ställen. De ser likadana ut, s
 
 Du ändrar på datorn och skickar upp ändringen till din fork med push. Därifrån bygger Actions din publicerade sida från `main`. Originalet påverkas aldrig av det du gör.
 
-> **I uppdragen:** dina egna bockar i appen sparas för varje adress, så de är olika på din dator och på din publicerade sida. Appens statusrad visar var du är: står det Publicerad sida tittar du på en sida på GitHub. Du byter till din egen sida i [uppdrag 1, Eget ställe](../src/modules/github-guide/missions/01-own-place.md) och till sidan på datorn i [uppdrag 2, Första skiftet](../src/modules/github-guide/missions/02-first-change.md).
+> **I uppdragen:** dina egna bockar i appen sparas för varje adress, och varje adress har ett eget jobb. På originalets sida gör du uppdrag 1. Din publicerade sida visar resultatet, och där finns inga uppdrag. På din dator, `localhost:5173`, gör du resten. En ruta överst i panelen visar var du är. Appens statusrad säger också var du är: står det Publicerad sida tittar du på en sida på GitHub.
 
 ## Din fil i src/my
 
@@ -306,7 +306,7 @@ En **kommentar** börjar med `//`. Den är till för den som läser koden och sy
 
 </details>
 
-> **I uppdragen:** du ändrar en sträng i din världs fil. Testa det i [uppdrag 2, Första skiftet](../src/modules/github-guide/missions/02-first-change.md).
+> **I uppdragen:** du ändrar en sträng i din världs fil. Testa det i uppdrag 2, Första skiftet.
 
 ## Commit och push
 
@@ -415,7 +415,7 @@ På Windows sparar Git inloggningen i Windows Autentiseringshanteraren (Credenti
 
 På Windows kan Git skriva något i stil med `LF will be replaced by CRLF the next time Git touches it`. Det handlar om hur radslut sparas, och Windows gör det på ett annat sätt än Mac och Linux. Det är ofarligt och du behöver inte göra något.
 
-> **I uppdragen:** i uppdrag 2 gör du commit och push direkt till `main` i din fork, så att ändringen syns på din sida med en gång. I riktiga projekt arbetar man på en branch, och det gör du från uppdrag 3. Testa det i [uppdrag 2, Första skiftet](../src/modules/github-guide/missions/02-first-change.md).
+> **I uppdragen:** i uppdrag 2 gör du commit och push direkt till `main` i din fork, så att ändringen syns på din sida med en gång. I riktiga projekt arbetar man på en branch, och det gör du från uppdrag 3. Testa det i uppdrag 2, Första skiftet.
 
 ## Branch
 
@@ -431,7 +431,7 @@ I riktiga projekt gör man nästan allt på en branch, och `main` är det som fu
 
 Ett vanligt sätt är att börja med vad branchen gör, följt av ett snedstreck: `feature/` för något nytt och `fix/` för en rättelse. Använd små bokstäver och bindestreck i stället för mellanslag: `feature/bar-special`. Fler förled finns i [Lathund: branchnamn](#lathund-branchnamn).
 
-> **I uppdragen:** världens namn ska stå i branchnamnet, som ett eget ord: `bar`, `inn` eller `cafe`. Till exempel `feature/bar-special` eller `fix/inn-menu`. Historiken är gemensam för alla tre världar, och appen ser på namnet vilken värld branchen hör till. Utan världen i namnet kan appen inte bocka av rätt uppdrag. Stora och små bokstäver spelar ingen roll, men namnet måste stå som ett eget ord: `bar-test` fungerar, `foobar` gör det inte. Testa det i [uppdrag 3, Egen branch](../src/modules/github-guide/missions/03-own-branch.md).
+> **I uppdragen:** världens namn ska stå i branchnamnet, som ett eget ord: `bar`, `inn` eller `cafe`. Till exempel `feature/bar-special` eller `fix/inn-menu`. Historiken är gemensam för alla tre världar, och appen ser på namnet vilken värld branchen hör till. Utan världen i namnet kan appen inte bocka av rätt uppdrag. Stora och små bokstäver spelar ingen roll, men namnet måste stå som ett eget ord: `bar-test` fungerar, `foobar` gör det inte. Testa det i uppdrag 3, Egen branch.
 
 <details>
 <summary>Samma sak i terminalen</summary>
@@ -531,7 +531,7 @@ Utan `--no-edit` öppnar Git en textredigerare för meddelandet. Ser du rader so
 | I senaste commiten, men inte på GitHub | Undo Last Commit | Commiten tas bort, ändringen ligger kvar |
 | På GitHub | Revert | En ny commit som tar bort ändringen |
 
-> **I uppdragen:** du testar Discard Changes och Undo Last Commit i [uppdrag 3, Egen branch](../src/modules/github-guide/missions/03-own-branch.md) och Revert i [uppdrag 4, Hoppsan](../src/modules/github-guide/missions/04-oops.md).
+> **I uppdragen:** du testar Discard Changes och Undo Last Commit i uppdrag 3, Egen branch och Revert i uppdrag 4, Hoppsan.
 
 ## Pull request och merge
 
@@ -549,7 +549,7 @@ En **pull request** (PR) är ett förslag: "ta in ändringarna från den här br
 
 Efter merge kan GitHub visa knappen Delete branch. Det är ofarligt att ta bort branchen: allt finns kvar i `main`, och knappen Restore branch tar tillbaka den.
 
-> **I uppdragen:** du gör PR:er i din egen fork, från din branch till din egen `main`. Både base och compare ska vara ditt repo, och uppdraget har en färdig länk till PR-sidan. Står det `Digital-Kompetens/code-and-craft` vid base repository, byt till ditt eget repo. Originalet tar ändå bara emot PR:er från dem som arbetar med det. Testa det i [uppdrag 4, Hoppsan](../src/modules/github-guide/missions/04-oops.md).
+> **I uppdragen:** du gör PR:er i din egen fork, från din branch till din egen `main`. Både base och compare ska vara ditt repo, och uppdraget har en färdig länk till PR-sidan. Står det `Digital-Kompetens/code-and-craft` vid base repository, byt till ditt eget repo. Originalet tar ändå bara emot PR:er från dem som arbetar med det. Testa det i uppdrag 4, Hoppsan.
 
 ### De tre sätten att merga
 
@@ -600,7 +600,7 @@ Fetch och Pull finns under de tre prickarna (More Actions) i Source Control. Syn
 
 I Settings finns Git: Autofetch, som gör Fetch med jämna mellanrum. Den är avstängd från början.
 
-> **I uppdragen:** appen ser bara det som Git på din dator vet om GitHub. En push syns direkt. Men en merge som har gjorts på GitHub syns först när du har gjort Fetch eller Pull. Testa det i [uppdrag 4, Hoppsan](../src/modules/github-guide/missions/04-oops.md).
+> **I uppdragen:** appen ser bara det som Git på din dator vet om GitHub. En push syns direkt. Men en merge som har gjorts på GitHub syns först när du har gjort Fetch eller Pull. Testa det i uppdrag 4, Hoppsan.
 
 <details>
 <summary>Samma sak i terminalen</summary>
@@ -645,7 +645,7 @@ Har en pull request en konflikt står det "This branch has conflicts that must b
 
 Knappen finns bara för enkla konflikter. Är den grå får du lösa konflikten i VS Code.
 
-> **I uppdragen:** två branches ändrar samma special. Testa det i [uppdrag 5, Bråk om specialen](../src/modules/github-guide/missions/05-special-dispute.md).
+> **I uppdragen:** två branches ändrar samma special. Testa det i uppdrag 5, Bråk om specialen.
 
 <details>
 <summary>Samma sak i terminalen</summary>

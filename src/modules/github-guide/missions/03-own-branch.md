@@ -2,7 +2,7 @@
 
 > Platshållare: `{world}` är din värld (`bar`, `inn` eller `cafe`) och `{myFile}` är din fil (`my-bar.js`, `my-inn.js` eller `my-cafe.js`). I appen står rätt namn redan ifyllt.
 
-Du provar en ny rätt på en egen branch, så att `main` inte påverkas förrän du är nöjd. På vägen testar du två sätt att ångra: Undo Last Commit, som tar tillbaka en commit, och Discard Changes, som slänger en ändring som inte är i en commit än.
+Du provar en ny rätt på en egen branch, så att `main` inte påverkas förrän du är nöjd. På vägen testar du två sätt att ångra: Undo Last Commit, som tar tillbaka en commit, och Discard Changes, som slänger en ändring som inte är i en commit än. Osäker på ett steg? Visa hur ligger direkt under listan, steg för steg.
 
 ## Det här behövs
 

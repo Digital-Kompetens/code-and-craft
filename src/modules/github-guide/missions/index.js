@@ -19,9 +19,12 @@ export const missionSources = Object.keys(files)
   .map((path) => ({ id: path.replace(/^\.\//, '').replace(/\.md$/, ''), source: files[path] }));
 
 // The missions where the explanation of the checkmarks is shown above
-// the checklist: the first one (fork and pages are checked off on your
-// own page), the first one on your own computer, and a reminder later.
+// the checklist: the first one (where you arrive at the original and at
+// home), the first one done at home, and a reminder later.
 export const LEGEND_ON = ['01-own-place', '02-first-change', '04-oops'];
+
+// The mission ticked in advance on the participant's computer (ADR 0007).
+export const PREFILLED_MISSION = '01-own-place';
 
 // The handbook on GitHub. In version 1.0 the panel links there.
 // The original's owner and name come from package.json.

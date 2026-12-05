@@ -175,6 +175,9 @@ for (const file of missionFiles) {
     if (item.show && !XRAY_NAMES.includes(item.show)) {
       add(`<!-- show: ${item.show} --> finns inte. Röntgensyn kan visa: ${XRAY_NAMES.join(', ')}.`);
     }
+    if (item.where && item.where !== 'home') {
+      add(`<!-- where: ${item.where} --> finns inte. Det enda som finns är <!-- where: home -->.`);
+    }
     if (!item.git) continue;
     const { name, word, extra } = parseCheck(item.git);
     if (!GIT_CHECKS.includes(name)) {
