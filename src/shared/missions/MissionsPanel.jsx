@@ -341,7 +341,12 @@ export default function MissionsPanel({
                   <button type="button" onClick={() => goTo(i)} aria-current={i === currentIndex ? 'step' : undefined}>
                     <span className="mp-all-n">{i + 1}</span>
                     <span>{m.mission.title}</span>
-                    {missionDone(m) && <span className="mp-all-done">klart</span>}
+                    {missionDone(m) && (
+                      <span className="mp-all-done">
+                        <span aria-hidden="true">✓</span>
+                        <span className="sr-only">klart</span>
+                      </span>
+                    )}
                   </button>
                 </li>
               ))}

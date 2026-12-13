@@ -504,13 +504,15 @@
   width: 1.5em;
 }
 
+/* A done mission gets a green checkmark, the same green as the
+   participant's own checkmarks. The shape carries the meaning, and a
+   screen reader hears "klart". */
 .mp-all-done {
   margin-left: auto;
-  font-size: 14px;
+  font-size: 24px;
+  line-height: 1;
   font-weight: 700;
-  border: 1.5px solid var(--mp-ink);
-  border-radius: 6px;
-  padding: 2px 8px;
+  color: var(--mp-self);
 }
 
 /* ---------- Status line, like the bottom left corner of VS Code ---------- */

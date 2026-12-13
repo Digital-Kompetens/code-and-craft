@@ -14,6 +14,7 @@
     { "module": "github-guide", "out": "github-authorize-vscode.png", "source": "auth_github_vscode.JPG", "width": 700 },
     { "module": "github-guide", "out": "github-authorize-git-credential-manager.png", "source": "git_auth_github.JPG", "width": 700 },
     { "module": "github-guide", "out": "vscode-error-cant-push.png", "source": "vscode_error_first_commit.JPG", "width": 700 },
-    { "module": "github-guide", "out": "vscode-status-bar-sync.png", "source": "vscode_main_sync.JPG", "scale": 2 }
+    { "module": "github-guide", "out": "vscode-status-bar-sync.png", "source": "vscode_main_sync.JPG", "scale": 2 },
+    { "module": "github-guide", "out": "vscode-merge-conflict.png", "source": "vscode_merge_conflict_2.jpg", "view": 1917, "crop": [0, 452, 1380, 672], "marks": [[62, 486, 815, 507], [62, 514, 1348, 562], [62, 592, 1348, 645]] }
   ]
 }

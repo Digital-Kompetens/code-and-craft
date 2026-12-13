@@ -462,7 +462,7 @@ Nästan allt i Git går att ångra. Undantaget är ändringar som inte är i en 
 
 ### Discard Changes
 
-Slänger ändringarna i en fil och tar tillbaka hur den såg ut i senaste commit. Högerklicka på filen under Changes i Source Control och välj Discard Changes.
+Slänger ändringarna i en fil och tar tillbaka hur den såg ut i senaste commit. Håll musen över filen under Changes i Source Control och klicka på den böjda pilen, eller högerklicka på filen och välj Discard Changes. VS Code frågar om du är säker.
 
 Det du slänger går inte att få tillbaka. En fil som är helt ny, och aldrig har varit i en commit, tas bort.
 
@@ -512,6 +512,8 @@ VS Code har ingen knapp för revert. Det finns två sätt:
 
 - **På GitHub:** öppna en pull request som är mergad (se [Pull request och merge](#pull-request-och-merge)). Knappen Revert står på raden där det står att den mergades, till exempel "merged commit … into main". Den skapar en ny pull request med reverten, och den mergar du som vanligt. Knappen finns bara för pull requests som har mergats på GitHub. Du hittar en mergad pull request under fliken Pull requests, filtret Closed.
 
+  När du klickar Revert skapar GitHub direkt en branch med reverten, till exempel `revert-1-feature/bar-menu`, där siffran är numret på pull requesten. Går du från sidan innan du har skapat pull requesten kan knappen vara borta när du kommer tillbaka. Branchen finns kvar: fliken Pull requests → New pull request, och välj den vid compare.
+
   ![En mergad pull request på GitHub. Markering 1: knappen Revert på raden merged commit into main.](images/github-guide/github-revert-button.png)
 - **I terminalen:** se rutan nedan. Där kan du ångra vilken commit som helst.
 
@@ -558,7 +560,7 @@ En **pull request** (PR) är ett förslag: "ta in ändringarna från den här br
 
 Efter merge kan GitHub visa knappen Delete branch. Det är ofarligt att ta bort branchen: allt finns kvar i `main`, och knappen Restore branch tar tillbaka den.
 
-> **I uppdragen:** du gör PR:er i din egen fork, från din branch till din egen `main`. Både base och compare ska vara ditt repo, och uppdraget har en färdig länk till PR-sidan. Står det `Digital-Kompetens/code-and-craft` vid base repository, byt till ditt eget repo. Originalet tar ändå bara emot PR:er från dem som arbetar med det. Testa det i uppdrag 4, Hoppsan.
+> **I uppdragen:** du gör PR:er i din egen fork, från din branch till din egen `main`. Både base och compare ska vara ditt repo. GitHub föreslår `Digital-Kompetens/code-and-craft` vid base repository, så byt till ditt eget repo. Originalet tar ändå bara emot PR:er från dem som arbetar med det. Testa det i uppdrag 4, Hoppsan.
 
 ### De tre sätten att merga
 
@@ -644,7 +646,13 @@ Byt till branchen som ska ta emot ändringarna. Klicka på de tre prickarna (Mor
 - Accept Incoming Change: ta den som kommer in.
 - Accept Both Changes: behåll båda och rätta själv.
 
-Välj och spara filen. Klicka sedan på `+` vid filen under Merge Changes och gör en commit. Då är mergen klar.
+![En merge conflict i VS Code. Markering 1: knapparna Accept Current Change, Accept Incoming Change, Accept Both Changes och Compare Changes. Markering 2: Current, det som finns i main, specialen soppa. Markering 3: Incoming, det som kommer in från feature/cafe-pie, specialen paj.](images/github-guide/vscode-merge-conflict.png)
+
+Välj och spara filen. Klicka sedan på `+` vid filen under Merge Changes och på Continue, som gör commiten. Då är mergen klar. I äldre versioner av VS Code heter knappen Commit.
+
+Medan konflikten pågår visar sidan på din dator en röd ruta, eftersom markeringarna inte är giltig kod. Den försvinner när du har valt och sparat.
+
+Nere till höger i filen finns knappen Resolve in Merge Editor. Den öppnar en vy med tre rutor: det som kommer in, det du har och resultatet längst ner. Där väljer du med Accept Incoming eller Accept Current, eller skriver själv i resultatet, och klickar Complete Merge. Det gör samma sak som knapparna i filen.
 
 Vill du avbryta och börja om: öppna Command Palette och välj Git: Abort Merge.
 
@@ -759,6 +767,7 @@ Använd små bokstäver och bindestreck. I uppdragen ska världens namn stå som
 | `git`, `node` eller `npm` känns inte igen i terminalen | Installera programmet och starta om VS Code | [Första gången?](#första-gången) |
 | GitHub säger "Email domain could not be verified" när du skapar konto | Använd en annan adress än Outlook eller Hotmail | [Skapa ett konto på GitHub](#skapa-ett-konto-på-github) |
 | Webbläsaren visar en röd ruta efter att du har sparat | Skriv `npm run check` i terminalen. Den säger vilken rad det gäller | [Din fil i src/my](#din-fil-i-srcmy) |
+| Sidan på din dator visar inte en ändring efter Pull, merge, Undo eller Discard | Ladda om sidan med F5 | [Starta sidan på din dator](#starta-sidan-på-din-dator) |
 | Fliken Actions visar en text om att workflows inte körs | Klicka på knappen och slå på Actions | [Actions och Pages](#actions-och-pages) |
 | Ändringen syns inte på din sida på GitHub | Kontrollera att den finns i `main` på GitHub och att körningen i Actions är klar | [Actions och Pages](#actions-och-pages) |
 | Körningen i Actions har ett rött kryss | Klicka på körningen och läs felet | [Actions och Pages](#actions-och-pages) |
@@ -775,7 +784,7 @@ Använd små bokstäver och bindestreck. I uppdragen ska världens namn stå som
 | Appen har inte bockat av en merge du har gjort på GitHub | Gör Fetch eller Pull | [Fetch, Pull och Sync](#fetch-pull-och-sync) |
 | Appen bockar inte av din branch | Kontrollera att världens namn står i branchnamnet | [Namn på branches](#namn-på-branches) |
 | PR:en ska till `Digital-Kompetens/code-and-craft` | Byt base repository till ditt eget repo | [Pull request och merge](#pull-request-och-merge) |
-| Knappen Revert syns inte | PR:en har inte mergats på GitHub. Använd terminalen | [Revert](#revert) |
+| Knappen Revert syns inte | Har du redan klickat på den: gör en pull request från `revert-…`-branchen. Annars har PR:en inte mergats på GitHub. Använd terminalen | [Revert](#revert) |
 | `git revert` säger att commiten är en merge | Lägg till `-m 1` | [Revert](#revert) |
 | Du har gjort en commit på fel branch | Gör Undo Last Commit, byt branch och gör en commit igen | [Undo Last Commit](#undo-last-commit) |
 | En textredigerare med rader som börjar med `~` öppnas i terminalen | Tryck Esc, skriv `:wq` och tryck Enter | [Revert](#revert) |
