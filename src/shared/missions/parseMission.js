@@ -16,8 +16,8 @@ export const SECTIONS = [
   { heading: 'Visa hur på GitHub', key: 'github' },
   { heading: 'Visa hur i VS Code', key: 'vscode' },
   { heading: 'Visa kommandot i terminalen', key: 'terminal' },
-  { heading: 'I par', key: 'pair' },
   { heading: 'Om något blir fel', key: 'trouble' },
+  { heading: 'I par', key: 'pair' },
 ];
 
 // The quote right after the title that explains {world} and {myFile}.

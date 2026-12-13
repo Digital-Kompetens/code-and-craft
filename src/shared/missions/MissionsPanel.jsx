@@ -86,6 +86,19 @@ function HandbookBox({ link, resolveLink, handbookUrl }) {
   );
 }
 
+// A checklist line. An optional line starts with "Frivilligt" in bold, so
+// that it stands out by more than its words. It does not count toward
+// done, and the legend says so.
+function LineText({ item, resolveLink }) {
+  const optional = item.optional && item.text.match(/^(Frivilligt:?)\s*/);
+  if (!optional) return <Inline text={item.text} resolveLink={resolveLink} />;
+  return (
+    <>
+      <b>{optional[1]}</b> <Inline text={item.text.slice(optional[0].length)} resolveLink={resolveLink} />
+    </>
+  );
+}
+
 function Legend({ onOk }) {
   return (
     <div className="mp-legend" role="note">
@@ -94,7 +107,7 @@ function Legend({ onOk }) {
       <span className="mp-box mp-self is-done" aria-hidden="true">✓</span>
       <span><b>Fyrkantig grön bock:</b> bockas av för hand. Du kan alltid ta bort den.</span>
       <span className="mp-legend-note">
-        Dina egna bockar sparas i den här webbläsaren, för just den här adressen. Uppdrag 1 bockar du av
+        Rader som börjar med <b>Frivilligt</b> räknas inte till klart. Dina egna bockar sparas i den här webbläsaren, för just den här adressen. Uppdrag 1 bockar du av
         på originalets sida, och resten på din dator. Där bockar appen av uppdrag 1 åt dig. De blå räknar
         appen ut varje gång. Alla bockar gäller
         för den värld du har valt, så du kan göra uppdrag 2–5 en gång i varje värld.
@@ -341,7 +354,12 @@ export default function MissionsPanel({
                   <button type="button" onClick={() => goTo(i)} aria-current={i === currentIndex ? 'step' : undefined}>
                     <span className="mp-all-n">{i + 1}</span>
                     <span>{m.mission.title}</span>
-                    {missionDone(m) && <span className="mp-all-done">klart</span>}
+                    {missionDone(m) && (
+                      <span className="mp-all-done">
+                        <span aria-hidden="true">✓</span>
+                        <span className="sr-only">klart</span>
+                      </span>
+                    )}
                   </button>
                 </li>
               ))}
@@ -416,8 +434,7 @@ export default function MissionsPanel({
                       {state === 'git' ? <GitIcon /> : state === 'self' ? '✓' : ''}
                     </button>
                     <span className="mp-t" id={textId}>
-                      {item.optional && <span className="sr-only">Frivilligt. </span>}
-                      <Inline text={item.text} resolveLink={resolveLink} />
+                      <LineText item={item} resolveLink={resolveLink} />
                     </span>
                     {item.show && showWhere?.can(item.show) && (
                       <button
@@ -439,11 +456,14 @@ export default function MissionsPanel({
             </ul>
 
             {/* Visa hur right under the list, so it is found when a step is
-                unclear (ADR 0007). Then I par, visible, and last Om något blir fel. */}
+                unclear (ADR 0007). Then Om något blir fel, so all the help
+                lies together, and last I par, visible. */}
             <Folds entry={entry} keys={HOW_TO} resolveLink={resolveLink} />
+            <Folds entry={entry} keys={TROUBLE} resolveLink={resolveLink} />
 
-            {/* Doing the mission with someone else: visible, not folded,
-                so that nobody has to look for it under Om något blir fel. */}
+            {/* Doing the mission with someone else: an optional extra after
+                the help, visible and not folded. The checklist ends with a
+                Frivilligt line that points here (ADR 0002). */}
             {entry.mission.sections.pair && (
               <div className="mp-info mp-pair">
                 <PairIcon />
@@ -453,8 +473,6 @@ export default function MissionsPanel({
                 </div>
               </div>
             )}
-
-            <Folds entry={entry} keys={TROUBLE} resolveLink={resolveLink} />
 
             {/* Reading on comes last: the help for getting stuck (Visa hur,
                 Om något blir fel) is right under the list, and the handbook

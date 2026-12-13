@@ -4,8 +4,9 @@
 // A mission marks a checklist line with <!-- git: name --> and the
 // missions panel asks isChecked(name, data, worldId). The names below
 // are the whole list; scripts/check-content.js warns about any other.
-// branch and merge may carry one word from the branch name,
-// <!-- git: branch soup -->, when a mission has more than one branch.
+// branch, push and merge may carry one word from the branch name,
+// <!-- git: branch soup -->, when a mission has more than one branch or
+// a check that is already done for the world.
 //
 // Every check is per world, with the rules in world-of.js, so a branch
 // made in the bar never checks off a mission in the inn.
@@ -16,7 +17,7 @@
 // =====================================================================
 
 import { commitsByHash, reachableFrom, tipOf, mergedIn } from '../../../shared/git/history.js';
-import { worldBranches, worldCommits, commitBelongsTo, words } from './world-of.js';
+import { worldBranches, worldCommits, commitBelongsTo, branchBelongsTo, words } from './world-of.js';
 import { isOriginalOwner } from '../../../shared/original-repo.js';
 
 // The merge commits that brought one of the world's commits into the
@@ -67,6 +68,23 @@ function mergedByWord(data, worldId, word, byHash) {
   );
 }
 
+// "push menu": the branch with the word is on GitHub. Either GitHub has
+// a branch for the world with the word, or the branch here has commits
+// of its own and its newest commit is on GitHub. The second keeps the
+// check after the pull request is merged and the branch is deleted on
+// GitHub. Plain push is already done after mission 2, so mission 4 needs
+// the word to see Publish Branch.
+function pushedByWord(data, worldId, word, byHash) {
+  const onGitHubBranch = (data.remoteBranches ?? []).some(
+    (branch) => branchBelongsTo(branch.name, worldId) && words(branch.name).includes(word),
+  );
+  if (onGitHubBranch) return true;
+  const onGitHub = reachableFrom(data, (data.remoteBranches ?? []).map((branch) => branch.hash), byHash);
+  return namedBranches(data, worldId, word).some(
+    (branch) => branch.start && branch.start !== branch.hash && onGitHub.has(branch.hash),
+  );
+}
+
 const CHECKS = {
   // The repo is a fork, not the original.
   fork: (data) => isFork(data),
@@ -82,7 +100,9 @@ const CHECKS = {
   commit: (data, worldId) => worldCommits(data, worldId).length > 0,
 
   // A commit for the world is on GitHub, on any branch.
-  push: (data, worldId, byHash) => {
+  // With a word, see pushedByWord above.
+  push: (data, worldId, byHash, word) => {
+    if (word) return pushedByWord(data, worldId, word, byHash);
     const tips = (data.remoteBranches ?? []).map((branch) => branch.hash);
     const onGitHub = reachableFrom(data, tips, byHash);
     return worldCommits(data, worldId).some((commit) => onGitHub.has(commit.hash));
@@ -117,7 +137,7 @@ const CHECKS = {
 export const GIT_CHECKS = Object.keys(CHECKS);
 
 // The checks that may carry a word from the branch name.
-export const GIT_CHECKS_WITH_WORD = ['branch', 'merge'];
+export const GIT_CHECKS_WITH_WORD = ['branch', 'push', 'merge'];
 
 // "branch soup" -> { name: 'branch', word: 'soup' }
 export function parseCheck(spec) {

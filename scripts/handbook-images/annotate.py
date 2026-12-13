@@ -20,8 +20,11 @@ wide, so they can be read off a scaled-down copy of the screenshot. They
 are scaled to the real size. A box is [left, top, right, bottom].
 
 The frames are dark red (#b00020, 7.2:1 against white) with a white edge
-and a number in a circle, so they do not rely on colour alone. The
-handbook's alt text says what each number marks.
+and a number in a circle, so they do not rely on colour alone. Numbers
+are for steps taken in that order. A picture that names parts, with no
+order, gives letters instead: "labels": ["A", "B", "C"]. A picture with
+one mark gets a frame without a number. The handbook has a line under
+every picture that says what each mark is.
 """
 
 import json
@@ -74,16 +77,22 @@ def make(entry, sources):
 
     draw = ImageDraw.Draw(image)
     number_font = font(20)
-    for n, box in enumerate(entry.get("marks", []), 1):
+    # One mark needs no number: the frame says it all. More marks are
+    # numbered, or lettered when the picture names parts with no order.
+    marks = entry.get("marks", [])
+    labels = entry.get("labels") or ([""] if len(marks) == 1 else [str(n) for n in range(1, len(marks) + 1)])
+    for label, box in zip(labels, entry.get("marks", [])):
         x0, y0, x1, y1 = [(v - o) * scale for v, o in zip(real(box), crop[:2] * 2)]
         x0, y0, x1, y1 = x0 - 5, y0 - 5, x1 + 5, y1 + 5
         draw.rounded_rectangle((x0, y0, x1, y1), radius=6, outline=EDGE, width=7)
         draw.rounded_rectangle((x0, y0, x1, y1), radius=6, outline=FRAME, width=4)
+        if not label:
+            continue
         r = 15
         cx, cy = max(r + 2, x0 - 4), max(r + 2, y0 - 4)
         draw.ellipse((cx - r - 2, cy - r - 2, cx + r + 2, cy + r + 2), fill=EDGE)
         draw.ellipse((cx - r, cy - r, cx + r, cy + r), fill=FRAME)
-        draw.text((cx, cy), str(n), font=number_font, fill=EDGE, anchor="mm")
+        draw.text((cx, cy), label, font=number_font, fill=EDGE, anchor="mm")
 
     # 256 colours is plenty for a screenshot and keeps the file small.
     image = image.quantize(colors=256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)

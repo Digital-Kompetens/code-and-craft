@@ -169,9 +169,43 @@ test('pages: only on a page built from a fork', () => {
   assert.equal(isChecked('pages', data(ORIGINAL.owner, 'build'), 'bar'), false);
 });
 
-test('a word is only allowed on branch and merge', () => {
+test('a word is only allowed on branch, push and merge', () => {
   assert.deepEqual(parseCheck('merge  Soup'), { name: 'merge', word: 'soup', extra: false });
   assert.equal(isChecked('commit soup', { available: true, commits: [] }, 'bar'), false);
+});
+
+test('mission 4: push by word, kept after the branch is merged and deleted on GitHub', async () => {
+  const github = makeGitHub();
+  try {
+    const computer = github.clone();
+    const check = async (spec) => isChecked(spec, await readGitData(computer.dir, 'dev'), 'bar');
+
+    // An earlier push makes plain push true, but not push menu.
+    computer.write(BAR_FILE, "export default { specialOfTheDay: 'Soup' };\n");
+    computer.commit('Add soup as special');
+    computer.git('push', '--quiet');
+    assert.equal(await check('push'), true);
+
+    computer.git('switch', '--quiet', '-c', 'feature/bar-menu');
+    computer.write(BAR_FILE, "export default { menu: [{ name: 'Tea' }] };\n");
+    computer.commit('Add a dish to the menu');
+    assert.equal(await check('push menu'), false);
+
+    computer.git('push', '--quiet', '-u', 'origin', 'feature/bar-menu');
+    assert.equal(await check('push menu'), true);
+    assert.equal(await check('push soup'), false);
+    // A branch in another world never counts.
+    assert.equal(isChecked('push menu', await readGitData(computer.dir, 'dev'), 'inn'), false);
+
+    // Merged into main on GitHub, then the branch is deleted there.
+    const onGitHub = github.clone();
+    onGitHub.git('merge', '--quiet', '--no-ff', '-m', 'Merge pull request #1', 'origin/feature/bar-menu');
+    onGitHub.git('push', '--quiet', 'origin', 'main', ':feature/bar-menu');
+    computer.git('fetch', '--quiet', '--prune');
+    assert.equal(await check('push menu'), true);
+  } finally {
+    github.remove();
+  }
 });
 
 test('mission 5: branches and merges by word, also a fast-forward', async () => {

@@ -148,7 +148,9 @@ Du gör en fork med knappen Fork uppe till höger på repots sida. På sidan Cre
 - Repository name: lägg till något eget sist, till exempel ditt namn (`code-and-craft-kim`). Det kan vara vad som helst, så länge du ser att repot är ditt.
 - Copy the `main` branch only: låt rutan vara ikryssad. Då får du bara huvudspåret, `main`, och det räcker. Vad en branch är står under [Branch](#branch).
 
-![Sidan Create a new fork. Markering 1: rutan Copy the main branch only, ikryssad. Markering 2: knappen Create fork.](images/github-guide/fork-copy-main-only.png)
+![Sidan Create a new fork, med två markeringar.](images/github-guide/fork-copy-main-only.png)
+
+*__1__ Rutan Copy the `main` branch only, ikryssad. __2__ Knappen Create fork.*
 
 Det finns fler sätt att ta del av någon annans kod. Tabellen använder några ord som förklaras längre fram: en **clone** är en kopia av repot på din dator, att **pusha** är att skicka upp dina ändringar till GitHub, och en **pull request** är ett förslag om att ta in ändringar.
 
@@ -186,7 +188,9 @@ I en fork är Actions avstängt från början, så att ingen workflow startar in
 2. Gå till Settings → Pages. Under Build and deployment väljer du Source: GitHub Actions.
 3. Gå tillbaka till fliken Actions, välj workflowen som publicerar sidan och klicka Run workflow. I code-and-craft heter den "Deploy to GitHub Pages".
 
-![Fliken Actions i en fork. Markering 1: Deploy to GitHub Pages i listan till vänster, med Pull request checks under. Markering 2: knappen Run workflow. Markering 3: den gröna knappen Run workflow i rutan som öppnas.](images/github-guide/actions-run-workflow.png)
+![Fliken Actions i en fork, med tre markeringar.](images/github-guide/actions-run-workflow.png)
+
+*__1__ Deploy to GitHub Pages i listan till vänster, med Pull request checks under. __2__ Knappen Run workflow. __3__ Den gröna knappen Run workflow i rutan som öppnas.*
 
 I listan till vänster finns också Pull request checks. Den startar av sig själv när du öppnar en pull request, så den behöver du inte köra.
 
@@ -219,15 +223,21 @@ VS Code behöver logga in på GitHub för att kunna visa listan över dina repon
 
 I samma ordning som stegen:
 
-![Steg 2: VS Code frågar om tillägget GitHub får logga in. Markering 1: knappen Allow.](images/github-guide/vscode-sign-in-allow.png)
+![Steg 2: VS Code frågar om tillägget GitHub får logga in.](images/github-guide/vscode-sign-in-allow.png)
+
+*Ramen: knappen Allow.*
 
 ![Steg 3: sidan Authorize Visual Studio Code i webbläsaren, med vad VS Code får komma åt och knappen för att godkänna.](images/github-guide/github-authorize-vscode.png)
 
 ![Steg 3: rutan Connect to GitHub, med knapparna Sign in with your browser och Sign in with a code.](images/github-guide/vscode-connect-to-github.png)
 
-![Steg 4: VS Code listar dina repon. Markering 1: forken guiding-ligth/code-and-craft-my.](images/github-guide/vscode-clone-pick-repo.png)
+![Steg 4: VS Code listar dina repon.](images/github-guide/vscode-clone-pick-repo.png)
 
-![Steg 7: VS Code frågar Do you trust the authors of the files in this folder. Markering 1: knappen Yes, I trust the authors.](images/github-guide/vscode-trust-authors.png)
+*Ramen: forken `guiding-ligth/code-and-craft-my`.*
+
+![Steg 7: VS Code frågar Do you trust the authors of the files in this folder.](images/github-guide/vscode-trust-authors.png)
+
+*Ramen: knappen Yes, I trust the authors.*
 
 </details>
 
@@ -357,7 +367,9 @@ En ändring går igenom fyra steg innan den finns på GitHub:
 
 Source Control är ikonen med grenar i listen i kanten av VS Code. Filerna du har sparat ligger under Changes. När du klickar på `+` vid en fil flyttas den till Staged Changes. Klicka på en fil för att se vad som har ändrats.
 
-![Source Control i VS Code. Markering 1: ikonen Source Control. Markering 2: plustecknet vid filen under Changes. Markering 3: rutan för meddelandet. Markering 4: knappen Commit.](images/github-guide/vscode-source-control-commit.png)
+![Source Control i VS Code, med fyra markeringar.](images/github-guide/vscode-source-control-commit.png)
+
+*__1__ Ikonen Source Control. __2__ Plustecknet vid filen under Changes. __3__ Rutan för meddelandet. __4__ Knappen Commit.*
 
 Commit tar med det som ligger under Staged Changes. Har du valt en fil följer bara den med, och resten ligger kvar under Changes.
 
@@ -462,7 +474,7 @@ Nästan allt i Git går att ångra. Undantaget är ändringar som inte är i en 
 
 ### Discard Changes
 
-Slänger ändringarna i en fil och tar tillbaka hur den såg ut i senaste commit. Högerklicka på filen under Changes i Source Control och välj Discard Changes.
+Slänger ändringarna i en fil och tar tillbaka hur den såg ut i senaste commit. Håll musen över filen under Changes i Source Control och klicka på den böjda pilen, eller högerklicka på filen och välj Discard Changes. VS Code frågar om du är säker, och du svarar med Discard File.
 
 Det du slänger går inte att få tillbaka. En fil som är helt ny, och aldrig har varit i en commit, tas bort.
 
@@ -512,7 +524,11 @@ VS Code har ingen knapp för revert. Det finns två sätt:
 
 - **På GitHub:** öppna en pull request som är mergad (se [Pull request och merge](#pull-request-och-merge)). Knappen Revert står på raden där det står att den mergades, till exempel "merged commit … into main". Den skapar en ny pull request med reverten, och den mergar du som vanligt. Knappen finns bara för pull requests som har mergats på GitHub. Du hittar en mergad pull request under fliken Pull requests, filtret Closed.
 
-  ![En mergad pull request på GitHub. Markering 1: knappen Revert på raden merged commit into main.](images/github-guide/github-revert-button.png)
+  När du klickar Revert skapar GitHub direkt en branch med reverten, till exempel `revert-1-feature/bar-menu`, där siffran är numret på pull requesten. Går du från sidan innan du har skapat pull requesten kan knappen vara borta när du kommer tillbaka. Branchen finns kvar: fliken Pull requests → New pull request, och välj den vid compare.
+
+  ![En mergad pull request på GitHub.](images/github-guide/github-revert-button.png)
+
+  *Ramen: knappen Revert på raden merged commit into main.*
 - **I terminalen:** se rutan nedan. Där kan du ångra vilken commit som helst.
 
 <details>
@@ -554,11 +570,13 @@ En **pull request** (PR) är ett förslag: "ta in ändringarna från den här br
 
 **Se upp i en fork:** GitHub föreslår att PR:en ska till originalet. Står originalet vid base repository och du vill ändra i din egen fork, byt till ditt eget repo.
 
-![Sidan Open a pull request i en fork. Markering 1: base repository står på originalet, Digital-Kompetens/code-and-craft. Under står en gul ruta om att originalet bara tar emot pull requests från collaborators.](images/github-guide/pr-base-repository.png)
+![Sidan Open a pull request i en fork. Under står en gul ruta om att originalet bara tar emot pull requests från collaborators.](images/github-guide/pr-base-repository.png)
+
+*Ramen: base repository står på originalet, `Digital-Kompetens/code-and-craft`.*
 
 Efter merge kan GitHub visa knappen Delete branch. Det är ofarligt att ta bort branchen: allt finns kvar i `main`, och knappen Restore branch tar tillbaka den.
 
-> **I uppdragen:** du gör PR:er i din egen fork, från din branch till din egen `main`. Både base och compare ska vara ditt repo, och uppdraget har en färdig länk till PR-sidan. Står det `Digital-Kompetens/code-and-craft` vid base repository, byt till ditt eget repo. Originalet tar ändå bara emot PR:er från dem som arbetar med det. Testa det i uppdrag 4, Hoppsan.
+> **I uppdragen:** du gör PR:er i din egen fork, från din branch till din egen `main`. Både base och compare ska vara ditt repo. GitHub föreslår `Digital-Kompetens/code-and-craft` vid base repository, så byt till ditt eget repo. Originalet tar ändå bara emot PR:er från dem som arbetar med det. Testa det i uppdrag 4, Hoppsan.
 
 ### De tre sätten att merga
 
@@ -572,7 +590,9 @@ Pilen bredvid den gröna knappen visar tre val:
 
 Create a merge commit är förvalt, men GitHub kommer ihåg vilket sätt du valde senast. Kontrollera vad knappen säger innan du klickar.
 
-![En öppen pull request. Markering 1: knappen Merge pull request och pilen bredvid, som visar de tre sätten att merga.](images/github-guide/pr-merge-button.png)
+![En öppen pull request.](images/github-guide/pr-merge-button.png)
+
+*Ramen: knappen Merge pull request och pilen bredvid, som visar de tre sätten att merga.*
 
 > **I uppdragen:** välj Create a merge commit, så att knappen säger Merge pull request. Appen känner bara igen en riktig merge-commit.
 
@@ -644,7 +664,15 @@ Byt till branchen som ska ta emot ändringarna. Klicka på de tre prickarna (Mor
 - Accept Incoming Change: ta den som kommer in.
 - Accept Both Changes: behåll båda och rätta själv.
 
-Välj och spara filen. Klicka sedan på `+` vid filen under Merge Changes och gör en commit. Då är mergen klar.
+![En merge conflict i VS Code, med tre markeringar.](images/github-guide/vscode-merge-conflict.png)
+
+*__A__ Knapparna Accept Current Change, Accept Incoming Change, Accept Both Changes och Compare Changes. __B__ Current: det som finns i `main`, specialen soppa. __C__ Incoming: det som kommer in från `feature/cafe-pie`, specialen paj.*
+
+Välj och spara filen. Klicka sedan på `+` vid filen under Merge Changes och på Continue, som gör commiten. Då är mergen klar. I äldre versioner av VS Code heter knappen Commit.
+
+Medan konflikten pågår visar sidan på din dator en röd ruta, eftersom markeringarna inte är giltig kod. Den försvinner när du har valt och sparat.
+
+Nere till höger i filen finns knappen Resolve in Merge Editor. Den öppnar en vy med tre rutor: det som kommer in, det du har och resultatet längst ner. Där väljer du med Accept Incoming eller Accept Current, eller skriver själv i resultatet, och klickar Complete Merge. Det gör samma sak som knapparna i filen.
 
 Vill du avbryta och börja om: öppna Command Palette och välj Git: Abort Merge.
 
@@ -759,6 +787,7 @@ Använd små bokstäver och bindestreck. I uppdragen ska världens namn stå som
 | `git`, `node` eller `npm` känns inte igen i terminalen | Installera programmet och starta om VS Code | [Första gången?](#första-gången) |
 | GitHub säger "Email domain could not be verified" när du skapar konto | Använd en annan adress än Outlook eller Hotmail | [Skapa ett konto på GitHub](#skapa-ett-konto-på-github) |
 | Webbläsaren visar en röd ruta efter att du har sparat | Skriv `npm run check` i terminalen. Den säger vilken rad det gäller | [Din fil i src/my](#din-fil-i-srcmy) |
+| Sidan på din dator visar inte en ändring efter Pull, merge, Undo eller Discard | Ladda om sidan med F5 | [Starta sidan på din dator](#starta-sidan-på-din-dator) |
 | Fliken Actions visar en text om att workflows inte körs | Klicka på knappen och slå på Actions | [Actions och Pages](#actions-och-pages) |
 | Ändringen syns inte på din sida på GitHub | Kontrollera att den finns i `main` på GitHub och att körningen i Actions är klar | [Actions och Pages](#actions-och-pages) |
 | Körningen i Actions har ett rött kryss | Klicka på körningen och läs felet | [Actions och Pages](#actions-och-pages) |
@@ -775,7 +804,7 @@ Använd små bokstäver och bindestreck. I uppdragen ska världens namn stå som
 | Appen har inte bockat av en merge du har gjort på GitHub | Gör Fetch eller Pull | [Fetch, Pull och Sync](#fetch-pull-och-sync) |
 | Appen bockar inte av din branch | Kontrollera att världens namn står i branchnamnet | [Namn på branches](#namn-på-branches) |
 | PR:en ska till `Digital-Kompetens/code-and-craft` | Byt base repository till ditt eget repo | [Pull request och merge](#pull-request-och-merge) |
-| Knappen Revert syns inte | PR:en har inte mergats på GitHub. Använd terminalen | [Revert](#revert) |
+| Knappen Revert syns inte | Har du redan klickat på den: gör en pull request från `revert-…`-branchen. Annars har PR:en inte mergats på GitHub. Använd terminalen | [Revert](#revert) |
 | `git revert` säger att commiten är en merge | Lägg till `-m 1` | [Revert](#revert) |
 | Du har gjort en commit på fel branch | Gör Undo Last Commit, byt branch och gör en commit igen | [Undo Last Commit](#undo-last-commit) |
 | En textredigerare med rader som börjar med `~` öppnas i terminalen | Tryck Esc, skriv `:wq` och tryck Enter | [Revert](#revert) |

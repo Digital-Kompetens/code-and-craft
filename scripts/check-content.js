@@ -183,7 +183,7 @@ for (const file of missionFiles) {
     if (!GIT_CHECKS.includes(name)) {
       add(`<!-- git: ${item.git} --> finns inte. Appen kan se: ${GIT_CHECKS.join(', ')}.`);
     } else if (extra || (word && !GIT_CHECKS_WITH_WORD.includes(name))) {
-      add(`<!-- git: ${item.git} -->: bara ${GIT_CHECKS_WITH_WORD.join(' och ')} kan ha ett ord efter namnet, och bara ett.`);
+      add(`<!-- git: ${item.git} -->: bara ${GIT_CHECKS_WITH_WORD.slice(0, -1).join(', ')} och ${GIT_CHECKS_WITH_WORD.at(-1)} kan ha ett ord efter namnet, och bara ett.`);
     }
   }
 
