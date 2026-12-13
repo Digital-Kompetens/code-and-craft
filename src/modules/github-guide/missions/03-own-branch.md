@@ -24,7 +24,7 @@ Uppdrag 2 klart. VS Code med din fork öppen och sidan igång med `npm run dev`.
 3. Source Control → `+` vid filen → meddelande → Commit.
 4. Source Control → de tre prickarna (More Actions) → Commit → Undo Last Commit.
 5. Ändra priset och spara. Nu står filen både under Staged Changes (rätten) och under Changes (priset). Klicka `+` vid filen under Changes och gör en commit.
-6. Ändra öppettiderna och spara. Håll musen över filen under Changes och klicka på den böjda pilen (Discard Changes), eller högerklicka på filen → Discard Changes. VS Code frågar om du är säker. Svara ja.
+6. Ändra öppettiderna och spara. Håll musen över filen under Changes och klicka på den böjda pilen (Discard Changes), eller högerklicka på filen → Discard Changes. VS Code frågar om du är säker. Klicka Discard File.
 
 ## Visa kommandot i terminalen
 

@@ -150,7 +150,7 @@ Du gör en fork med knappen Fork uppe till höger på repots sida. På sidan Cre
 
 ![Sidan Create a new fork, med två markeringar.](images/github-guide/fork-copy-main-only.png)
 
-**1** Rutan Copy the `main` branch only, ikryssad. **2** Knappen Create fork.
+*__1__ Rutan Copy the `main` branch only, ikryssad. __2__ Knappen Create fork.*
 
 Det finns fler sätt att ta del av någon annans kod. Tabellen använder några ord som förklaras längre fram: en **clone** är en kopia av repot på din dator, att **pusha** är att skicka upp dina ändringar till GitHub, och en **pull request** är ett förslag om att ta in ändringar.
 
@@ -190,7 +190,7 @@ I en fork är Actions avstängt från början, så att ingen workflow startar in
 
 ![Fliken Actions i en fork, med tre markeringar.](images/github-guide/actions-run-workflow.png)
 
-**1** Deploy to GitHub Pages i listan till vänster, med Pull request checks under. **2** Knappen Run workflow. **3** Den gröna knappen Run workflow i rutan som öppnas.
+*__1__ Deploy to GitHub Pages i listan till vänster, med Pull request checks under. __2__ Knappen Run workflow. __3__ Den gröna knappen Run workflow i rutan som öppnas.*
 
 I listan till vänster finns också Pull request checks. Den startar av sig själv när du öppnar en pull request, så den behöver du inte köra.
 
@@ -225,7 +225,7 @@ I samma ordning som stegen:
 
 ![Steg 2: VS Code frågar om tillägget GitHub får logga in.](images/github-guide/vscode-sign-in-allow.png)
 
-Ramen: knappen Allow.
+*Ramen: knappen Allow.*
 
 ![Steg 3: sidan Authorize Visual Studio Code i webbläsaren, med vad VS Code får komma åt och knappen för att godkänna.](images/github-guide/github-authorize-vscode.png)
 
@@ -233,11 +233,11 @@ Ramen: knappen Allow.
 
 ![Steg 4: VS Code listar dina repon.](images/github-guide/vscode-clone-pick-repo.png)
 
-Ramen: forken `guiding-ligth/code-and-craft-my`.
+*Ramen: forken `guiding-ligth/code-and-craft-my`.*
 
 ![Steg 7: VS Code frågar Do you trust the authors of the files in this folder.](images/github-guide/vscode-trust-authors.png)
 
-Ramen: knappen Yes, I trust the authors.
+*Ramen: knappen Yes, I trust the authors.*
 
 </details>
 
@@ -369,7 +369,7 @@ Source Control är ikonen med grenar i listen i kanten av VS Code. Filerna du ha
 
 ![Source Control i VS Code, med fyra markeringar.](images/github-guide/vscode-source-control-commit.png)
 
-**1** Ikonen Source Control. **2** Plustecknet vid filen under Changes. **3** Rutan för meddelandet. **4** Knappen Commit.
+*__1__ Ikonen Source Control. __2__ Plustecknet vid filen under Changes. __3__ Rutan för meddelandet. __4__ Knappen Commit.*
 
 Commit tar med det som ligger under Staged Changes. Har du valt en fil följer bara den med, och resten ligger kvar under Changes.
 
@@ -474,7 +474,7 @@ Nästan allt i Git går att ångra. Undantaget är ändringar som inte är i en 
 
 ### Discard Changes
 
-Slänger ändringarna i en fil och tar tillbaka hur den såg ut i senaste commit. Håll musen över filen under Changes i Source Control och klicka på den böjda pilen, eller högerklicka på filen och välj Discard Changes. VS Code frågar om du är säker.
+Slänger ändringarna i en fil och tar tillbaka hur den såg ut i senaste commit. Håll musen över filen under Changes i Source Control och klicka på den böjda pilen, eller högerklicka på filen och välj Discard Changes. VS Code frågar om du är säker, och du svarar med Discard File.
 
 Det du slänger går inte att få tillbaka. En fil som är helt ny, och aldrig har varit i en commit, tas bort.
 
@@ -528,7 +528,7 @@ VS Code har ingen knapp för revert. Det finns två sätt:
 
   ![En mergad pull request på GitHub.](images/github-guide/github-revert-button.png)
 
-  Ramen: knappen Revert på raden merged commit into main.
+  *Ramen: knappen Revert på raden merged commit into main.*
 - **I terminalen:** se rutan nedan. Där kan du ångra vilken commit som helst.
 
 <details>
@@ -572,7 +572,7 @@ En **pull request** (PR) är ett förslag: "ta in ändringarna från den här br
 
 ![Sidan Open a pull request i en fork. Under står en gul ruta om att originalet bara tar emot pull requests från collaborators.](images/github-guide/pr-base-repository.png)
 
-Ramen: base repository står på originalet, `Digital-Kompetens/code-and-craft`.
+*Ramen: base repository står på originalet, `Digital-Kompetens/code-and-craft`.*
 
 Efter merge kan GitHub visa knappen Delete branch. Det är ofarligt att ta bort branchen: allt finns kvar i `main`, och knappen Restore branch tar tillbaka den.
 
@@ -592,7 +592,7 @@ Create a merge commit är förvalt, men GitHub kommer ihåg vilket sätt du vald
 
 ![En öppen pull request.](images/github-guide/pr-merge-button.png)
 
-Ramen: knappen Merge pull request och pilen bredvid, som visar de tre sätten att merga.
+*Ramen: knappen Merge pull request och pilen bredvid, som visar de tre sätten att merga.*
 
 > **I uppdragen:** välj Create a merge commit, så att knappen säger Merge pull request. Appen känner bara igen en riktig merge-commit.
 
@@ -666,7 +666,7 @@ Byt till branchen som ska ta emot ändringarna. Klicka på de tre prickarna (Mor
 
 ![En merge conflict i VS Code, med tre markeringar.](images/github-guide/vscode-merge-conflict.png)
 
-**A** Knapparna Accept Current Change, Accept Incoming Change, Accept Both Changes och Compare Changes. **B** Current: det som finns i `main`, specialen soppa. **C** Incoming: det som kommer in från `feature/cafe-pie`, specialen paj.
+*__A__ Knapparna Accept Current Change, Accept Incoming Change, Accept Both Changes och Compare Changes. __B__ Current: det som finns i `main`, specialen soppa. __C__ Incoming: det som kommer in från `feature/cafe-pie`, specialen paj.*
 
 Välj och spara filen. Klicka sedan på `+` vid filen under Merge Changes och på Continue, som gör commiten. Då är mergen klar. I äldre versioner av VS Code heter knappen Commit.
 
