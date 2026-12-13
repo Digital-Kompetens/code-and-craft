@@ -22,6 +22,7 @@ Allt utom sista steget händer på din dator. Brancherna behöver inte skickas u
 - Merga in pajen på samma sätt, med `feature/{world}-pie`. Nu blir det en konflikt i `{myFile}`
 - Välj vilken special som ska gälla, spara, klicka `+` vid filen under Merge Changes och sedan Continue. Det gör commiten för mergen <!-- git: merge pie --> <!-- show: special -->
 - Skicka upp `main` med Sync Changes och se specialen på din sida
+- Frivilligt: gör konflikten i par med någon. Se I par längst ner
 
 ## Visa hur i VS Code
 
@@ -56,10 +57,6 @@ git commit --no-edit
 git push
 ```
 
-## I par
-
-Frivilligt. Den ena bjuder in den andra som collaborator i sin fork (Settings → Collaborators). Var och en gör sin branch på sin dator och skickar upp den. Sedan mergar ni dem med två pull requests. Den som mergar den andra får konflikten och löser den med Resolve conflicts på GitHub. Se [Merge conflict på GitHub](../../../../handbooks/github-guide.md#på-github).
-
 ## Om något blir fel
 
 - **Det blev ingen konflikt.** Båda branches måste utgå från samma `main` och ändra samma rad. Kontrollera att du bytte till `main` innan du skapade den andra.
@@ -67,5 +64,9 @@ Frivilligt. Den ena bjuder in den andra som collaborator i sin fork (Settings �
 - **Webbläsaren visar en röd ruta under konflikten.** Det är markeringarna `<<<<<<<` i filen. Den försvinner när du har valt och sparat.
 - **Du hamnade i vyn med tre rutor (Merge Editor).** Klicka Accept Incoming eller Accept Current i en av de övre rutorna, eller skriv i Result längst ner. Klicka sedan Complete Merge. Se [Merge conflict](../../../../handbooks/github-guide.md#i-vs-code).
 - **Sidan visar inte specialen du valde.** En merge ändrar filen utan att du skriver i den. Ladda om sidan med F5.
+
+## I par
+
+Frivilligt. Den ena bjuder in den andra som collaborator i sin fork (Settings → Collaborators). Var och en gör sin branch på sin dator och skickar upp den. Sedan mergar ni dem med två pull requests. Den som mergar den andra får konflikten och löser den med Resolve conflicts på GitHub. Se [Merge conflict på GitHub](../../../../handbooks/github-guide.md#på-github).
 
 [Läs mer om merge conflict i handboken](../../../../handbooks/github-guide.md#merge-conflict)

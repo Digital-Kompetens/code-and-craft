@@ -83,3 +83,12 @@ From ADR 0007.
 `push` may carry a word too, so `branch`, `push` and `merge` take one. Plain `push` is done for the world after mission 2, so a `<!-- git: push -->` on Publish Branch in mission 4 would be checked before the participant starts. `<!-- git: push menu -->` is the branch with `menu` in its name on GitHub: GitHub has such a branch for the world, or the branch on this computer has commits of its own and its newest commit is on GitHub. The second part keeps the checkmark after the pull request is merged and the branch is deleted on GitHub.
 
 Left for 1.1: round checkmarks for the commit lines in missions 3 and 5. Plain `commit` is already done after mission 2, and "the branch has moved from where it started" would uncheck the line again at Undo Last Commit. The messages in the branch's reflog ("commit: …", "reset: moving to HEAD~") would hold, but need a new reader. Adding a marker to a line later moves no one's checkmarks.
+
+## Addition 2026-12-13: I par last, Frivilligt in bold, and a key under every picture
+
+From test round 2.1.
+
+- **`## I par` comes last**, after `Om något blir fel`, in the file and in the panel. The folds stay right under the checklist (2026-12-05), and Om något blir fel now lies with them, so all the help is in one place. A mission with I par ends its checklist with a `Frivilligt` line that points to it, so working in pairs reads as the last, optional step. Putting the I par box right after the checklist was considered and left out: that was the order before 2026-12-05, when the tester never found the folds below it.
+- **`Frivilligt` is bold** at the start of the line, so an optional line stands out by more than its words. The box keeps its shape, which only says who checks it off. The explanation of the checkmarks says that Frivilligt lines do not count toward done. (The screen reader no longer hears "Frivilligt" twice.)
+- **Every picture with marks has a line under it** that says what each mark is, for example "**1** Knappen Run workflow." The alt text then only says what the picture shows, so a screen reader does not hear the same thing twice. Before, only the alt text explained the marks, and nobody who sees the picture reads it.
+- **Numbers mean an order.** Pictures of steps are numbered in the order of the steps. A picture that names parts, with no order, gets letters (`"labels": ["A", "B", "C"]` in `images.json`), like the merge conflict. A picture with one mark gets a frame without a number, and the line under it starts with "Ramen:".
